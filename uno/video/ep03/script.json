@@ -1,0 +1,250 @@
+{
+ "episode": "uno03",
+ "series": "Arduino Made Simple",
+ "mc_prefix": "uno03",
+ "title": "I Built an Automatic Parking Barrier with Arduino (Servo + HC-SR04) | Arduino Made Simple #3",
+ "version": 1,
+ "draft": true,
+ "lead_in": 0.4,
+ "sting_after": null,
+ "bumpers": false,
+ "scene_gap": 0.6,
+ "dub_stretch": false,
+ "segments": [
+  {
+   "id": "s01",
+   "vis": "b3d:cold_car",
+   "text": "A toy car drives up to a barrier. The light is red, and the arm is down.",
+   "tr": "Oyuncak bir araba bir bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
+   "dub": "Oyuncak bir araba bir bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s02",
+   "vis": "b3d:cold_open",
+   "text": "Then the arm lifts by itself, slowly and smoothly, and the light turns green.",
+   "tr": "Sonra kol kendiliğinden kalkıyor, yavaşça ve yumuşakça. Işık da yeşile dönüyor.",
+   "dub": "Sonra kol kendiliğinden kalkıyor, yavaşça ve yumuşakça. Işık da yeşile dönüyor.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s03",
+   "vis": "b3d:cold_title",
+   "text": "Today we build this automatic barrier, with one sensor, one small motor and two lights.",
+   "tr": "Bugün bu otomatik bariyeri yapıyoruz: bir sensör, küçük bir motor ve iki ışıkla.",
+   "dub": "Bugün bu otomatik bariyeri yapıyoruz: bir sensör, küçük bir motor ve iki ışıkla.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s04",
+   "vis": "b3d:servo_intro",
+   "text": "This is the SG90, the micro servo from almost every starter kit. It's not a motor that just spins. You tell it an angle, and it goes there.",
+   "tr": "Bu SG90, neredeyse her başlangıç setinde olan mikro servo. Sadece dönüp duran bir motor değil. Ona bir açı söylersiniz, o da o açıya gider.",
+   "dub": "Bu Es Ge doksan, neredeyse her başlangıç setinde olan mikro servo. Sadece dönüp duran bir motor değil. Ona bir açı söylersiniz, o da o açıya gider.",
+   "chapter": "Meet the servo"
+  },
+  {
+   "id": "s05",
+   "vis": "b3d:servo_door",
+   "text": "Think of telling a door: open to ninety degrees. It swings there and holds, even if you push it a little.",
+   "tr": "Bir kapıya şöyle dediğinizi düşünün: doksan dereceye açıl. Kapı oraya gelir ve orada durur; biraz itseniz bile.",
+   "dub": "Bir kapıya şöyle dediğinizi düşünün: doksan dereceye açıl. Kapı oraya gelir ve orada durur; biraz itseniz bile."
+  },
+  {
+   "id": "s06",
+   "vis": "b3d:servo_pulse",
+   "text": "Technically: every twenty milliseconds, the board sends a short pulse on the signal wire. Its length sets the angle. About one millisecond is one end, one and a half is the middle, two is the other end.",
+   "tr": "Teknik olarak: kart her yirmi milisaniyede bir, sinyal kablosundan kısa bir darbe gönderir. Açıyı bu darbenin uzunluğu belirler. Yaklaşık bir milisaniye bir uç, bir buçuk orta, iki ise diğer uçtur.",
+   "dub": "Teknik olarak: kart her yirmi milisaniyede bir, sinyal kablosundan kısa bir darbe gönderir. Açıyı bu darbenin uzunluğu belirler. Yaklaşık bir milisaniye bir uç, bir buçuk orta, iki ise diğer uçtur."
+  },
+  {
+   "id": "s07",
+   "vis": "mc:range",
+   "text": "In total it turns about one hundred eighty degrees. And it's fast: on its own, it snaps ninety degrees in less than a fifth of a second.",
+   "tr": "Toplamda yaklaşık yüz seksen derece döner. Üstelik hızlıdır: kendi haline bırakırsanız, doksan dereceyi saniyenin beşte birinden kısa sürede atlar.",
+   "dub": "Toplamda yaklaşık yüz seksen derece döner. Üstelik hızlıdır: kendi haline bırakırsanız, doksan dereceyi saniyenin beşte birinden kısa sürede atlar."
+  },
+  {
+   "id": "s08",
+   "vis": "b3d:wire_servo",
+   "text": "Let's wire it. The servo has three wires. Brown goes to ground, red to five volts, and orange, the signal, to pin six.",
+   "tr": "Hadi bağlayalım. Servonun üç kablosu var. Kahverengi toprağa, kırmızı beş volta, turuncu yani sinyal ise altı numaralı pine.",
+   "dub": "Hadi bağlayalım. Servonun üç kablosu var. Kahverengi toprağa, kırmızı beş volta, turuncu yani sinyal ise altı numaralı pine.",
+   "chapter": "Wiring"
+  },
+  {
+   "id": "s09",
+   "vis": "b3d:wire_hc",
+   "text": "The distance sensor: its power pins go to five volts and ground, trig to pin nine, and echo to pin ten.",
+   "tr": "Mesafe sensörü: güç pinleri beş volta ve toprağa, trig dokuz numaralı pine, echo ise on numaralı pine.",
+   "dub": "Mesafe sensörü: güç pinleri beş volta ve toprağa, trig dokuz numaralı pine, eko ise on numaralı pine."
+  },
+  {
+   "id": "s10",
+   "vis": "b3d:wire_leds",
+   "text": "And two LEDs, each through a two hundred twenty ohm resistor: green on pin four, red on pin two.",
+   "tr": "Ve iki LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, kırmızı iki numaralı pine.",
+   "dub": "Ve iki LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, kırmızı iki numaralı pine."
+  },
+  {
+   "id": "s11",
+   "vis": "ide:step1_code",
+   "text": "First, just the servo. Include the Servo library, create a servo, and attach it to pin six.",
+   "tr": "Önce sadece servo. Servo kütüphanesini ekleyin, bir servo oluşturun ve onu altı numaralı pine bağlayın.",
+   "dub": "Önce sadece servo. Servo kütüphanesini ekleyin, bir servo oluşturun ve onu altı numaralı pine bağlayın.",
+   "chapter": "Step 1: move the servo"
+  },
+  {
+   "id": "s12",
+   "vis": "ide:step1_write",
+   "text": "Then write takes an angle in degrees: zero, ninety, one hundred eighty. We write zero before attach, so the very first signal already says zero.",
+   "tr": "Sonra write, derece cinsinden bir açı alır: sıfır, doksan, yüz seksen. attach'ten önce sıfır yazıyoruz; böylece ilk sinyal bile sıfır der.",
+   "dub": "Sonra rayt, derece cinsinden bir açı alır: sıfır, doksan, yüz seksen. Ataçtan önce sıfır yazıyoruz; böylece ilk sinyal bile sıfır der."
+  },
+  {
+   "id": "s13",
+   "vis": "mc:predict",
+   "text": "Quick question: change ninety to forty-five. Where will the arm point? Pause and guess.",
+   "tr": "Kısa bir soru: doksanı kırk beş yapın. Kol nereyi gösterir? Durdurun ve tahmin edin.",
+   "dub": "Kısa bir soru: doksanı kırk beş yapın. Kol nereyi gösterir? Durdurun ve tahmin edin.",
+   "pad": 3.0
+  },
+  {
+   "id": "s14",
+   "vis": "b3d:step1_sweep",
+   "text": "Halfway between flat and straight up. And with the original numbers, the arm sweeps zero, ninety, one hundred eighty, and back.",
+   "tr": "Yatay ile dik arasının tam ortasını. Orijinal sayılarla ise kol sıfır, doksan, yüz seksen der ve geri döner.",
+   "dub": "Yatay ile dik arasının tam ortasını. Orijinal sayılarla ise kol sıfır, doksan, yüz seksen der ve geri döner."
+  },
+  {
+   "id": "s15",
+   "vis": "mc:rule",
+   "text": "Now the barrier. The rule sounds simple: if something is closer than fifteen centimeters, open.",
+   "tr": "Şimdi bariyer. Kural basit görünüyor: bir şey on beş santimetreden yakınsa, aç.",
+   "dub": "Şimdi bariyer. Kural basit görünüyor: bir şey on beş santimetreden yakınsa, aç.",
+   "chapter": "Step 2: the barrier logic"
+  },
+  {
+   "id": "s16",
+   "vis": "mc:jitter",
+   "text": "But picture a car stopping right at fifteen. The reading flickers: fourteen, fifteen, sixteen. With one limit, the arm would twitch: open, close, open.",
+   "tr": "Ama tam on beşte duran bir araba düşünün. Ölçüm titreşir: on dört, on beş, on altı. Tek bir sınırla kol seğirirdi: aç, kapat, aç.",
+   "dub": "Ama tam on beşte duran bir araba düşünün. Ölçüm titreşir: on dört, on beş, on altı. Tek bir sınırla kol seğirirdi: aç, kapat, aç."
+  },
+  {
+   "id": "s17",
+   "vis": "mc:two_limits",
+   "text": "So we use two limits. Open below fifteen, but close only above twenty. Like an automatic door: it opens when you step close, and it doesn't close while you're still standing there.",
+   "tr": "Bu yüzden iki sınır kullanıyoruz. On beşin altında aç, ama yalnızca yirminin üstünde kapat. Otomatik bir kapı gibi: yaklaşınca açılır, siz hâlâ oradayken kapanmaz.",
+   "dub": "Bu yüzden iki sınır kullanıyoruz. On beşin altında aç, ama yalnızca yirminin üstünde kapat. Otomatik bir kapı gibi: yaklaşınca açılır, siz hâlâ oradayken kapanmaz."
+  },
+  {
+   "id": "s18",
+   "vis": "ide:barrier_code",
+   "text": "In the code, those are two constants. And one more: after the car leaves, wait two seconds before closing.",
+   "tr": "Kodda bunlar iki sabit. Bir tane daha var: araba gittikten sonra kapatmadan önce iki saniye bekle.",
+   "dub": "Kodda bunlar iki sabit. Bir tane daha var: araba gittikten sonra kapatmadan önce iki saniye bekle.",
+   "pad": 0.9
+  },
+  {
+   "id": "s19",
+   "vis": "ide:smooth_code",
+   "text": "The arm should move like a real barrier, not snap. With millis, we move it one degree every ten milliseconds, so ninety degrees take about nine tenths of a second.",
+   "tr": "Kol gerçek bir bariyer gibi hareket etmeli, birden fırlamamalı. millis ile her on milisaniyede bir derece ilerletiyoruz; böylece doksan derece yaklaşık saniyenin onda dokuzu sürüyor.",
+   "dub": "Kol gerçek bir bariyer gibi hareket etmeli, birden fırlamamalı. Millis ile her on milisaniyede bir derece ilerletiyoruz; böylece doksan derece yaklaşık saniyenin onda dokuzu sürüyor."
+  },
+  {
+   "id": "s20",
+   "vis": "ide:smooth_code2",
+   "text": "There's no delay anywhere, so the sensor keeps measuring about fifteen times a second, even while the arm moves.",
+   "tr": "Hiçbir yerde delay yok; bu yüzden sensör, kol hareket ederken bile saniyede yaklaşık on beş kez ölçmeye devam ediyor.",
+   "dub": "Hiçbir yerde dilay yok; bu yüzden sensör, kol hareket ederken bile saniyede yaklaşık on beş kez ölçmeye devam ediyor."
+  },
+  {
+   "id": "s21",
+   "vis": "b3d:test_approach",
+   "text": "Let's test it. The car comes closer: red light, arm down.",
+   "tr": "Hadi test edelim. Araba yaklaşıyor: kırmızı ışık, kol kapalı.",
+   "dub": "Hadi test edelim. Araba yaklaşıyor: kırmızı ışık, kol kapalı.",
+   "chapter": "The test"
+  },
+  {
+   "id": "s22",
+   "vis": "b3d:test_open",
+   "text": "Under fifteen centimeters: the arm rises smoothly, and the light turns green.",
+   "tr": "On beş santimetrenin altında: kol yumuşakça kalkıyor ve ışık yeşile dönüyor.",
+   "dub": "On beş santimetrenin altında: kol yumuşakça kalkıyor ve ışık yeşile dönüyor."
+  },
+  {
+   "id": "s23",
+   "vis": "b3d:test_close",
+   "text": "The car drives through. Two seconds later, the arm comes back down, and the light is red again.",
+   "tr": "Araba geçiyor. İki saniye sonra kol geri iniyor ve ışık yine kırmızı.",
+   "dub": "Araba geçiyor. İki saniye sonra kol geri iniyor ve ışık yine kırmızı."
+  },
+  {
+   "id": "s24",
+   "vis": "mc:mistake_power",
+   "text": "If your board restarts, or the servo shakes, check the power. A small servo can draw up to eight hundred milliamps while it moves, and a computer's USB port usually gives about five hundred.",
+   "tr": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz miliampere kadar akım çekebilir; bilgisayarın USB portu ise genelde beş yüz civarı verir.",
+   "dub": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz miliampere kadar akım çekebilir; bilgisayarın Yu Es Be portu ise genelde beş yüz civarı verir.",
+   "chapter": "Common mistakes"
+  },
+  {
+   "id": "s25",
+   "vis": "mc:mistake_power2",
+   "text": "The fix: give the servo its own five-volt supply, and connect that supply's ground to the Arduino's ground.",
+   "tr": "Çözüm: servoya ayrı bir beş voltluk güç kaynağı verin ve o kaynağın toprağını Arduino'nun toprağına bağlayın.",
+   "dub": "Çözüm: servoya ayrı bir beş voltluk güç kaynağı verin ve o kaynağın toprağını Arduino'nun toprağına bağlayın."
+  },
+  {
+   "id": "s26",
+   "vis": "mc:mistake_growl",
+   "text": "And if the servo growls, it's pushing against something. That draws a lot of current, so give the arm room to move.",
+   "tr": "Servo hırlıyorsa da bir şeye dayanıyordur. Bu çok akım çeker; o yüzden kola hareket edecek yer bırakın.",
+   "dub": "Servo hırlıyorsa da bir şeye dayanıyordur. Bu çok akım çeker; o yüzden kola hareket edecek yer bırakın."
+  },
+  {
+   "id": "s27",
+   "vis": "mc:explain",
+   "text": "Pause and say it in your own words: why does the barrier use two distances instead of one?",
+   "tr": "Durdurun ve kendi cümlelerinizle söyleyin: bariyer neden tek bir mesafe yerine iki mesafe kullanıyor?",
+   "dub": "Durdurun ve kendi cümlelerinizle söyleyin: bariyer neden tek bir mesafe yerine iki mesafe kullanıyor?",
+   "pad": 3.0
+  },
+  {
+   "id": "s28",
+   "vis": "mc:explain_answer",
+   "text": "Because near a single limit, the reading flickers, and the arm would twitch. A gap between open and close keeps it calm.",
+   "tr": "Çünkü tek bir sınırın yakınında ölçüm titreşir ve kol seğirirdi. Açma ile kapatma arasındaki boşluk onu sakin tutar.",
+   "dub": "Çünkü tek bir sınırın yakınında ölçüm titreşir ve kol seğirirdi. Açma ile kapatma arasındaki boşluk onu sakin tutar."
+  },
+  {
+   "id": "s29",
+   "vis": "mc:recap",
+   "text": "Now you can move a servo to any angle, move it smoothly with millis, and keep a system from twitching with two limits.",
+   "tr": "Artık bir servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir ve iki sınırla bir sistemin seğirmesini önleyebilirsiniz.",
+   "dub": "Artık bir servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir ve iki sınırla bir sistemin seğirmesini önleyebilirsiniz.",
+   "chapter": "What's next"
+  },
+  {
+   "id": "s30",
+   "vis": "b3d:next_teaser",
+   "text": "Next time, the sensor rides on top of the servo, and together they become a radar that draws on your screen.",
+   "tr": "Bir sonraki bölümde sensör servonun üstüne biniyor ve ikisi birlikte ekranınıza çizen bir radara dönüşüyor.",
+   "dub": "Bir sonraki bölümde sensör servonun üstüne biniyor ve ikisi birlikte ekranınıza çizen bir radara dönüşüyor.",
+   "music": "results"
+  },
+  {
+   "id": "s31",
+   "vis": "b3d:outro",
+   "text": "The code, the wiring and every link are in the description. What would you automate with a servo? Tell me in the comments.",
+   "tr": "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Siz bir servoyla neyi otomatik yapardınız? Yorumlarda yazın.",
+   "dub": "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Siz bir servoyla neyi otomatik yapardınız? Yorumlarda yazın.",
+   "music": "results"
+  }
+ ]
+}
