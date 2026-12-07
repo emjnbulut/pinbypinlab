@@ -90,3 +90,6 @@ NOT DONE yet:
    `assemble.py uno/video/ep01`, `build.py uno/video/ep01 compose`, `dub.py uno/video/ep01 tr|hi|pt|es`, tools_pacing.
 3. Waiting for Emin: Ep1 script OK (listen to v3), Ep12 date (proposed Fri 4 Dec 17:00), Ep6 level shifter.
 4. Ep2: MC/IDE scenes not drawn, not assembled; s09 'V C C' line needs a listen.
+
+### 8 Dec 2026 ~01:00 - Ep1 published (scheduled)
+Ep1 v5 `ZmSU1taUJ4s` scheduled 8 Dec 17:00 TR: A/B thumbs A vs B, playlist "Arduino Made Simple - Full Beginner Course" (PLMbQZyGaNr3M), 12 subs + 12 titles via `.venv/Scripts/python.exe tools/publish.py uno/video/ep01 ZmSU1taUJ4s`, 4 dubs + per-language A thumbs, end screen from 8:05. Next: Ep2 (link back to Ep1, then Ep1 end screen video -> Ep2).
