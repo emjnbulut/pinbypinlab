@@ -1,4 +1,4 @@
-"""DRAFT (English script not approved by the creator yet) — source of uno/video/ep01/localize.json and youtube.md.
+"""Approved by the creator 2026-12-08 — source of uno/video/ep01/localize.json and youtube.md.
 Placeholder chapter times (0:00) must be replaced after the edit.
 Usage: python uno/video/ep01/make_localize.py
 """
@@ -244,21 +244,21 @@ if __name__ == "__main__":
             times, header = ["0:00"] * len(names), CHAPTER_HEADER[lang]
         chapters_block = header + "\n" + "\n".join(f"{t} {n}" for t, n in zip(times, names))
         desc = f"{HOOKS[lang]}\n\n{LINKS[lang]}\n\n{chapters_block}\n\n{CREDIT}\n\n{HASHTAGS}"
-        loc[lang] = {"draft": True, "title": title, "description": desc}
+        loc[lang] = {"title": title, "description": desc}
 
     (ROOT / "localize.json").write_text(json.dumps(loc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     md = (
-        "# Episode 1 (DRAFT) - Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code\n\n"
-        "> **DRAFT**: English script is not approved by the creator yet. Chapter times (0:00) to be filled after the edit. No music credit yet.\n\n"
+        "# Episode 1 - Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code\n\n"
+        "> Approved by the creator 2026-12-08. Music: Intergalactic (YouTube Audio Library, no attribution needed).\n\n"
         "Original language: English. Category: Education.\n\n"
         f"## English\n\n{loc['en']['title']}\n\n{loc['en']['description']}\n\n"
         f"## Turkish\n\n{loc['tr']['title']}\n\n{loc['tr']['description']}\n\n"
         f"## Tags\n\n{TAGS}\n\n"
         "## Upload checklist\n\n"
-        "- Creator approval of English script and final render.\n"
         "- Final EN video, 4 separate dub tracks (tr, hi, pt, es), 12 subtitle languages.\n"
-        "- Fill chapter timestamps and music credit in make_localize.py after final edit, then re-run.\n"
+        "- Studio: thumbnail A/B (A vs B), playlist Arduino Made Simple, not for kids, paid/AI = No, Education, English.\n"
+        "- After upload: python tools/publish.py uno/video/ep01 <VIDEO_ID> (12 subs + titles/descriptions).\n"
     )
     (ROOT / "youtube.md").write_text(md, encoding="utf-8")
-    print("ep01 metadata:", len(loc), "languages; DRAFT placeholder chapter times (0:00)")
+    print("ep01 metadata:", len(loc), "languages; chapters:", "real times" if chapter_times() else "0:00 placeholders")

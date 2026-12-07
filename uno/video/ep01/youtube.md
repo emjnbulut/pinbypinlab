@@ -1,6 +1,6 @@
-# Episode 1 (DRAFT) - Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code
+# Episode 1 - Arduino Uno Setup in 10 Minutes: IDE 2, Drivers, First Code
 
-> **DRAFT**: English script is not approved by the creator yet. Chapter times (0:00) to be filled after the edit. No music credit yet.
+> Approved by the creator 2026-12-08. Music: Intergalactic (YouTube Audio Library, no attribution needed).
 
 Original language: English. Category: Education.
 
@@ -64,6 +64,6 @@ Arduino Uno setup, Arduino IDE 2, Arduino tutorial for beginners, Arduino Made S
 
 ## Upload checklist
 
-- Creator approval of English script and final render.
 - Final EN video, 4 separate dub tracks (tr, hi, pt, es), 12 subtitle languages.
-- Fill chapter timestamps and music credit in make_localize.py after final edit, then re-run.
+- Studio: thumbnail A/B (A vs B), playlist Arduino Made Simple, not for kids, paid/AI = No, Education, English.
+- After upload: python tools/publish.py uno/video/ep01 <VIDEO_ID> (12 subs + titles/descriptions).
