@@ -155,7 +155,7 @@ def sim_barrier(dist, t0, t1, open0=False):
 
 # ======================================================================= scene (Ep2 set, minus buzzer + yellow LED)
 k = uk.UnoKit(tone="navy")
-k.mat_desk(size=(1500.0, 1700.0), center=(40.0, -520.0))
+k.mat_desk(size=(9000.0, 9000.0), center=(40.0, -520.0))   # big enough that low cameras never see past the mat
 F = k.breadboard("F", 20.0)
 uno = k.uno_r3(loc=(110, 105, 0), name="orig")
 uno.rotation_euler = (0, 0, rad(180))
@@ -416,6 +416,25 @@ bpy.context.scene.collection.objects.link(_lo)
 _lo.location = ((HCX + 20) * MM - 0.05, -0.40, 0.44)
 _lo.rotation_euler = (0.25, -0.12, 0)
 k.glare(threshold=2.0)
+# low cameras look past the lit circle: a dim sun keeps the far mat visible and the camera sees a navy horizon
+# instead of black (lighting of the parts is unchanged: the navy only shows on camera rays)
+_sd = bpy.data.lights.new("far_fill", "SUN")
+_sd.energy, _sd.angle, _sd.color = 0.35, math.radians(40), pbl.lin("#cfdcff")
+_so = bpy.data.objects.new("far_fill", _sd)
+bpy.context.scene.collection.objects.link(_so)
+_so.rotation_euler = (math.radians(20), 0, math.radians(30))
+_wn = k.scene.world.node_tree
+_bg = _wn.nodes["Background"]
+_sky = _wn.nodes.new("ShaderNodeBackground")
+_sky.inputs["Color"].default_value = (*pbl.lin("#1b2740"), 1)
+_sky.inputs["Strength"].default_value = 1.0
+_lp = _wn.nodes.new("ShaderNodeLightPath")
+_mix = _wn.nodes.new("ShaderNodeMixShader")
+_out = _wn.nodes["World Output"]
+_wn.links.new(_lp.outputs["Is Camera Ray"], _mix.inputs[0])
+_wn.links.new(_bg.outputs[0], _mix.inputs[1])
+_wn.links.new(_sky.outputs[0], _mix.inputs[2])
+_wn.links.new(_mix.outputs[0], _out.inputs["Surface"])
 sc = k.scene
 cam, tgt = pbl.Kit.camera(k, lens=50, fstop=14.0)
 
