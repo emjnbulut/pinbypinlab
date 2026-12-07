@@ -11,7 +11,7 @@
   "s06": "Técnicamente: el sensor envía ocho pulsos rápidos de sonido a cuarenta kilohertz, demasiado agudos para oírlos. Luego mide cuánto tarda el eco.",
   "s07": "La placa mide ese tiempo en microsegundos. Divídelo entre cincuenta y ocho y tienes centímetros. El sonido va y vuelve, y el cincuenta y ocho ya lo cubre.",
   "s08": "La diferencia con el cañón: este sensor solo mira al frente, en un cono estrecho de unos quince grados, de dos centímetros a cuatro metros.",
-  "s09": "Conectemos. El sensor tiene cuatro pines. VCC va a cinco voltios, GND a tierra, trig al pin nueve y echo al pin diez.",
+  "s09": "Conectemos. El sensor tiene cuatro pines. V C C va a cinco voltios, G N D a tierra, trig al pin nueve y echo al pin diez.",
   "s10": "La pata positiva del buzzer va al pin ocho, la otra a tierra.",
   "s11": "Y tres LEDs, cada uno con resistencia de doscientos veinte ohmios: verde en el pin cuatro, amarillo en el tres, rojo en el dos. Pata larga hacia el pin.",
   "s12": "Primero, solo la distancia. Pon trig en alto diez microsegundos, y el sensor inicia una medición.",

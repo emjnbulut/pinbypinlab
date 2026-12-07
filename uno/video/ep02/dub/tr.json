@@ -9,7 +9,7 @@
   "s06": "Teknik olarak: sensör kırk kilohertzlik sekiz kısa ses darbesi gönderir; bu, bizim duyamayacağımız kadar yüksek bir ses. Sonra yankının ne kadar sürede döndüğünü ölçer.",
   "s07": "Kart bu süreyi mikrosaniye cinsinden ölçer. Elli sekize bölerseniz santimetreyi bulursunuz. Ses gidip geri geliyor; elli sekiz bunu zaten hesaba katıyor.",
   "s08": "Vadiden farkı şu: bu sensör sadece düz önüne, yaklaşık on beş derecelik dar bir koni içinde bakar; iki santimetreden dört metreye kadar.",
-  "s09": "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı pine.",
+  "s09": "Hadi bağlayalım. Sensörün dört pini var. Ve Ce Ce beş volta, Ge Ne De toprağa, trig dokuz numaralı pine, eko da on numaralı pine.",
   "s10": "Bazırın artı bacağı sekiz numaralı pine, diğer bacağı toprağa.",
   "s11": "Ve üç LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, sarı üçe, kırmızı ikiye. Uzun bacak pine doğru bakıyor.",
   "s12": "Önce sadece mesafe. trig'i on mikrosaniye HIGH yapın, sensör ölçüme başlar.",

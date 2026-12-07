@@ -63,7 +63,9 @@ s("s08", "mc:limit", "The difference from a canyon: this sensor only looks strai
 s("s09", "b3d:wire_hc", "Let's wire it. The sensor has four pins. V C C goes to five volts, G N D to ground, trig to "
   "pin nine, and echo to pin ten.",
   "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı "
-  "pine.", chapter="Wiring",
+  "pine.",
+  "Hadi bağlayalım. Sensörün dört pini var. Ve Ce Ce beş volta, Ge Ne De toprağa, trig dokuz numaralı pine, eko da on "
+  "numaralı pine.", chapter="Wiring",
   sub="Let's wire it. The sensor has four pins. VCC goes to 5 V, GND to ground, trig to pin 9, and echo to pin 10.")
 s("s10", "b3d:wire_buzzer", "The buzzer's plus leg goes to pin eight, the other leg to ground.",
   "Buzzer'ın artı bacağı sekiz numaralı pine, diğer bacağı toprağa.",

@@ -11,7 +11,7 @@
   "s06": "Tecnicamente: o sensor envia oito pulsos rápidos de som a quarenta quilohertz, agudos demais para ouvirmos. Depois mede quanto o eco demora.",
   "s07": "A placa mede esse tempo em microssegundos. Divida por cinquenta e oito e você tem centímetros. O som vai e volta, e o cinquenta e oito já cuida disso.",
   "s08": "A diferença do cânion: este sensor só olha para a frente, num cone estreito de uns quinze graus, de dois centímetros a quatro metros.",
-  "s09": "Vamos ligar. O sensor tem quatro pinos. VCC vai em cinco volts, GND no terra, trig no pino nove e echo no pino dez.",
+  "s09": "Vamos ligar. O sensor tem quatro pinos. V C C vai em cinco volts, G N D no terra, trig no pino nove e echo no pino dez.",
   "s10": "A perna positiva do buzzer vai no pino oito, a outra no terra.",
   "s11": "E três LEDs, cada um com um resistor de duzentos e vinte ohms: verde no pino quatro, amarelo no três, vermelho no dois. A perna longa vai para o pino.",
   "s12": "Primeiro, só a distância. Coloque trig em alto por dez microssegundos, e o sensor inicia uma medição.",

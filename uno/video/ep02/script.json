@@ -81,7 +81,7 @@
    "text": "Let's wire it. The sensor has four pins. V C C goes to five volts, G N D to ground, trig to pin nine, and echo to pin ten.",
    "sub": "Let's wire it. The sensor has four pins. VCC goes to 5 V, GND to ground, trig to pin 9, and echo to pin 10.",
    "tr": "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı pine.",
-   "dub": "Hadi bağlayalım. Sensörün dört pini var. VCC beş volta, GND toprağa, trig dokuz numaralı pine, echo da on numaralı pine.",
+   "dub": "Hadi bağlayalım. Sensörün dört pini var. Ve Ce Ce beş volta, Ge Ne De toprağa, trig dokuz numaralı pine, eko da on numaralı pine.",
    "chapter": "Wiring"
   },
   {
