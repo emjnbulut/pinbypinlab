@@ -97,3 +97,16 @@ Ep1 v5 `ZmSU1taUJ4s` scheduled 8 Dec 17:00 TR: A/B thumbs A vs B, playlist "Ardu
 ### 8 Dec 2026 ~01:30 - Ep1 promo Shorts scheduled
 TR `VCPQ8X236DU` 9 Dec 17:00, EN `Hicy5YeJjiU` 10 Dec 22:00 (`video/shorts/uno01`, upload copies `YAYIN/uno01/shorts`). TODO after Ep1 is public (8 Dec 17:00): Related video = Ep1 on both (open them from the Shorts list, not by URL).
 Emin goal (8 Dec): after the Shorts, work on Ep2 production, then Ep3, then stop.
+
+### 8 Dec 2026 ~04:00 - STOP POINT (usage limit) - resume here
+Done: Ep1 Shorts scheduled (TR 9 Dec 17:00, EN 10 Dec 22:00). Repo renamed emjnbulut/pinbypinlab (README = both courses,
+profile README updated; learning site stays in its own repo - Emin agreed). Ep2: 17 MC scenes rendered (video/mc/output/uno02_*),
+dub/sub/localize texts (DRAFT), V C C / G N D spelled for voices. Ep3: script v1 (31 seg, lint 0), SHOTS.md, b3d/ep03_3d.py
+(stills OK after navy-horizon fix), EN narration + retakes + build/schedule.json, dub/sub/localize texts (DRAFT, EP2_URL placeholder).
+Running when stopped: Ep2 assemble -> build.py audio/subs/compose (log uno/video/ep02/build/final_build.log).
+NEXT:
+1. Ep2: check the final video (tools_pacing, watch frames) -> dub.py uno/video/ep02 tr|hi|pt|es -> thumbnails -> draft to Emin.
+2. Ep3: re-run make_localize.py (real chapter times); node video/mc/tools/timing.mjs uno03; MC/IDE scenes uno03_*
+   (16 scenes, like uno02; needs timingUno03 in lib/uno.tsx); full Blender render (ep03_3d.py, one process per shot);
+   assemble/compose/dubs. Then stop (goal ends after Ep3).
+3. After Ep1 is public (8 Dec 17:00): Related video = Ep1 on Shorts VCPQ8X236DU + Hicy5YeJjiU.
