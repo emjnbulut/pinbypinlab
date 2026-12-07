@@ -74,8 +74,9 @@ def localize(yt, ep: Path, vid: str, dry: bool):
         print("no localize.json, titles left as they are")
         return
     loc = json.loads(f.read_text(encoding="utf-8"))
-    for lang, entry in loc.items():
-        entry["description"] = sitelink.apply(entry["description"], lang)
+    if "uno" not in ep.relative_to(ROOT).parts:  # the learning site is ESP32-only: no site line on Uno videos
+        for lang, entry in loc.items():
+            entry["description"] = sitelink.apply(entry["description"], lang)
     print("titles/descriptions:", ", ".join(loc))
     if dry:
         return
