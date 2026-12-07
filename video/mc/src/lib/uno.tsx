@@ -32,10 +32,13 @@ import {FONT, H, W} from '../style';
 
 import {makeTiming, until} from './ep10';
 import unoTimingData from '../timing/uno01.json';
+import unoTimingData02 from '../timing/uno02.json';
 export {exact, until, popIn, popOut, lit} from './ep10';
 
 /** Timing of the narrated Uno Ep1 scenes (src/timing/uno01.json <- node video/mc/tools/timing.mjs uno01). */
 export const timingUno = makeTiming(unoTimingData, 'uno01');
+/** Timing of the narrated Uno Ep2 scenes (src/timing/uno02.json). */
+export const timingUno02 = makeTiming(unoTimingData02, 'uno02');
 type UnoTiming = ReturnType<typeof timingUno>;
 /**
  * Wait until the spoken word `w` (nth occurrence) minus `lead` seconds, so the
@@ -727,6 +730,8 @@ export class IdeWindow {
 
   public fs: number;
   public lh: number;
+  /** vertical code scroll in px (long sketches); set with setScroll before creating boxes */
+  public scrollPx = 0;
   private codeLines: string[];
 
   public constructor(private readonly o: IdeOpts = {}) {
@@ -761,7 +766,13 @@ export class IdeWindow {
   }
   /** View y of the centre of code line i. */
   public lineY(i: number): number {
-    return -266 + i * this.lh + this.lh / 2 + WY;
+    return -266 + i * this.lh + this.lh / 2 + WY - this.scrollPx;
+  }
+  /** Scroll the code so that line `i` (0-based) is the first visible line. */
+  public setScroll(i: number) {
+    this.scrollPx = i * this.lh;
+    this.codeNode().y(-240 - this.scrollPx);
+    this.gutter().y(-240 - this.scrollPx);
   }
   public get lines(): string[] {
     return this.codeLines;
@@ -1020,7 +1031,7 @@ export class IdeWindow {
   /** Highlight lines a..b (0-based, inclusive) with the copper band. */
   public *hl(a: number, b = a, dur = 0.25, dim = true): ThreadGenerator {
     const h = (b - a + 1) * this.lh;
-    const y = -240 + a * this.lh + h / 2;
+    const y = -240 + a * this.lh + h / 2 - this.scrollPx;
     const first = this.band().opacity() < 0.05;
     if (first) {
       this.band().y(y);
@@ -1050,7 +1061,7 @@ export class IdeWindow {
       <Rect
         ref={ref}
         x={-822 + 128 + ((c0 + c1) / 2) * ADV * this.fs}
-        y={-240 + i * this.lh + this.lh / 2}
+        y={-240 + i * this.lh + this.lh / 2 - this.scrollPx}
         width={w}
         height={this.lh + 6}
         radius={7}

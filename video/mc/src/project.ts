@@ -94,6 +94,23 @@ import uno01_trouble_sync from './scenes/uno01_trouble_sync?scene';
 import uno01_trouble_busy from './scenes/uno01_trouble_busy?scene';
 import uno01_trouble_linux from './scenes/uno01_trouble_linux?scene';
 import uno01_recap from './scenes/uno01_recap?scene';
+import uno02_explain from './scenes/uno02_explain?scene';
+import uno02_explain_answer from './scenes/uno02_explain_answer?scene';
+import uno02_formula from './scenes/uno02_formula?scene';
+import uno02_limit from './scenes/uno02_limit?scene';
+import uno02_map_code from './scenes/uno02_map_code?scene';
+import uno02_millis_code from './scenes/uno02_millis_code?scene';
+import uno02_millis_code2 from './scenes/uno02_millis_code2?scene';
+import uno02_mistake_buzzer from './scenes/uno02_mistake_buzzer?scene';
+import uno02_mistake_soft from './scenes/uno02_mistake_soft?scene';
+import uno02_predict from './scenes/uno02_predict?scene';
+import uno02_recap from './scenes/uno02_recap?scene';
+import uno02_step1_code from './scenes/uno02_step1_code?scene';
+import uno02_step1_monitor from './scenes/uno02_step1_monitor?scene';
+import uno02_step1_pulsein from './scenes/uno02_step1_pulsein?scene';
+import uno02_tone_code from './scenes/uno02_tone_code?scene';
+import uno02_zones from './scenes/uno02_zones?scene';
+import uno02_zones2 from './scenes/uno02_zones2?scene';
 
 /**
  * All scenes of the course live in this one project so the editor
@@ -189,5 +206,22 @@ export default makeProject({
     uno01_trouble_busy,
     uno01_trouble_linux,
     uno01_recap,
+    uno02_explain,
+    uno02_explain_answer,
+    uno02_formula,
+    uno02_limit,
+    uno02_map_code,
+    uno02_millis_code,
+    uno02_millis_code2,
+    uno02_mistake_buzzer,
+    uno02_mistake_soft,
+    uno02_predict,
+    uno02_recap,
+    uno02_step1_code,
+    uno02_step1_monitor,
+    uno02_step1_pulsein,
+    uno02_tone_code,
+    uno02_zones,
+    uno02_zones2,
   ],
 });
