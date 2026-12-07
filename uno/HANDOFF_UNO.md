@@ -93,3 +93,7 @@ NOT DONE yet:
 
 ### 8 Dec 2026 ~01:00 - Ep1 published (scheduled)
 Ep1 v5 `ZmSU1taUJ4s` scheduled 8 Dec 17:00 TR: A/B thumbs A vs B, playlist "Arduino Made Simple - Full Beginner Course" (PLMbQZyGaNr3M), 12 subs + 12 titles via `.venv/Scripts/python.exe tools/publish.py uno/video/ep01 ZmSU1taUJ4s`, 4 dubs + per-language A thumbs, end screen from 8:05. Next: Ep2 (link back to Ep1, then Ep1 end screen video -> Ep2).
+
+### 8 Dec 2026 ~01:30 - Ep1 promo Shorts scheduled
+TR `VCPQ8X236DU` 9 Dec 17:00, EN `Hicy5YeJjiU` 10 Dec 22:00 (`video/shorts/uno01`, upload copies `YAYIN/uno01/shorts`). TODO after Ep1 is public (8 Dec 17:00): Related video = Ep1 on both (open them from the Shorts list, not by URL).
+Emin goal (8 Dec): after the Shorts, work on Ep2 production, then Ep3, then stop.
