@@ -17,7 +17,7 @@ LED's color, and the page itself counts every command. What would you control wi
 comments!
 
 Build it with Episode 12: https://youtu.be/U6xyZDmtq6o
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/12-phone-control
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
@@ -40,7 +40,7 @@ adresinde açıyor. Sayfadaki her düğme bir bağlantı; dokununca bağlantı k
 rengini değiştiriyor, sayfa da her komutu sayıyor. Telefonunla neyi kontrol ederdin? Yorumlara yaz!
 
 12. bölümle kendin kur: https://youtu.be/U6xyZDmtq6o
-Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
+Kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/12-phone-control
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 

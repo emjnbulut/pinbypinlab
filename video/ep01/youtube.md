@@ -12,7 +12,7 @@ Learn the ESP32 from absolutely zero! In this first episode we install the Ardui
   https://espressif.github.io/arduino-esp32/package_esp32_index.json
 • CP2102 driver (Silicon Labs): https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers
 • CH340 driver (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html
-• All code + written lesson: https://github.com/emjnbulut/esp32-from-zero
+• All code + written lesson: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Intro

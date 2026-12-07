@@ -11,13 +11,13 @@ One puzzle with one answer (map() rounds down); on-screen text in the narration 
 Description EN:
 The obvious map() line almost never lights the top LED of a level bar: map() drops everything after the point, so level 3 only comes at the very last mark. Build the bar and the fix in Episode 8: https://youtu.be/1GYzg84mmAM
 
-Lesson + code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/08-map-and-level-bar
+Lesson + code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/08-map-and-level-bar
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Description TR:
 Akla ilk gelen map() satırı, seviye çubuğunun en üst LED'ini neredeyse hiç yakmaz: map() virgülden sonrasını atar, bu yüzden 3. seviye yalnızca en son çizgide gelir. Çubuğu ve çözümü Bölüm 8'de kurun: https://youtu.be/1GYzg84mmAM
 
-Ders + kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/08-map-and-level-bar
+Ders + kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/08-map-and-level-bar
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

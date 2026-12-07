@@ -554,7 +554,7 @@ sceneIn(sOutro, S1("s43") + 0.5);
   const cm = box(sOutro, 0, 580, 1920, 90, "", `<div style="display:flex;justify-content:center"><div class="yt-badge com">💬 &nbsp;Let's meet in the comments: which color did you mix?</div></div>`);
   hidden(cm); pop(cm, W("s45", "comments"));
   const gh = box(sOutro, 260, 720, 1400, 120, "card", `<div style="display:flex;align-items:center;gap:26px;height:120px;padding:0 50px">
-    <div style="font:600 36px var(--mono)">github.com/emjnbulut/esp32-from-zero</div></div>`);
+    <div style="font:600 36px var(--mono)">github.com/emjnbulut/pinbypinlab</div></div>`);
   hidden(gh); pop(gh, W("s45", "See"));
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 });
   TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });
@@ -565,7 +565,7 @@ sceneIn(sOutro, S1("s43") + 0.5);
  * narration walks through it; the lines being explained are highlighted (fullCode marks: [t, from, to]).
  * A tour replaces the separate full-code card (PRODUCTION_GUIDELINES.md section 7) for these sketches.
  * ==================================================================== */
-const REPO = "Full code: <b>github.com/emjnbulut/esp32-from-zero</b> → lessons/05-pwm-and-rgb · link in the description";
+const REPO = "Full code: <b>github.com/emjnbulut/pinbypinlab</b> → lessons/05-pwm-and-rgb · link in the description";
 const tour = (file, first, last, marks) => fullCode(stage, file + ".ino", SKETCHES[file], T(first) - 0.4, S1(last) + 0.4, REPO, marks);
 
 tour("pwm_levels", "s11t1", "s11t3", [

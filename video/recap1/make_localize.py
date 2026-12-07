@@ -19,7 +19,7 @@ TIMES = ["%d:%02d" % divmod(s, 60) for s in starts]
 # the credit lines are the same on every episode: take them from episode 5's description
 ep5 = json.loads((ROOT / "video" / "ep05" / "localize.json").read_text(encoding="utf-8"))["en"]["description"]
 CREDIT = "\n".join(l for l in ep5.split("\n") if l.startswith(("🎵", "🎙")))
-REPO = "https://github.com/emjnbulut/esp32-from-zero"
+REPO = "https://github.com/emjnbulut/pinbypinlab"
 LESSONS = REPO + "/tree/main/lessons"
 TAGS = "#ESP32 #Arduino #Programming #Electronics #Beginners"
 

@@ -92,7 +92,7 @@ T={
   ["Thanh mức đầy dần","Ôn tập: núm xoay và in trước","Ý tưởng: bản đồ thành phố","Dòng map(), từng phần một","Mã map_dimmer","Đảo ngược khoảng","Thanh mức như thanh pin","Nối LED vàng và xanh lá","Cái bẫy mức: map() làm tròn xuống","Mã level_bar","Lỗi thường gặp: LED cắm ngược","Đến lượt bạn: Rotary Safe Lock","Tóm tắt và bài tiếp theo"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/08-map-and-level-bar\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #map #Potentiometer #Electronics'
 loc={}

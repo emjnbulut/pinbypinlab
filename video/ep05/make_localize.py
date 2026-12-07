@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import bumpers
 
 CHAPTERS = ["s01", "s04", "s09", "s15", "s19", "s23", "s29", "s32", "s39", "s43", "s53"]
-REPO = "https://github.com/emjnbulut/esp32-from-zero"
+REPO = "https://github.com/emjnbulut/pinbypinlab"
 LESSON = REPO + "/tree/main/lessons/05-pwm"
 LAB = "https://emjnbulut.github.io/esp32-learning-lab/"
 CREDIT = ('Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: '

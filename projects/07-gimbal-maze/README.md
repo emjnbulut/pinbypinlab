@@ -1,6 +1,6 @@
 # 07 · 2 Eksenli 3D Baskı Gimbal Labirent (Blender + ESP32 Breadboard X-Ray)
 
-`esp32-from-zero` serisi için hazırlanan; **Blender 5.2 ile parametrik olarak modellenmiş 3D baskı 2 eksenli gimbal labirent** ve **kodlama karmaşasına girmeden breadboard / kablo mantığını öğreten 9:16 Shorts X-Ray animasyon projesi**.
+ESP32 From Zero serisi için hazırlanan; **Blender 5.2 ile parametrik olarak modellenmiş 3D baskı 2 eksenli gimbal labirent** ve **kodlama karmaşasına girmeden breadboard / kablo mantığını öğreten 9:16 Shorts X-Ray animasyon projesi**.
 
 | 3D Baskı Gimbal Labirent (Montajlı) | 3D Baskı Tablası Düzeni (Desteksiz) |
 | :---: | :---: |

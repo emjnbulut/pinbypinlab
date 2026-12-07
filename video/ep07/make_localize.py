@@ -92,7 +92,7 @@ T={
   ["Núm xoay điều khiển LED","Ôn tập: màu và dây chung","Núm xoay như cầu trượt","Nối dây núm xoay","Hàm analogRead()","Mã pot_read","Làm mờ LED: pot_dimmer","Ba vùng: pot_zones","Số đọc êm hơn","Gỡ lỗi: in trước","Quy tắc chân ESP32","Đến lượt bạn: Knob Blink Speed","Tóm tắt và bài tiếp theo"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/07-analog-input\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #Potentiometer #analogRead #Electronics'
 loc={}

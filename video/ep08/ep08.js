@@ -156,7 +156,7 @@ function ask(parent, kicker, q, t0, tAns, answer, opts) {
   return c;
 }
 function askTop(...a) { const c = ask(...a); css(c, { zIndex: 95 }); return c; }
-const repo = "Full code: <b>github.com/emjnbulut/esp32-from-zero</b> &rarr; lessons/08-map-and-level-bar";
+const repo = "Full code: <b>github.com/emjnbulut/pinbypinlab</b> &rarr; lessons/08-map-and-level-bar";
 function tour(file, t0, t1, marks) { return fullCode(stage, file + ".ino", SKETCHES[file], t0, t1, repo, marks); }
 function chapter(first, next) { const sc = SC(); span(sc, Math.max(0, T(first) - 0.45), next ? T(next) - 0.45 : null); return sc; }
 function title(sc, text, id) { const h = head(sc, text); show(h, T(id)); return h; }
@@ -593,7 +593,7 @@ const out = chapter("s50", null); title(out, "Three things you can now do", "s50
   const L = barLeds(next, 1120, 110, 70, 110, { row: true });
   L.leds.forEach((Ld, i) => Ld.drive((t) => (((Math.floor((t - T("s51")) / 1.2) % 3) + 3) % 3 === 2 - i ? 1 : 0)));
   note(out, "Post your safe lock code in the comments. One solution is in the lesson folder.", W("s51", "Post"), 650);
-  note(out, "github.com/emjnbulut/esp32-from-zero &rarr; lessons/08-map-and-level-bar", W("s51", "Post"), 790);
+  note(out, "github.com/emjnbulut/pinbypinlab &rarr; lessons/08-map-and-level-bar", W("s51", "Post"), 790);
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 }); TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });
 }
 window.__seek(0);

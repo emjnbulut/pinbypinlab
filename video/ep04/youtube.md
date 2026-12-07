@@ -7,8 +7,8 @@ ESP32 Buttons & millis(): Blink LEDs Without Blocking | ESP32 From Zero #4
 Press a button and one LED stops at once, while the other keeps blinking at its own speed. In this lesson you build that yourself: wire a push button on two breadboards, learn why floating pins misbehave and how INPUT_PULLUP fixes them, read the button with digitalRead, catch the edge of a press, tame button bounce, see why delay() freezes everything, and use millis() to do two things at once. At the end there is a challenge for you: the speed-shifter.
 
 🔗 Links
-• Lesson + all 5 sketches: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/04-buttons-and-millis
-• All code + lessons: https://github.com/emjnbulut/esp32-from-zero
+• Lesson + all 5 sketches: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/04-buttons-and-millis
+• All code + lessons: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Two things at once (demo)

@@ -9,8 +9,8 @@ ESP32 PWM: Make an LED Breathe with analogWrite() and millis() | ESP32 From Zero
 ## Description
 Make an LED fade smoothly and pause it instantly with a button. Learn PWM, duty cycle, analogWrite(), average voltage and a fade that uses millis() without missing a press.
 
-https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/05-pwm
-https://github.com/emjnbulut/esp32-from-zero
+https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/05-pwm
+https://github.com/emjnbulut/pinbypinlab
 https://emjnbulut.github.io/esp32-learning-lab/
 
 0:00 A breathing LED

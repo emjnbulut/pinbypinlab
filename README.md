@@ -1,17 +1,25 @@
-# ESP32 From Zero
+# Pin by Pin Lab
 
-A free, beginner-friendly video course that teaches the ESP32 microcontroller one small project at a time.
+Free, beginner-friendly electronics courses from the **Pin by Pin Lab** YouTube channel: one small project at a time,
+with every sketch, lesson and production script in this repository.
+
+- **Videos:** [Pin by Pin Lab on YouTube](https://www.youtube.com/channel/UCOGFzocCfvfYWiA5-MfHHwQ): English
+  narration, dubbed audio in Turkish, Hindi, Portuguese and Spanish, subtitles in 12 languages
+- **Courses in this repo:**
+  - [ESP32 From Zero](#esp32-from-zero): the ESP32 microcontroller, 18 episodes with one starter kit
+  - [Arduino Made Simple](#arduino-made-simple): the Arduino Uno, one real project per episode
+
+## ESP32 From Zero
+
 If you know a little C, you can follow along.
 
-- **Videos:** [Pin by Pin Lab on YouTube](https://www.youtube.com/channel/UCOGFzocCfvfYWiA5-MfHHwQ) ·
-  [full course playlist](https://www.youtube.com/playlist?list=PLEhjjsUBtWDk) — English narration, dubbed audio in
-  Turkish, Hindi, Portuguese and Spanish, subtitles in 12 languages
+- **Playlist:** [full course playlist](https://www.youtube.com/playlist?list=PLEhjjsUBtWDk)
 - **Practice in the browser:** [Pin by Pin Lab Learning Lab](https://emjnbulut.github.io/esp32-learning-lab/), a free
   ESP32 simulator with missions for the episodes ([source](https://github.com/emjnbulut/esp32-learning-lab))
 - **Episode plan:** the course has **18 episodes**, all with one starter kit — [CURRICULUM_v8.md](CURRICULUM_v8.md)
   (older plans: [CURRICULUM.md](CURRICULUM.md)) · pin plan: [PINMAP.md](PINMAP.md)
 
-## Episodes
+### Episodes
 
 | # | Episode | Video | Lesson + code |
 |---|---------|-------|---------------|
@@ -40,7 +48,7 @@ sensor + pump) come as **standalone videos** outside the course, in no fixed ord
 [projects/](projects) — SOS beacon, Pomodoro light, sunrise light, candle light, treasure detector (1 and 2), secret
 knock lock, gimbal maze.
 
-## What you need
+### What you need
 
 - An ESP32 development board (the series uses the "ESP-32S WiFi" starter kit: 30-pin DevKit, CP2102 USB chip)
 - A micro USB **data** cable (some cables only charge)
@@ -48,18 +56,29 @@ knock lock, gimbal maze.
   esp32 board package
 - From Episode 10 on: the kit's 0.96" I2C OLED, passive buzzer and sensors; libraries are named in each lesson
 
-## Arduino Made Simple (second series, in production)
+## Arduino Made Simple
 
-A new series for the **Arduino Uno**, made on the same channel: [uno/](uno). Every sketch is checked in a local AVR
-simulator (`uno/sim`, avr8js) before it goes into a video. Lessons in [uno/lessons](uno/lessons): setup + Blink,
-parking sensor (HC-SR04), automatic barrier (servo), radar, Simon game.
+The second series on the channel, for the **Arduino Uno**: [uno/](uno). Every sketch is checked in a local AVR
+simulator ([uno/sim](uno/sim), avr8js) before it goes into a video.
+
+- **Playlist:** [Arduino Made Simple - Full Beginner Course](https://www.youtube.com/playlist?list=PLMbQZyGaNr3M)
+
+| # | Episode | Video | Lesson + code |
+|---|---------|-------|---------------|
+| 01 | Set Up Your Arduino Uno (IDE 2, port, clone driver, Blink) | [watch](https://youtu.be/ZmSU1taUJ4s) (from 8 Dec 2026) | [01-setup](uno/lessons/01-setup) |
+| 02 | Car parking sensor (HC-SR04, buzzer, 3 LEDs) | in production | [02-parking-sensor](uno/lessons/02-parking-sensor) |
+| 03 | Automatic barrier (servo) | in production | [03-automatic-barrier](uno/lessons/03-automatic-barrier) |
+| 04 | Radar (ultrasonic sensor on a servo) | planned | [04-radar](uno/lessons/04-radar) |
+| 08 | Simon memory game | planned | [08-simon](uno/lessons/08-simon) |
+
+Season plan: [uno/PLAN.md](uno/PLAN.md).
 
 ## Repository layout
 
 ```
 lessons/NN-name/     README.md (written lesson) + code/ (sketches for Arduino IDE)
 projects/            extra build projects used in the Shorts
-video/epNN/          narration script (make_script.py -> script.json), translations, shot lists
+video/epNN/          ESP32 From Zero: narration script (make_script.py -> script.json), translations, shot lists
 video/b3d/           Blender kit: breadboard, ESP32, parts, camera grammar, frame assembly
 video/mc/            Motion Canvas scenes for code and diagrams
 video/short3d/       vertical Shorts

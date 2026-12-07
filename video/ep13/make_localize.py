@@ -118,7 +118,7 @@ T={
   ["Kết quả","Bên trong DHT11","Thư viện đầu tiên","Đấu dây","Ba dòng mã","Màu sắc và điện thoại","Lỗi thường gặp và đến lượt bạn"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/13-weather-station\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #DHT11 #WeatherStation #Electronics'
 TAGS='ESP32 weather station, ESP32 DHT11, DHT11 Arduino IDE, ESP32 temperature humidity, ESP32 phone weather station, DHT sensor library, ESP32 softAP, ESP32 web server, ESP32 millis, ESP32 isnan, DHT11 wiring, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE'

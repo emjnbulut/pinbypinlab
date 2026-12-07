@@ -115,7 +115,7 @@ T={
   ["Báo động bắt kẻ lẻn vào","Cảm biến chuyển động PIR","Nối dây từng bước","Mã: bốn bước và còi hú","Mã: cách đây bao lâu?","Còi chủ động và thụ động","Thử nghiệm và vấn đề thường gặp","Đến lượt bạn"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/11-motion-alarm\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #PIR #MotionSensor #Electronics'
 TAGS='ESP32 PIR sensor, ESP32 motion sensor, ESP32 motion alarm, ESP32 HC-SR501, HC-SR501 tutorial, ESP32 alarm project, ESP32 security alarm, ESP32 PIR buzzer, ESP32 passive buzzer siren, ESP32 tone siren, ESP32 millis, ESP32 state machine, ESP32 OLED, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, Arduino PIR sensor, Arduino motion detector, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE'

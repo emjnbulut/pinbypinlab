@@ -110,7 +110,7 @@ T={
   ["Vạch qua đường hoạt động","Ôn tập: map() và millis()","Kế hoạch: linh kiện, không dây mới","Vì sao chuỗi delay() thất bại","Ý tưởng: máy giặt","Mã crossing","Bước 0 đến 3 và đồng hồ","Dự đoán và chạy vạch qua đường","Ý tưởng: vé gửi xe","Mã press_time","Lỗi thường gặp: thiếu thời điểm bắt đầu mới","Đến lượt bạn: chế độ người đi bộ chậm","Tóm tắt và bài tiếp theo"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/09-mini-project-1\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #StateMachine #TrafficLight #Electronics'
 loc={}

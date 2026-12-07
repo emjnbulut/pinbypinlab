@@ -13,9 +13,9 @@ Control your ESP32 from your phone, with no app, no cable and no home Wi-Fi: the
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Previous episode: https://youtu.be/g_RVr4su9hI
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/12-phone-control
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Tap red, the light turns red
@@ -41,9 +41,9 @@ ESP32'yi telefonundan kontrol et: uygulama yok, kablo yok, ev Wi-Fi'ı yok. Kart
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
 Önceki bölüm: https://youtu.be/g_RVr4su9hI
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/12-phone-control
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/12-phone-control
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Kırmızıya dokun, ışık kırmızı olsun

@@ -15,7 +15,7 @@ licenses are not overridden. The separate simulator application has its own repo
 ## Historical boundary
 
 Last commit before this policy:
-[4b6c309493c5953dbf37a60bbf7ecc8de24663eb](https://github.com/emjnbulut/esp32-from-zero/tree/4b6c309493c5953dbf37a60bbf7ecc8de24663eb).
+[4b6c309493c5953dbf37a60bbf7ecc8de24663eb](https://github.com/emjnbulut/pinbypinlab/tree/4b6c309493c5953dbf37a60bbf7ecc8de24663eb).
 The earlier root LICENSE contained MIT; README specified MIT for code/tools and CC BY 4.0
 for lesson text, diagrams and video sources. Those grants remain available, including their
 commercial permissions. This change does not alter license settings on existing YouTube uploads.

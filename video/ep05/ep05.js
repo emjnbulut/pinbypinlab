@@ -471,7 +471,7 @@ span(sAw, B("s18", "s19"), B("s21", "s23"));
 /* ======================================================================
  * CODE TOUR 1: pwm_levels (s23-s27) - whole sketch, highlighted lines, live "now" value, predict pause
  * ==================================================================== */
-const REPO = "<b>github.com/emjnbulut/esp32-from-zero</b> → lessons/05-pwm · link in the description";
+const REPO = "<b>github.com/emjnbulut/pinbypinlab</b> → lessons/05-pwm · link in the description";
 /** footer of a code tour: live values on the left (filled by a dyn), the repo path on the right */
 const nowFoot = (key) => `<div class="fc-now"><div class="live" id="${key}"></div><div class="repo">${REPO}</div></div>`;
 function liveVals(key, fn) {
@@ -792,7 +792,7 @@ span(sOut, B("s54", "s55"));
   G.drive((t) => { const k = tri(t, 0, 8) * 255; return [k, 255 - k * 0.6, 255 - k]; });
   const cm = box(sOut, 0, 640, 1920, 100, "", `<div style="display:flex;justify-content:center"><div class="yt-badge com" style="font-size:38px;padding:20px 40px">💬 &nbsp;Tell me in the comments: what would you make breathe?</div></div>`);
   hidden(cm); pop(cm, W("s56", "comments"));
-  const gh = box(sOut, 360, 800, 1200, 100, "card", `<div style="display:flex;align-items:center;justify-content:center;height:100px;font:600 34px var(--mono)">github.com/emjnbulut/esp32-from-zero</div>`);
+  const gh = box(sOut, 360, 800, 1200, 100, "card", `<div style="display:flex;align-items:center;justify-content:center;height:100px;font:600 34px var(--mono)">github.com/emjnbulut/pinbypinlab</div>`);
   hidden(gh); pop(gh, W("s56", "See"));
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 });
   TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });

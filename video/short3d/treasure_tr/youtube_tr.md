@@ -15,7 +15,7 @@ Düğmenin üstünde bir yere hazine saklı. Uzaktayken RGB LED buz mavisi, buzz
 
 Kullanılan parçalar: ESP32 DevKit, 0.96" OLED ekran (SSD1306), pasif buzzer, buton, 10k potansiyometre, RGB LED + 3 adet 220 Ω direnç, iki breadboard ve kablolar. Devre, 10. bölümün devresi + potansiyometre + RGB LED.
 
-Kodun tamamı (Türkçe/İngilizce açıklamalı): https://github.com/emjnbulut/esp32-from-zero/tree/main/projects/08-treasure-detector-2
+Kodun tamamı (Türkçe/İngilizce açıklamalı): https://github.com/emjnbulut/pinbypinlab/tree/main/projects/08-treasure-detector-2
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/

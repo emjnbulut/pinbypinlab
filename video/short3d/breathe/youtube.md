@@ -17,7 +17,7 @@ the board's own Wi-Fi, no app and no router. Give it a minute and the humidity s
 get it? Tell me your number in the comments!
 
 Build it with Episode 13: EP13_URL
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/13-weather-station
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/13-weather-station
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
@@ -40,7 +40,7 @@ fazla nemliyse mor. Aynı sayılar telefonumda da var, kartın kendi Wi-Fi ağı
 modem yok. Bir dakika bekleyince nem yavaş yavaş geri düşüyor. Sen kaça çıkarabilirsin? Sayını yorumlara yaz!
 
 13. bölümle kendin kur: EP13_URL
-Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/13-weather-station
+Kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/13-weather-station
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 

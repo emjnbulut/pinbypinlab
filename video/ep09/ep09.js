@@ -154,7 +154,7 @@ function ask(parent, kicker, q, t0, tAns, answer, opts) {
   return c;
 }
 function askTop(...a) { const c = ask(...a); css(c, { zIndex: 95 }); return c; }
-const repo = "Full code: <b>github.com/emjnbulut/esp32-from-zero</b> &rarr; lessons/09-mini-project-1";
+const repo = "Full code: <b>github.com/emjnbulut/pinbypinlab</b> &rarr; lessons/09-mini-project-1";
 function tour(file, t0, t1, marks) { return fullCode(stage, file + ".ino", SKETCHES[file], t0, t1, repo, marks); }
 function chapter(first, next) { const sc = SC(); span(sc, Math.max(0, T(first) - 0.45), next ? T(next) - 0.45 : null); return sc; }
 function title(sc, text, id) { const h = head(sc, text); show(h, T(id)); return h; }
@@ -439,7 +439,7 @@ const out = chapter("s54", null); title(out, "Three things you built today", "s5
   const next = tile(out, 210, 200, 1500, 420, '<div class="kicker">NEXT: EPISODE 10 &middot; MINI PROJECT 1</div><div style="font:800 62px var(--display);margin-top:26px">A reflex game</div><div style="font:600 36px var(--ui);margin-top:20px;color:var(--muted)">On the same circuit, with a high score that survives unplugging.</div><div style="font-size:90px;margin-top:20px">⚡🏆</div>');
   hidden(next); show(next, T("s55"));
   note(out, "How long does your crossing's green last? Tell me in the comments.", W("s55", "comments") - 0.6, 690);
-  note(out, "github.com/emjnbulut/esp32-from-zero &rarr; lessons/09-mini-project-1", W("s55", "comments") - 0.6, 820);
+  note(out, "github.com/emjnbulut/pinbypinlab &rarr; lessons/09-mini-project-1", W("s55", "comments") - 0.6, 820);
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 }); TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });
 }
 window.__seek(0);

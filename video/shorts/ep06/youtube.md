@@ -11,13 +11,13 @@ One question with one answer; English on-screen text, EN/TR narration.
 Description EN:
 An RGB LED adds red, green and blue light. Red plus green makes yellow. Mix your own colours in Episode 6.
 
-Full course and code: https://github.com/emjnbulut/esp32-from-zero
+Full course and code: https://github.com/emjnbulut/pinbypinlab
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Description TR:
 RGB LED kırmızı, yeşil ve mavi ışığı toplar. Kırmızıyla yeşil sarı oluşturur. Bölüm 6'da kendi renklerinizi karıştırın.
 
-Kodlar: https://github.com/emjnbulut/esp32-from-zero
+Kodlar: https://github.com/emjnbulut/pinbypinlab
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

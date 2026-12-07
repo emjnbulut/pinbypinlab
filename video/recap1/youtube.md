@@ -11,8 +11,8 @@ How to Read ESP32 Code: Variables, setup() and loop() Explained | ESP32 From Zer
 Code still confusing? In this recap we go through all five sketches from episodes 1 to 4 and watch every variable change, line by line. You learn the three parts every sketch has (names, setup, loop), why a variable is the sketch's memory, how a button press is detected with lastState, and how millis() lets a sketch blink and read a button at the same time. Then three quick practice questions to test yourself.
 
 🔗 Links
-• All lessons + sketches: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons
-• All code: https://github.com/emjnbulut/esp32-from-zero
+• All lessons + sketches: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons
+• All code: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Five sketches (demo)

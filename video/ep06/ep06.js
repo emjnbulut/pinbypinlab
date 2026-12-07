@@ -247,7 +247,7 @@ function note(sc,text,id,y=840){
 function tile(sc,x,y,w,h,text,col="var(--teal)"){
  return box(sc,x,y,w,h,"card",'<div style="padding:32px;border-top:4px solid '+col+';border-radius:20px;height:100%;box-sizing:border-box">'+text+'</div>');
 }
-const repo="Full code: <b>github.com/emjnbulut/esp32-from-zero</b> &rarr; lessons/06-rgb";
+const repo="Full code: <b>github.com/emjnbulut/pinbypinlab</b> &rarr; lessons/06-rgb";
 function tour(file,first,last,marks){return fullCode(stage,file+".ino",SKETCHES[file],T(first)-0.4,S1(last)+0.2,repo,marks);}
 
 // Clip caps include compose fades and one extra frame of physical-source margin.
@@ -396,7 +396,7 @@ const out=chapter("s46",null);title(out,"Three things you can now explain","s46"
  const c=tile(out,115+i*575,230,540,360,'<div style="font:800 45px var(--display);color:var(--teal)">'+a+'</div><div style="font:600 33px/1.5 var(--ui);margin-top:25px">'+b+'</div>');hidden(c);pop(c,T("s46")+i*0.2);hide(c,T("s47")-0.15);});
  const next=tile(out,210,220,1500,350,'<div class="kicker">NEXT: EPISODE 7</div><div style="font:800 66px var(--display);margin-top:30px">Read a knob. Control brightness.</div><div style="font:600 36px var(--ui);margin-top:25px;color:var(--muted)">Potentiometer &rarr; analogRead() &rarr; LED</div>');
  hidden(next);pop(next,T("s47"));note(out,"Post your headlamp in the comments. One solution is in the lesson folder.","s47",700);
- note(out,"github.com/emjnbulut/esp32-from-zero &rarr; lessons/06-rgb","s47",850);
+ note(out,"github.com/emjnbulut/pinbypinlab &rarr; lessons/06-rgb","s47",850);
  const fade=box(stage,0,0,1920,1080,"");css(fade,{background:"#000",zIndex:200,opacity:0});TO(fade,D.schedule.duration-1.2,1.2,{opacity:1,ease:"none"});
 }
 window.__seek(0);

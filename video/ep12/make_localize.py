@@ -116,7 +116,7 @@ T={
   ["Chạm đỏ, đèn thành đỏ","Bo mạch mở Wi-Fi riêng","Trang thực đơn và server.on()","Vòng loop và phiếu gọi món","Mạch bạn đã có sẵn","Nạp mã, kết nối và chạm","Các vấn đề thường gặp","Đến lượt bạn"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/12-phone-control\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #WiFi #WebServer #Electronics'
 TAGS='ESP32 web server, ESP32 control from phone, ESP32 softAP, ESP32 access point, ESP32 WiFi, ESP32 no router, ESP32 WebServer library, ESP32 control LED from phone, ESP32 RGB LED web, ESP32 buzzer web, ESP32 phone remote, ESP32 hotspot, ESP32 without internet, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE'

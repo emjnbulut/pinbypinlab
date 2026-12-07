@@ -14,7 +14,7 @@ Covers the CH340 driver, fixing port not showing or "not in sync" errors, custom
 Arduino IDE: https://www.arduino.cc/en/software
 CH340 driver (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html
 Linux port fix: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup
 
 Chapters:
 0:00 The result
@@ -41,7 +41,7 @@ CH340 sürücüsü, port görünmeme veya "not in sync" hatalarının çözümü
 Arduino IDE: https://www.arduino.cc/en/software
 CH340 sürücüsü (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html
 Linux port çözümü: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux
-Kodlar: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup
+Kodlar: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup
 
 Bölümler:
 0:00 Sonuç

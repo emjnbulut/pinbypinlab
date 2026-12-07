@@ -7,8 +7,8 @@ ESP32 From Zero #2 — Pins, Breadboard & Your First LED Circuit
 Meet your ESP32's pins and the breadboard! We learn the power pins (3V3, 5V, GND), which GPIO pins are safe to use and which to avoid (flash, input-only, strapping, TX/RX), how a breadboard is wired inside, and build our first circuit: an LED with a 220 Ω resistor. No code needed.
 
 🔗 Links
-• Lesson + pin tables: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/02-board-and-breadboard
-• All code + lessons: https://github.com/emjnbulut/esp32-from-zero
+• Lesson + pin tables: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/02-board-and-breadboard
+• All code + lessons: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Intro

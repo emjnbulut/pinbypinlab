@@ -10,7 +10,7 @@ Description EN:
 A treasure hides somewhere on the knob. Cold blue means far away; closer, the RGB LED warms up to red and the red LED beeps faster, like a metal detector. Press the button on the spot: treasure found, and it hides somewhere new.
 Built only with what episodes 1-8 teach (knob, button, RGB LED, PWM, millis, map). Start with Episode 8: https://youtu.be/1GYzg84mmAM
 
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/projects/05-treasure-detector
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/projects/05-treasure-detector
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

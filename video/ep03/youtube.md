@@ -7,8 +7,8 @@ ESP32 From Zero #3 — Blink an LED: Your First Program That Controls Hardware
 Time for code to take control! We find out why the LED needs a 220 Ω resistor (Ohm's law, simply), move the resistor's leg from the + rail to GPIO 23 (red wire out), and write the classic Blink sketch with pinMode, digitalWrite and delay. Then we upload it, watch the board report each change in the Serial Monitor, and play with the timing.
 
 🔗 Links
-• Lesson + Blink code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/03-blink-an-led
-• All code + lessons: https://github.com/emjnbulut/esp32-from-zero
+• Lesson + Blink code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/03-blink-an-led
+• All code + lessons: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Intro

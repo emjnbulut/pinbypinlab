@@ -10,9 +10,9 @@ ESP32 Recap: PWM, RGB LED, analogRead, map() and State Machines in 7 Questions |
 
 A recap of episodes 5 to 10 in seven questions: how PWM makes a breathing LED, how the color LED mixes light, how analogRead() and map() turn a knob into a number, and how a state machine with goTo() remembers its steps. Grab a paper, pause after every question, and count your points at the end.
 
-Lessons: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons
+Lessons: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Start
 0:24 How it works: paper and pause
@@ -32,9 +32,9 @@ ESP32 Tekrar: PWM, RGB LED, analogRead, map() ve Durum Makineleri, 7 Soruda | ES
 
 5. bölümden 10. bölüme kadar yedi soruda bir tekrar: PWM nefes alan LED'i nasıl yapar, renkli LED ışığı nasıl karıştırır, analogRead() ve map() bir düğmeyi nasıl sayıya çevirir ve goTo() ile çalışan durum makinesi adımlarını nasıl hatırlar. Bir kağıt alın, her sorudan sonra videoyu durdurun ve sonda puanlarınızı sayın.
 
-Lessons: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons
+Lessons: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Başlangıç
 0:24 Nasıl işliyor: kağıt ve duraklat

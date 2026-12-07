@@ -10,9 +10,9 @@ ESP32 Reflex Game: a Record that Survives Power Off (Preferences) | ESP32 From Z
 
 Our first project finished: a reflex game. Red, yellow, then green, and you press as fast as you can. The reaction time is just the time spent in one step, the color LED shows how you did, and your best time is saved with Preferences, so it survives unplugging the board. Plus: the common mistake of saving every result, and your turn: a false start.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-game
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-game
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 The reflex game in action
 0:21 Recall: goTo() and the color LED
@@ -39,9 +39,9 @@ ESP32 Refleks Oyunu: Elektrik Kesilse de Kalan Rekor (Preferences) | ESP32 From 
 
 İlk projemiz tamam: bir refleks oyunu. Kırmızı, sarı, sonra yeşil; olabildiğince hızlı basıyorsunuz. Tepki süresi yalnızca tek bir adımda geçen süre, üç renkli LED nasıl yaptığınızı gösteriyor ve en iyi süreniz Preferences ile kaydediliyor; yani kartı fişten çeksiniz de kalıyor. Ayrıca: her sonucu kaydetme hatası ve sıra sizde: erken başlama.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-game
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-game
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Refleks oyunu iş başında
 0:21 Hatırlatma: goTo() ve üç renkli LED

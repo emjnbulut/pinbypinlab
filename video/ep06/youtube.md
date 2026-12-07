@@ -10,9 +10,9 @@ ESP32 RGB LED: Mix Any Color with One Button | ESP32 From Zero #6
 
 Make eight colors with one RGB LED, then choose colors and a smooth fade with a button. Learn setColor(), common cathode and common anode, a mode counter and ground-wire troubleshooting. Your challenge: a smart camping headlamp.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/06-rgb
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/06-rgb
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 One LED, your colors
 0:23 Recall: PWM and the loop
@@ -37,9 +37,9 @@ ESP32 RGB LED: Tek Butonla İstediğin Rengi Karıştır | ESP32 From Zero #6
 
 Bir RGB LED ile sekiz renk üretin, ardından bir butonla renk ve yumuşak geçiş seçin. setColor(), ortak katot ve anot, mod sayacı ve toprak kablosuyla hata bulmayı öğrenin. Göreviniz: akıllı kamp kafa lambası.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/06-rgb
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/06-rgb
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Tek LED, istediğiniz renkler
 0:23 Hatırlatma: PWM ve döngü

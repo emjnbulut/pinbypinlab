@@ -14,7 +14,7 @@ You press the crossing button and the walk light stays red. Is the circuit broke
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
-Lesson + code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/09-mini-project-1
+Lesson + code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/09-mini-project-1
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Description TR:
@@ -23,7 +23,7 @@ Yaya geçidinin butonuna basıyorsun ama yaya ışığı kırmızı kalıyor. De
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
 Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
-Ders + kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/09-mini-project-1
+Ders + kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/09-mini-project-1
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

@@ -110,73 +110,73 @@ LINKS = {
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "CH340 driver (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Linux port fix: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Code: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "tr": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "CH340 sürücüsü (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Linux port çözümü: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Kodlar: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Kodlar: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "hi": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "CH340 driver (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Linux port fix: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Code: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "pt": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "Driver CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Correção de porta no Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Código: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Código: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "es": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "Driver CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Solución de puerto en Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Código: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Código: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "de": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "CH340-Treiber (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Linux-Port-Fix: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Code: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "fr": (
         "Arduino IDE : https://www.arduino.cc/en/software\n"
         "Pilote CH340 (WCH) : https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Correctif port Linux : https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Code : https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Code : https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "ar": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "تعريف CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "حل المنفذ على Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "الكود: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "الكود: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "id": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "Driver CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Perbaikan port Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Kode: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Kode: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "ja": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "CH340ドライバ (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Linuxポート修正: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "コード: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "コード: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "ru": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "Драйвер CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Исправление порта в Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Код: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Код: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
     "vi": (
         "Arduino IDE: https://www.arduino.cc/en/software\n"
         "Driver CH340 (WCH): https://www.wch-ic.com/downloads/CH341SER_EXE.html\n"
         "Sửa lỗi cổng trên Linux: https://support.arduino.cc/hc/en-us/articles/9005041052444-Fix-udev-rules-on-Linux\n"
-        "Mã nguồn: https://github.com/emjnbulut/esp32-from-zero/tree/main/uno/lessons/01-setup"
+        "Mã nguồn: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/01-setup"
     ),
 }
 

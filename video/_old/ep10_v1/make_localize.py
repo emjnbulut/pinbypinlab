@@ -92,7 +92,7 @@ T={
   ["Trò chơi phản xạ hoạt động","Ôn tập: goTo() và LED màu","Kế hoạch: luật chơi, không dây mới","Ý tưởng: năm bước và vé gửi xe","Mã reflex_game","Bước 0 đến 2: đỏ và vàng","Bước 3: đo phản xạ","Thay đổi: từ 250 thành 200","Vì sao kỷ lục biến mất","Preferences: ngăn kéo","Lỗi thường gặp: lưu mọi kết quả","Đến lượt bạn: xuất phát sớm","Tóm tắt và bài tiếp theo"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/10-reflex-game\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #ReflexGame #Preferences #Electronics'
 TAGS='ESP32 reflex game, ESP32 Preferences, ESP32 save data power off, ESP32 getULong putULong, ESP32 reaction time, ESP32 state machine, ESP32 millis, ESP32 RGB LED, ESP32 for beginners, ESP32 projects, Arduino reflex game, ESP32 tutorial, ESP32 From Zero'

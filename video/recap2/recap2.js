@@ -148,7 +148,7 @@ function ask(parent, kicker, q, t0, tAns, answer, opts) {
   return c;
 }
 function askTop(...a) { const c = ask(...a); css(c, { zIndex: 95 }); return c; }
-const repo = "Full code: <b>github.com/emjnbulut/esp32-from-zero</b> &rarr; lessons";
+const repo = "Full code: <b>github.com/emjnbulut/pinbypinlab</b> &rarr; lessons";
 function tour(file, t0, t1, marks) { return fullCode(stage, file + ".ino", SKETCHES[file], t0, t1, repo, marks); }
 function chapter(first, next) { const sc = SC(); span(sc, Math.max(0, T(first) - 0.45), next ? T(next) - 0.45 : null); return sc; }
 function title(sc, text, id) { const h = head(sc, text); show(h, T(id)); return h; }
@@ -409,7 +409,7 @@ const out = chapter("s39", null); title(out, "Next", "s39");
   const next = tile(out, 210, 200, 1500, 420, '<div class="kicker">NEXT: EPISODE 11</div><div style="font:800 62px var(--display);margin-top:26px">A light sensor</div><div style="font:600 36px var(--ui);margin-top:20px;color:var(--muted)">A lamp that turns itself on when the room gets dark.</div><div style="font-size:90px;margin-top:20px">&#127769;&#128161;</div>');
   hidden(next); show(next, T("s39"));
   note(out, "Your score out of 7? Tell me in the comments.", W("s39", "comments") - 0.6, 690);
-  note(out, "github.com/emjnbulut/esp32-from-zero &rarr; lessons", W("s39", "comments") - 0.6, 820);
+  note(out, "github.com/emjnbulut/pinbypinlab &rarr; lessons", W("s39", "comments") - 0.6, 820);
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 }); TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });
 }
 window.__seek(0);

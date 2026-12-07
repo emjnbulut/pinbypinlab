@@ -12,9 +12,9 @@ Our first mini project: a pedestrian crossing with car lights, a walk light, a r
 
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/09-mini-project-1
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/09-mini-project-1
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 The crossing in action
@@ -44,9 +44,9 @@ ESP32 ile Akıllı Yaya Geçidi Yap | State Machine | ESP32 From Zero #9
 
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/09-mini-project-1
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/09-mini-project-1
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Yaya geçidi iş başında

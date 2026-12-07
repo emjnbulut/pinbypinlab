@@ -12,9 +12,9 @@ A reflex game with a real screen and a real beep, and a record that survives unp
 
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-oled
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-oled
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 The game that remembers
@@ -39,9 +39,9 @@ Gerçek bir ekranı ve gerçek bir bip sesi olan, kartı fişten çekseniz bile 
 
 Yeni misin? Bölüm 1'den başla: https://youtu.be/RyR4OEA7ESA
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-oled
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-oled
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 Tüm kurs oynatma listesi: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
 0:00 Hatırlayan oyun

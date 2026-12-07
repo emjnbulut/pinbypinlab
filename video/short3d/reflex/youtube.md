@@ -10,7 +10,7 @@ Wait for the beep, press as fast as you can. A tiny OLED screen shows your time,
 unplugging the board (Preferences). Post your best time in the comments!
 
 Build it with Episode 10: https://youtu.be/0tr5Sf8dJDY
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-oled
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-oled
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
@@ -23,7 +23,7 @@ Bip sesini bekle, olabildiğince hızlı bas. Küçük OLED ekran süreni göste
 kaybolmuyor (Preferences). En iyi süreni yorumlara yaz!
 
 10. bölümle kendin kur: https://youtu.be/0tr5Sf8dJDY
-Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/10-reflex-oled
+Kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/10-reflex-oled
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 

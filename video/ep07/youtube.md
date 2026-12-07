@@ -10,9 +10,9 @@ ESP32 Potentiometer: Read Any Knob with analogRead() | ESP32 From Zero #7
 
 Read a knob with analogRead(), dim an LED with it, split it into three zones, calm the reading by averaging, debug by printing first, and learn the ESP32 pin rules. Your challenge: Knob Blink Speed.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/07-analog-input
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/07-analog-input
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 A knob controls an LED
 0:22 Recall: color and the shared wire
@@ -39,9 +39,9 @@ ESP32 Potansiyometre: analogRead() ile Düğme Okuma | ESP32 From Zero #7
 
 Düğmeyi analogRead() ile okuyun, LED'i kısın, değeri üç bölgeye ayırın, ortalamayla okumayı sakinleştirin, önce yazdırarak hata bulun ve ESP32 pin kurallarını öğrenin. Göreviniz: Knob Blink Speed.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/07-analog-input
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/07-analog-input
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Düğme LED'i yönetiyor
 0:22 Hatırlatma: renk ve ortak kablo

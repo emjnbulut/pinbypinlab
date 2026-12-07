@@ -92,7 +92,7 @@ T={
   ["Bắt đầu","Cách hoạt động: giấy và tạm dừng","Phần 1: tạo ra ánh sáng (PWM và LED màu)","Phần 2: đọc núm xoay (analogRead và map)","Phần 3: nhớ các bước (state và ngăn kéo)","Điểm của bạn và tiếp theo"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nLessons: '+repo+'/tree/main/lessons\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #PWM #Electronics #Recap'
 TAGS='ESP32 recap, ESP32 PWM, ESP32 analogWrite, ESP32 RGB LED, ESP32 analogRead, Arduino map function, ESP32 state machine, ESP32 millis, ESP32 Preferences, ESP32 quiz, ESP32 for beginners, ESP32 tutorial, ESP32 From Zero'

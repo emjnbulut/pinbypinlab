@@ -11,13 +11,13 @@ One question with one answer; English on-screen text, EN/TR narration.
 Description EN:
 An ESP32 pin only switches on or off. PWM changes how long it stays on, so an LED looks dimmer or brighter. Make it breathe in Episode 5.
 
-Full course and code: https://github.com/emjnbulut/esp32-from-zero
+Full course and code: https://github.com/emjnbulut/pinbypinlab
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Description TR:
 ESP32 pini yalnızca açık veya kapalıdır. PWM, açık kalma süresini değiştirir; LED daha kısık veya parlak görünür. Bölüm 5'te nefes alan LED'i kurun.
 
-Kodlar: https://github.com/emjnbulut/esp32-from-zero
+Kodlar: https://github.com/emjnbulut/pinbypinlab
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
 
 Music: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

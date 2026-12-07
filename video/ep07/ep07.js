@@ -245,7 +245,7 @@ const nz = (i, seed = 1) => { const s = Math.sin(i * 12.9898 + seed * 78.233) * 
 /** what analogRead gives for a knob position 0..1: flattened a little near both ends, with a small jitter */
 const reading = (pos, i = 0) => Math.max(0, Math.min(4095, Math.round(4095 * pos + (nz(i, 3) - 0.5) * 24)));
 const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
-const repo = "Full code: <b>github.com/emjnbulut/esp32-from-zero</b> &rarr; lessons/07-analog-input";
+const repo = "Full code: <b>github.com/emjnbulut/pinbypinlab</b> &rarr; lessons/07-analog-input";
 function tour(file, t0, t1, marks) { return fullCode(stage, file + ".ino", SKETCHES[file], t0, t1, repo, marks); }
 function chapter(first, next) { const sc = SC(); span(sc, Math.max(0, T(first) - 0.45), next ? T(next) - 0.45 : null); return sc; }
 function askTop(...a) { const c = ask(...a); css(c, { zIndex: 95 }); return c; }
@@ -731,7 +731,7 @@ const out = chapter("s52", null); title(out, "Three things you can now explain",
     dyn((t) => { d.style.opacity = sweep(t, T("s53"), 4) * 3 > i ? "1" : ".15"; });
   });
   note(out, "Post your blink speed code in the comments. One solution is in the lesson folder.", W("s53", "Post"), 650);
-  note(out, "github.com/emjnbulut/esp32-from-zero &rarr; lessons/07-analog-input", W("s53", "Post"), 790);
+  note(out, "github.com/emjnbulut/pinbypinlab &rarr; lessons/07-analog-input", W("s53", "Post"), 790);
   const fade = box(stage, 0, 0, 1920, 1080, ""); css(fade, { background: "#000", zIndex: 200, opacity: 0 }); TO(fade, D.schedule.duration - 1.2, 1.2, { opacity: 1, ease: "none" });
 }
 window.__seek(0);

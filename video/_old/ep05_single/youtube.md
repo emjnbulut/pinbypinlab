@@ -7,8 +7,8 @@ ESP32 PWM & RGB LED: Smooth Fades and Any Color with analogWrite() | ESP32 From 
 One LED breathes in and out, another mixes any color you want, and a button switches between them. In this lesson you learn how PWM makes an on/off pin dim an LED, use analogWrite() with values from 0 to 255, check the average voltage with a multimeter, build a smooth fade with millis() that never blocks the button, wire an RGB LED with three resistors, write your own setColor() function and cycle color modes with one button. At the end: a challenge for you, the smart camping headlamp.
 
 🔗 Links
-• Lesson + all 5 sketches: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/05-pwm-and-rgb
-• All code + lessons: https://github.com/emjnbulut/esp32-from-zero
+• Lesson + all 5 sketches: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/05-pwm-and-rgb
+• All code + lessons: https://github.com/emjnbulut/pinbypinlab
 
 ⏱ Chapters
 0:00 Fade it, mix it (demo)

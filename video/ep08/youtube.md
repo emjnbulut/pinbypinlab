@@ -10,9 +10,9 @@ ESP32 map() Function: Knob Dimmer and LED Level Bar | ESP32 From Zero #8
 
 Turn one range of numbers into another with map(): a clearer knob dimmer, a knob that works backwards, and a 3-LED level bar that fills up like a volume meter. Plus why map() rounds down, the common backwards-LED mistake, and your challenge: the Rotary Safe Lock.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/08-map-and-level-bar
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/08-map-and-level-bar
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 The bar fills up
 0:24 Recall: the knob and printing first
@@ -39,9 +39,9 @@ ESP32 map() Fonksiyonu: Düğmeyle Dimmer ve LED Seviye Çubuğu | ESP32 From Ze
 
 map() ile bir sayı aralığını başka bir aralığa çevirin: daha anlaşılır bir düğme dimmer'ı, ters çalışan bir düğme ve ses göstergesi gibi dolan 3 LED'li bir seviye çubuğu. Ayrıca map()'in neden aşağı yuvarladığı, ters takılan LED hatası ve göreviniz: Döner Kasa Kilidi.
 
-Code + lesson: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/08-map-and-level-bar
+Code + lesson: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/08-map-and-level-bar
 Learning Lab: https://emjnbulut.github.io/esp32-learning-lab/
-Course source: https://github.com/emjnbulut/esp32-from-zero
+Course source: https://github.com/emjnbulut/pinbypinlab
 
 0:00 Çubuk doluyor
 0:24 Hatırlatma: düğme ve önce yazdırmak

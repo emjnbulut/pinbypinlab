@@ -110,7 +110,7 @@ T={
   ["Trò chơi biết nhớ","Màn hình OLED và I2C","Còi và nút nhấn","Nối dây từng bước","Mã: thư viện và show()","Trò chơi: bốn bước và một tiếng bíp","Preferences: ngăn kéo biết nhớ","Lỗi thường gặp và đến lượt bạn"]
  ]
 }
-repo='https://github.com/emjnbulut/esp32-from-zero'
+repo='https://github.com/emjnbulut/pinbypinlab'
 links='\n\nCode + lesson: '+repo+'/tree/main/lessons/10-reflex-oled\nLearning Lab: https://emjnbulut.github.io/esp32-learning-lab/\nCourse source: '+repo
 credit='\n\nMusic: "Lobby Time" by Kevin MacLeod (incompetech.com), CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\nNarration: Chatterbox TTS (Resemble AI, MIT), with the creator\'s own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/\n\n#ESP32 #Arduino #OLED #ReflexGame #Electronics'
 TAGS='ESP32 OLED, ESP32 OLED display tutorial, ESP32 SSD1306, ESP32 I2C OLED, ESP32 reflex game, ESP32 reaction time game, ESP32 Preferences, ESP32 save data power off, ESP32 putULong getULong, ESP32 passive buzzer, ESP32 tone, ESP32 buzzer, ESP32 push button, ESP32 project, ESP32 projects for beginners, ESP32 for beginners, ESP32 tutorial, Arduino reflex game, Arduino OLED, Adafruit SSD1306, ESP32 From Zero, ESP32 starter kit, ESP32 Arduino IDE'

@@ -16,7 +16,7 @@ siren from the buzzer, and the ESP32 stamps the time like a parking ticket, so w
 exactly when: "2 min ago". What would you guard? Tell me in the comments!
 
 Build it with Episode 11: EP11_URL
-Code: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/11-motion-alarm
+Code: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/11-motion-alarm
 New here? Start with Episode 1: https://youtu.be/RyR4OEA7ESA
 Full course playlist: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
@@ -39,7 +39,7 @@ tonlu siren ve ESP32 saati otopark bileti gibi damgalıyor. Geri döndüğünde 
 "2 min ago". Sen neyi korurdun? Yorumlara yaz!
 
 11. bölümle kendin kur: EP11_URL
-Kod: https://github.com/emjnbulut/esp32-from-zero/tree/main/lessons/11-motion-alarm
+Kod: https://github.com/emjnbulut/pinbypinlab/tree/main/lessons/11-motion-alarm
 Yeni misin? 1. bölümden başla: https://youtu.be/RyR4OEA7ESA
 Kursun tamamı: https://www.youtube.com/playlist?list=PLEhjjsUBtWDk
 
