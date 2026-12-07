@@ -1,0 +1,216 @@
+{
+ "episode": "uno01",
+ "engine": "chatterbox",
+ "source": "uno/video/ep01/build/ep01_final.mp4",
+ "schedule": "uno/video/ep01/build/schedule.json",
+ "music_ep": "uno/video/ep01",
+ "note": "Arduino Made Simple #1 promo Short (TR + EN), crops of the final Ep1 render. Related video = Ep1 ZmSU1taUJ4s. TR: Turkish on-screen text, 'siz' like the Ep1 TR dub.",
+ "cta": {
+  "en": "Full lesson",
+  "tr": "Dersin tamamı",
+  "sub": {
+   "en": "linked: related video",
+   "tr": "bağlantı: ilgili video"
+  }
+ },
+ "segments": [
+  {
+   "id": "h0",
+   "chip": {
+    "en": "ARDUINO MADE SIMPLE #1",
+    "tr": "ARDUINO BASİT #1"
+   },
+   "headline": {
+    "en": "Your first Arduino in 10 min",
+    "tr": "10 dakikada ilk Arduino'nuz"
+   },
+   "say": {
+    "en": "Ten minutes from now, this light could be blinking to your own code.",
+    "tr": "On dakika sonra bu ışık, sizin yazdığınız kodla yanıp sönebilir."
+   },
+   "show": {
+    "en": "Ten minutes from now, this light could be blinking to your own code.",
+    "tr": "On dakika sonra bu ışık, sizin yazdığınız kodla yanıp sönebilir."
+   },
+   "shots": [
+    {
+     "src": 0.45,
+     "crop": [
+      240,
+      0,
+      1080,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "chip": {
+    "en": "IT TALKS BACK",
+    "tr": "CEVAP VERİYOR"
+   },
+   "headline": {
+    "en": "Hello from the board",
+    "tr": "Karttan merhaba"
+   },
+   "say": {
+    "en": "And your board will talk back to your computer.",
+    "tr": "Ve kartınız, bilgisayarınıza cevap verecek."
+   },
+   "show": {
+    "en": "And your board will talk back to your computer.",
+    "tr": "Ve kartınız, bilgisayarınıza cevap verecek."
+   },
+   "shots": [
+    {
+     "src": 7.0,
+     "crop": [
+      90,
+      0,
+      1080,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "chip": {
+    "en": "SETUP",
+    "tr": "KURULUM"
+   },
+   "headline": {
+    "en": "Free IDE, one cable",
+    "tr": "Ücretsiz IDE, tek kablo"
+   },
+   "say": {
+    "en": "Install the free Arduino IDE, plug in the board, and pick the port.",
+    "tr": "Ücretsiz Arduino İ Di İ programını kurun, kartı takın ve portu seçin."
+   },
+   "show": {
+    "en": "Install the free Arduino IDE, plug in the board, and pick the port.",
+    "tr": "Ücretsiz Arduino IDE programını kurun, kartı takın ve portu seçin."
+   },
+   "shots": [
+    {
+     "src": 88.6,
+     "crop": [
+      200,
+      0,
+      1520,
+      1080
+     ]
+    },
+    {
+     "src": 121.0,
+     "crop": [
+      420,
+      0,
+      1500,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "chip": {
+    "en": "CLONE BOARD?",
+    "tr": "KLON KART?"
+   },
+   "headline": {
+    "en": "One extra driver",
+    "tr": "Bir sürücü daha"
+   },
+   "say": {
+    "en": "Got a cheap clone board? It just needs one extra driver.",
+    "tr": "Ucuz bir klon kart mı aldınız? Sadece bir sürücü daha gerekiyor."
+   },
+   "show": {
+    "en": "Got a cheap clone board? It just needs one extra driver.",
+    "tr": "Ucuz bir klon kart mı aldınız? Sadece bir sürücü daha gerekiyor."
+   },
+   "shots": [
+    {
+     "src": 152.6,
+     "crop": [
+      940,
+      230,
+      900,
+      700
+     ]
+    },
+    {
+     "src": 187.6,
+     "crop": [
+      360,
+      40,
+      1200,
+      880
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "chip": {
+    "en": "NO PORT?",
+    "tr": "PORT YOK MU?"
+   },
+   "headline": {
+    "en": "Check the cable",
+    "tr": "Kabloya bakın"
+   },
+   "say": {
+    "en": "No port at all? Check the cable. Some cables only charge.",
+    "tr": "Port hiç görünmüyor mu? Kabloya bakın. Bazı kablolar sadece şarj eder."
+   },
+   "show": {
+    "en": "No port at all? Check the cable. Some cables only charge.",
+    "tr": "Port hiç görünmüyor mu? Kabloya bakın. Bazı kablolar sadece şarj eder."
+   },
+   "shots": [
+    {
+     "src": 49.6,
+     "crop": [
+      600,
+      0,
+      1080,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "chip": {
+    "en": "START HERE",
+    "tr": "BURADAN BAŞLAYIN"
+   },
+   "headline": {
+    "en": "Episode 1: full setup",
+    "tr": "Bölüm 1: tam kurulum"
+   },
+   "say": {
+    "en": "The full setup, step by step, is in Episode 1. The link is right below.",
+    "tr": "Adım adım tam kurulum, birinci bölümde. Bağlantı hemen aşağıda."
+   },
+   "show": {
+    "en": "The full setup, step by step, is in Episode 1. The link is right below.",
+    "tr": "Adım adım tam kurulum, birinci bölümde. Bağlantı hemen aşağıda."
+   },
+   "shots": [
+    {
+     "src": 310.5,
+     "crop": [
+      420,
+      0,
+      1080,
+      1080
+     ]
+    }
+   ]
+  }
+ ]
+}

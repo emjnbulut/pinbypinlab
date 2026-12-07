@@ -198,16 +198,17 @@ def main(sdir: Path, lang: str):
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[panel]",
          "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", str(out / "panel.mp4")])
 
-    # 4. audio: narration + music bed
+    # 4. audio: narration + music bed ("music_ep": a series with its own track, e.g. uno/video/ep01)
+    mep = ROOT / spec["music_ep"] if "music_ep" in spec else None
     buf = np.zeros(int((duration + (0 if loop else 1)) * SR), dtype=np.float32)
     for sid in ids:
         a = decode(out / f"{sid}.mp3")
         i = int(sched[sid]["start"] * SR)
         buf[i:i + len(a)] += a[: len(buf) - i]
     if loop:
-        buf = music.mix(buf, SR, decode, level=0.12, seamless=True)
+        buf = music.mix(buf, SR, decode, level=0.12, seamless=True, ep=mep)
     else:
-        buf = music.mix(buf, SR, decode, level=0.12, fade_in=0, fade_out=1.5)
+        buf = music.mix(buf, SR, decode, level=0.12, fade_in=0, fade_out=1.5, ep=mep)
     buf = buf / (np.max(np.abs(buf)) or 1) * 0.9
     run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(out / "audio.wav")],
         input=(buf * 32767).astype(np.int16).tobytes())
