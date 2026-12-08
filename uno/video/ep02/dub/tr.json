@@ -19,7 +19,7 @@
   "s16": "Şimdi gerçek sensör. Mesafeyi bir trafik ışığındaki renkler gibi üç bölgeye ayırın. Elli santimetreden uzak: yeşil, sessizlik.",
   "s17": "Elli ile yirmi arası: sarı ve yaklaştıkça hızlanan bipler. Yirmiden yakın: kırmızı ve tek uzun ses.",
   "s18": "Mesafeyi ritme tek satır çeviriyor. map, elli santimetreyi altı yüz milisaniyede bir bipe, yirmi santimetreyi yüz elli milisaniyede bir bipe dönüştürür.",
-  "s19": "Bipin kendisi tone: bazıra bin hertzlik bir ses dalgası gönderir, ta ki no tone onu durdurana kadar.",
+  "s19": "Bipin kendisi tone: bazıra bin hertzlik bir ses gönderir, no tone onu durdurana kadar.",
   "s20": "İşin püf noktası şu: ritim için delay kullanmıyoruz. delay ile kart bipler arasında donar ve ölçmeyi bırakırdı.",
   "s21": "Onun yerine millis ile saate bakarız, yemek yaparken saate bakmak gibi: bip zamanı geldi mi? Gelmediyse tekrar ölç.",
   "s22": "Hadi test edelim. Araba uzaktan başlıyor: yeşil ve sessiz.",

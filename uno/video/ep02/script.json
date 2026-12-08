@@ -156,7 +156,7 @@
    "vis": "ide:tone_code",
    "text": "The beep itself is tone: it sends a sound wave of one thousand hertz to the buzzer, until noTone stops it.",
    "tr": "Bipin kendisi tone: buzzer'a bin hertzlik bir ses dalgası gönderir, ta ki noTone onu durdurana kadar.",
-   "dub": "Bipin kendisi tone: bazıra bin hertzlik bir ses dalgası gönderir, ta ki no tone onu durdurana kadar."
+   "dub": "Bipin kendisi tone: bazıra bin hertzlik bir ses gönderir, no tone onu durdurana kadar."
   },
   {
    "id": "s20",

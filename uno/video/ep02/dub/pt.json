@@ -12,7 +12,7 @@
   "s07": "A placa mede em microssegundos. Divida por cinquenta e oito e saem centímetros. O som vai e volta, e o cinquenta e oito cobre isso.",
   "s08": "Ele só olha em frente, num cone de uns quinze graus, de dois centímetros a quatro metros.",
   "s09": "Vamos ligar. O sensor tem quatro pinos. V C C vai em cinco volts, G N D no terra, trig no pino nove e echo no pino dez.",
-  "s10": "Buzzer: positivo no oito, outro no terra.",
+  "s10": "Buzzer: mais no oito, menos no terra.",
   "s11": "E três LEDs, cada um com um resistor de duzentos e vinte ohms: verde no pino quatro, amarelo no três, vermelho no dois. A perna longa vai para o pino.",
   "s12": "Primeiro, a distância: trig em alto dez microssegundos e o sensor mede.",
   "s13": "O pulseIn mede quanto o echo fica alto, em microssegundos. Sem retorno em trinta milissegundos, zero.",

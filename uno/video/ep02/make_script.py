@@ -163,6 +163,7 @@ DUB_FIT = {
     "s13": "Sonra pulseIn, echo'nun ne kadar HIGH kaldığını mikrosaniye olarak verir. Otuz milisaniyede yankı "
            "gelmezse sıfır verir.",
     "s15": "Yirmi civarı. Elinizi oynatın, sayı saniyede beş kez değişir.",
+    "s19": "Bipin kendisi tone: bazıra bin hertzlik bir ses gönderir, no tone onu durdurana kadar.",
     "s21": "Onun yerine millis ile saate bakarız, yemek yaparken saate bakmak gibi: bip zamanı geldi mi? "
            "Gelmediyse tekrar ölç.",
     "s25": "Sık bir sürpriz: yastığa ya da kazağa doğrultun, hiç görmeyebilir. Yumuşak şeyler sesi geri yollamak "

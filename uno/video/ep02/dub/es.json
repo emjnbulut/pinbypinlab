@@ -28,7 +28,7 @@
   "s23": "Más cerca: amarillo, pitidos lentos y luego rápidos.",
   "s24": "A veinte: rojo, y sonido largo. ¡Alto!",
   "s25": "Una sorpresa común: apúntalo a una almohada o un suéter y quizá ni lo vea. Lo suave se traga el sonido en vez de devolverlo.",
-  "s26": "Si solo hace clic o un pitido fijo, es activo. El nuestro es pasivo: toca la nota que envía tone.",
+  "s26": "Si solo hace clic o un pitido fijo, es activo; el nuestro, pasivo, toca la nota de tone.",
   "s27": "Pausa y dilo con tus palabras: ¿por qué no usar delay para el ritmo de los pitidos?",
   "s28": "Porque en un delay la placa no hace nada más, dejaría de medir, y los pitidos irían atrasados respecto al carro.",
   "s29": "Ya mides distancia con sonido, la vuelves luces y pitidos, y con millis la placa sigue ágil.",
