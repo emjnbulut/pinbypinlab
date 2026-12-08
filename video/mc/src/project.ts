@@ -111,6 +111,23 @@ import uno02_step1_pulsein from './scenes/uno02_step1_pulsein?scene';
 import uno02_tone_code from './scenes/uno02_tone_code?scene';
 import uno02_zones from './scenes/uno02_zones?scene';
 import uno02_zones2 from './scenes/uno02_zones2?scene';
+import uno03_range from './scenes/uno03_range?scene';
+import uno03_step1_code from './scenes/uno03_step1_code?scene';
+import uno03_step1_write from './scenes/uno03_step1_write?scene';
+import uno03_predict from './scenes/uno03_predict?scene';
+import uno03_rule from './scenes/uno03_rule?scene';
+import uno03_jitter from './scenes/uno03_jitter?scene';
+import uno03_two_limits from './scenes/uno03_two_limits?scene';
+import uno03_barrier_code from './scenes/uno03_barrier_code?scene';
+import uno03_smooth_code from './scenes/uno03_smooth_code?scene';
+import uno03_smooth_code2 from './scenes/uno03_smooth_code2?scene';
+import uno03_mistake_power from './scenes/uno03_mistake_power?scene';
+import uno03_mistake_power2 from './scenes/uno03_mistake_power2?scene';
+import uno03_mistake_growl from './scenes/uno03_mistake_growl?scene';
+import uno03_explain from './scenes/uno03_explain?scene';
+import uno03_explain_answer from './scenes/uno03_explain_answer?scene';
+import uno03_recap from './scenes/uno03_recap?scene';
+
 
 /**
  * All scenes of the course live in this one project so the editor
@@ -223,5 +240,22 @@ export default makeProject({
     uno02_tone_code,
     uno02_zones,
     uno02_zones2,
+uno03_range,
+    uno03_step1_code,
+    uno03_step1_write,
+    uno03_predict,
+    uno03_rule,
+    uno03_jitter,
+    uno03_two_limits,
+    uno03_barrier_code,
+    uno03_smooth_code,
+    uno03_smooth_code2,
+    uno03_mistake_power,
+    uno03_mistake_power2,
+    uno03_mistake_growl,
+    uno03_explain,
+    uno03_explain_answer,
+    uno03_recap,
+
   ],
 });

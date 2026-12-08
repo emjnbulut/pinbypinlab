@@ -33,12 +33,15 @@ import {FONT, H, W} from '../style';
 import {makeTiming, until} from './ep10';
 import unoTimingData from '../timing/uno01.json';
 import unoTimingData02 from '../timing/uno02.json';
+import unoTimingData03 from '../timing/uno03.json';
 export {exact, until, popIn, popOut, lit} from './ep10';
 
 /** Timing of the narrated Uno Ep1 scenes (src/timing/uno01.json <- node video/mc/tools/timing.mjs uno01). */
 export const timingUno = makeTiming(unoTimingData, 'uno01');
 /** Timing of the narrated Uno Ep2 scenes (src/timing/uno02.json). */
 export const timingUno02 = makeTiming(unoTimingData02, 'uno02');
+/** Timing of the narrated Uno Ep3 scenes (src/timing/uno03.json). */
+export const timingUno03 = makeTiming(unoTimingData03, 'uno03');
 type UnoTiming = ReturnType<typeof timingUno>;
 /**
  * Wait until the spoken word `w` (nth occurrence) minus `lead` seconds, so the
