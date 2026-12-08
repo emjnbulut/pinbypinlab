@@ -110,3 +110,15 @@ NEXT:
    (16 scenes, like uno02; needs timingUno03 in lib/uno.tsx); full Blender render (ep03_3d.py, one process per shot);
    assemble/compose/dubs. Then stop (goal ends after Ep3).
 3. After Ep1 is public (8 Dec 17:00): Related video = Ep1 on Shorts VCPQ8X236DU + Hicy5YeJjiU.
+
+### 8 Dec 2026 ~05:00-07:00 - goal: Ep2 + Ep3 ready (after the usage-limit reset)
+- Ep2 final built (298 s, pacing OK: 147 wpm talking, 1 still >=3 s, hook 3 cuts). QA found the echo shots (s05/s06) had a
+  black void on top and NO visible sound waves: the pulse rings were edge-only circles (wireframe modifier needs faces)
+  AND double-scaled to mm (kit_root is already mm). Fixed in ep02_3d.py: bevelled-curve arcs `place_pulse()`, navy horizon
+  + 9 m mat (same as Ep3), echo camera pulled back. hc_echo + hc_burst re-rendering (old frames in b3d/build/_old/).
+- Ep2/Ep3 thumbnails: `b3d/thumb.py` (exec's the shot script up to its render section) + `make_thumbs.mjs`
+  -> build/thumbs/thumb_{A,B}[_{tr,hi,pt,es}].jpg. Ep2 A "TOO CLOSE!" / B "PARKING SENSOR"; Ep3 A "OPENS BY ITSELF!" / B "AUTOMATIC BARRIER".
+- Ep2 dubs narrating (`dub.py uno/video/ep02 <l> --report`, logs build/dub_<l>_report.log); after the re-render:
+  assemble -> build.py compose -> dub.py (full) for tr/hi/pt/es.
+- Ep3: metadata re-run with real chapter times; MC scenes uno03_* being drawn by a Sonnet subagent (review before use);
+  full 3D render queued after the Ep2 re-render: uno/video/ep03/b3d/build/render_all.sh (logs build/render_<shot>.log).
