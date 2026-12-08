@@ -1,0 +1,27 @@
+07:10 ep03 dub2 hi 0 0 segment(s) need shortening
+07:15 ep03 dub2 pt 0 6 segment(s) need shortening
+07:20 ep03 dub2 es 0 10 segment(s) need shortening
+07:27 ep02 fixline pt [s02,s04,s10,s12,s16] 0
+07:27 ep02 dub3 pt 0 2 segment(s) need shortening
+07:41 ep02 fixline es [s02,s03,s08,s10,s12,s15,s16,s17,s19,s23,s26,s29] 0
+07:41 ep02 dub3 es 0 4 segment(s) need shortening
+07:48 ep03 fixline tr [s16,s19,s24,s25,s29] 0
+07:48 ep03 dub3 tr 0 1 segment(s) need shortening
+07:57 ep03 fixline pt [s05,s06,s16,s17,s21,s28] 0
+07:57 ep03 dub3 pt 0 0 segment(s) need shortening
+08:11 ep03 fixline es [s12,s15,s19,s22,s23,s24,s25,s26,s28,s30] 0
+08:11 ep03 dub3 es 0 3 segment(s) need shortening
+08:11 DUBS_DONE
+08:25 ep03 3D servo_intro exit 0 240 frames
+08:35 ep03 3D servo_door exit 0 254 frames
+09:01 ep03 3D servo_pulse exit 0 487 frames
+09:19 ep03 3D wire_servo exit 0 361 frames
+09:44 ep03 3D wire_hc exit 0 311 frames
+09:56 ep03 3D wire_leds exit 0 262 frames
+10:05 ep03 3D step1_sweep exit 0 339 frames
+10:12 ep03 3D test_approach exit 0 154 frames
+10:20 ep03 3D test_open exit 0 188 frames
+10:29 ep03 3D test_close exit 0 223 frames
+10:39 ep03 3D next_teaser exit 0 229 frames
+11:15 ep03 3D outro exit 0 854 frames
+11:15 SEQ_DONE

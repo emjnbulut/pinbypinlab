@@ -1,0 +1,13 @@
+05:32 ep02 3D hc_burst exit 0
+05:32 ep02 3D cold_car exit 0
+05:43 ep02 dub hi 0 4 segment(s) need shortening
+05:50 ep02 dub pt 0 21 segment(s) need shortening
+05:57 ep02 dub es 0 26 segment(s) need shortening
+06:00 ep02 dub tr 0 2 segment(s) need shortening
+06:06 ep03 dub tr 0 16 segment(s) need shortening
+06:16 ep03 dub hi 0 3 segment(s) need shortening
+06:24 ep03 dub pt 0 24 segment(s) need shortening
+06:31 ep03 dub es 0 27 segment(s) need shortening
+06:40 ep03 3D cold_car exit 0 169 frames
+06:49 ep03 3D cold_open exit 0 203 frames
+07:00 ep03 3D cold_title exit 0 209 frames

@@ -122,3 +122,15 @@ NEXT:
   assemble -> build.py compose -> dub.py (full) for tr/hi/pt/es.
 - Ep3: metadata re-run with real chapter times; MC scenes uno03_* being drawn by a Sonnet subagent (review before use);
   full 3D render queued after the Ep2 re-render: uno/video/ep03/b3d/build/render_all.sh (logs build/render_<shot>.log).
+
+### 8 Dec 2026 ~11:30 - Ep2 + Ep3 READY (drafts for Emin)
+- Both episodes complete: final video, 4 dubs (tr/hi/pt/es, all fit with NO speed-up warning), 12 subtitle languages,
+  thumbnails A/B x 5 languages, localize.json + youtube.md with real chapter times.
+- Drafts to watch: `uno/video/ep02/build/TASLAK/` and `uno/video/ep03/build/TASLAK/` (full quality + 720p EN + 720p TR).
+- Ep2: 298 s, -15.5 LUFS, audible piezo beeps (piezo:<Hz>:<s> sfx kind in video/b3d/assemble.py). Ep3: 300 s, -14.4 LUFS,
+  20 cuts, the two 3.6 s pauses (s14, s28) are the intended think-pauses.
+- Dub fit method that worked: text trims (DUB_FIT in make_script.py for TR, make_dubs.py for HI/PT/ES) + `cbx_fixline.py`
+  seed retakes for TTS pauses/glitches; then `dub_check.py` (Whisper). Ep3 HI s24 was garbled audio -> retaken.
+  HI dub_check flags almost every line (Whisper labels it Urdu / Latin-vs-Devanagari words): read the `heard:` text instead.
+- Run heavy jobs ONE at a time (Blender + Chatterbox/VoxCPM together get killed by the low-memory reaper).
+- Open: Ep3 description still has the EP2_URL placeholder (fill after Ep2 is uploaded); upload/schedule waits for Emin's watch.
