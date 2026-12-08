@@ -227,7 +227,7 @@
    "vis": "mc:recap",
    "text": "Now you can move a servo to any angle, move it smoothly with millis, and keep a system from twitching with two limits.",
    "tr": "Artık bir servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir ve iki sınırla bir sistemin seğirmesini önleyebilirsiniz.",
-   "dub": "Artık servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir, iki sınırla seğirmeyi önleyebilirsiniz.",
+   "dub": "Artık servoyu istediğiniz açıya götürüp millis ile yumuşakça oynatabilir, iki sınırla seğirmeyi önleyebilirsiniz.",
    "chapter": "What's next"
   },
   {

@@ -183,7 +183,7 @@ DUB_FIT = {
            "miliampere kadar çekebilir; bilgisayarın Yu Es Be portu ise genelde beş yüz verir.",
     "s25": "Çözüm: servoya ayrı bir beş voltluk kaynak verin, o kaynağın toprağını Arduino'nun toprağına bağlayın.",
     "s26": "Servo hırlıyorsa bir şeye dayanıyordur. Bu çok akım çeker; kola hareket edecek yer bırakın.",
-    "s29": "Artık servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir, iki sınırla seğirmeyi önleyebilirsiniz.",
+    "s29": "Artık servoyu istediğiniz açıya götürüp millis ile yumuşakça oynatabilir, iki sınırla seğirmeyi önleyebilirsiniz.",
 }
 for _d in S:
     if _d["id"] in DUB_FIT:

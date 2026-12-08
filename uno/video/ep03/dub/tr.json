@@ -29,7 +29,7 @@
   "s26": "Servo hırlıyorsa bir şeye dayanıyordur. Bu çok akım çeker; kola hareket edecek yer bırakın.",
   "s27": "Durdurun ve kendi cümlelerinizle söyleyin: bariyer neden tek bir mesafe yerine iki mesafe kullanıyor?",
   "s28": "Çünkü tek bir sınırın yakınında ölçüm titreşir ve kol seğirirdi. Açma ile kapatma arasındaki boşluk onu sakin tutar.",
-  "s29": "Artık servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir, iki sınırla seğirmeyi önleyebilirsiniz.",
+  "s29": "Artık servoyu istediğiniz açıya götürüp millis ile yumuşakça oynatabilir, iki sınırla seğirmeyi önleyebilirsiniz.",
   "s30": "Bir sonraki bölümde sensör servonun üstüne biniyor ve ikisi birlikte ekranınıza çizen bir radara dönüşüyor.",
   "s31": "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Siz bir servoyla neyi otomatik yapardınız? Yorumlarda yazın."
  }
