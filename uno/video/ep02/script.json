@@ -52,7 +52,7 @@
    "vis": "b3d:hc_echo",
    "text": "Think of shouting in a canyon and counting until the echo comes back. The longer you wait, the farther the wall.",
    "tr": "Bir vadide bağırıp yankı geri gelene kadar saydığınızı düşünün. Ne kadar uzun beklerseniz, duvar o kadar uzaktır.",
-   "dub": "Vadide bağırıp yankı dönene kadar saydığınızı düşünün. Ne kadar beklerseniz, duvar o kadar uzak."
+   "dub": "Vadide bağırıp yankıyı beklediğinizi düşünün: ne kadar uzun sürerse, duvar o kadar uzak."
   },
   {
    "id": "s06",
@@ -208,7 +208,7 @@
    "vis": "mc:mistake_buzzer",
    "text": "And if your buzzer only clicks or plays one fixed beep, you may have the active one. Ours is passive: it plays whatever note tone sends it.",
    "tr": "Buzzer'ınız sadece tık sesi çıkarıyorsa ya da hep aynı bipi çalıyorsa, elinizdeki aktif buzzer olabilir. Bizimki pasif: tone ona hangi notayı gönderirse onu çalar.",
-   "dub": "Bazırınız sadece tıklıyor ya da hep aynı bipi çalıyorsa, aktif bazır olabilir. Bizimki pasif: tone hangi notayı yollarsa onu çalar."
+   "dub": "Bazırınız sadece tıklıyor ya da tek bir bip çalıyorsa, aktif olabilir. Bizimki pasif: tone'un notasını çalar."
   },
   {
    "id": "s27",

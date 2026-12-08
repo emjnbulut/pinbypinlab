@@ -155,7 +155,7 @@ s("s31", "b3d:outro", "The code, the wiring and every link are in the descriptio
 # sped up, so only the spoken Turkish is shortened (meaning kept). The TR subtitle keeps the full sentence.
 DUB_FIT = {
     "s02": "Çok yaklaşınca uzun bir uyarı sesi ve kırmızı ışık. Tıpkı gerçek araba gibi.",
-    "s05": "Vadide bağırıp yankı dönene kadar saydığınızı düşünün. Ne kadar beklerseniz, duvar o kadar uzak.",
+    "s05": "Vadide bağırıp yankıyı beklediğinizi düşünün: ne kadar uzun sürerse, duvar o kadar uzak.",
     "s06": "Teknik olarak: sensör kırk kilohertzde sekiz kısa ses darbesi yollar, duyamayacağımız kadar tiz. "
            "Sonra yankının dönüş süresini ölçer.",
     "s10": "Bazırın artısı pin sekize, öbür bacağı toprağa.",
@@ -167,8 +167,7 @@ DUB_FIT = {
            "Gelmediyse tekrar ölç.",
     "s25": "Sık bir sürpriz: yastığa ya da kazağa doğrultun, hiç görmeyebilir. Yumuşak şeyler sesi geri yollamak "
            "yerine yutar.",
-    "s26": "Bazırınız sadece tıklıyor ya da hep aynı bipi çalıyorsa, aktif bazır olabilir. Bizimki pasif: tone hangi "
-           "notayı yollarsa onu çalar.",
+    "s26": "Bazırınız sadece tıklıyor ya da tek bir bip çalıyorsa, aktif olabilir. Bizimki pasif: tone'un notasını çalar.",
     "s29": "Artık sesle mesafe ölçebilir, bunu ışık ve bip ritmine çevirebilir, millis ile kartı tetikte tutabilirsiniz.",
 }
 for _d in S:
