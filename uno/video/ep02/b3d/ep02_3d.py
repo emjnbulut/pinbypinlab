@@ -135,11 +135,30 @@ def simulate(dist, t0, t1):
                 beeps.append(tt)
         events.append((tt, zone, on))
         tt += 0.005
+    # the sound, exactly as the sketch plays it: yellow = tone(1000) for BEEP_ON (70 ms), red = one continuous 1 kHz tone
+    sounds, red0 = [], None
+    for k, (te, zn, _o) in enumerate(events):
+        if zn == "red" and red0 is None:
+            red0 = te
+        if red0 is not None and (zn != "red" or k == len(events) - 1):
+            sounds.append((red0, f"piezo:1000:{te + 0.005 - red0:.3f}"))
+            red0 = None
+    for b in beeps:
+        if state_at(events, t0, b)[0] == "yellow":
+            sounds.append((b, f"piezo:1000:{BEEP_ON:.3f}"))
+    SOUNDS.extend(sounds)
 
     def state(t):
-        j = min(len(events) - 1, max(0, int((t - t0) / 0.005)))
-        return events[j][1], events[j][2]
+        return state_at(events, t0, t)
     return state, beeps
+
+
+def state_at(events, t0, t):
+    j = min(len(events) - 1, max(0, int(round((t - t0) / 0.005))))
+    return events[j][1], events[j][2]
+
+
+SOUNDS = []   # (shot-relative t, sfx kind) from the last simulate() calls; shot_spec() moves them into its sfx list
 
 
 # ======================================================================= scene
@@ -404,8 +423,10 @@ def shot_spec(sh):
     sfx, beeps = [], []
 
     def drive(cm_f):
+        SOUNDS.clear()
         st_, bp = simulate(cm_f, 0.0, dur)
         beeps.extend(bp)
+        sfx.extend((t_, kd) for t_, kd in SOUNDS if 0 <= t_ < dur)
         return st_
 
     if sid == "cold_car":         # car rolls in from 80 cm to ~22 cm; yellow beeps speed up

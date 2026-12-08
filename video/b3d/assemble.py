@@ -323,6 +323,9 @@ def sfx(ep: Path, duration: float):
     unknown = set()
     for e in events:
         make = SFX.get(e["kind"])
+        if not make and e["kind"].startswith("piezo:"):  # "piezo:<Hz>:<s>" = tone(Hz) for s seconds (Uno Ep2 buzzer)
+            _f, _d = (float(x) for x in e["kind"].split(":")[1:3])
+            make = (lambda f_=_f, d_=_d: piezo(f_, d_, 0.5))
         if not make:
             unknown.add(e["kind"])
             continue
