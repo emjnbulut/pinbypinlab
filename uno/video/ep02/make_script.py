@@ -151,6 +151,30 @@ s("s31", "b3d:outro", "The code, the wiring and every link are in the descriptio
   "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Evde park sensörünü nereye koyardınız? Yorumlarda yazın.",
   music="results")
 
+# Turkish dub fit pass (8 Dec): these lines ran 4-45 % longer than the English slot (dub.py --report); dubs are never
+# sped up, so only the spoken Turkish is shortened (meaning kept). The TR subtitle keeps the full sentence.
+DUB_FIT = {
+    "s02": "Çok yaklaşınca uzun bir uyarı sesi ve kırmızı ışık. Tıpkı gerçek araba gibi.",
+    "s05": "Vadide bağırıp yankı dönene kadar saydığınızı düşünün. Ne kadar beklerseniz, duvar o kadar uzak.",
+    "s06": "Teknik olarak: sensör kırk kilohertzde sekiz kısa ses darbesi yollar, duyamayacağımız kadar tiz. "
+           "Sonra yankının dönüş süresini ölçer.",
+    "s10": "Bazırın artısı pin sekize, öbür bacağı toprağa.",
+    "s12": "Önce sadece mesafe. trig'i on mikrosaniye HIGH yapın, ölçüm başlar.",
+    "s13": "Sonra pulseIn, echo'nun ne kadar HIGH kaldığını mikrosaniye olarak verir. Otuz milisaniyede yankı "
+           "gelmezse sıfır verir.",
+    "s15": "Yirmi civarı. Elinizi oynatın, sayı saniyede beş kez değişir.",
+    "s21": "Onun yerine millis ile saate bakarız, yemek yaparken saate bakmak gibi: bip zamanı geldi mi? "
+           "Gelmediyse tekrar ölç.",
+    "s25": "Sık bir sürpriz: yastığa ya da kazağa doğrultun, hiç görmeyebilir. Yumuşak şeyler sesi geri yollamak "
+           "yerine yutar.",
+    "s26": "Bazırınız sadece tıklıyor ya da hep aynı bipi çalıyorsa, aktif bazır olabilir. Bizimki pasif: tone hangi "
+           "notayı yollarsa onu çalar.",
+    "s29": "Artık sesle mesafe ölçebilir, bunu ışık ve bip ritmine çevirebilir, millis ile kartı tetikte tutabilirsiniz.",
+}
+for _d in S:
+    if _d["id"] in DUB_FIT:
+        _d["dub"] = DUB_FIT[_d["id"]]
+
 script = {"episode": "uno02", "series": "Arduino Made Simple", "mc_prefix": "uno02",
           "title": "I Built a Car Parking Sensor with Arduino (HC-SR04) | Arduino Made Simple #2",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6, "dub_stretch": False,
