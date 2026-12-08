@@ -17,15 +17,15 @@ Arduino Made Simple playlist: https://www.youtube.com/playlist?list=PLMbQZyGaNr3
 Code and wiring: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/03-automatic-barrier
 GitHub: https://github.com/emjnbulut/pinbypinlab
 
-Chapters (DRAFT - times to be filled after the edit):
+Chapters:
 0:00 The result
-0:00 Meet the servo
-0:00 Wiring
-0:00 Step 1: move the servo
-0:00 Step 2: the barrier logic
-0:00 The test
-0:00 Common mistakes
-0:00 What's next
+0:19 Meet the servo
+1:07 Wiring
+1:38 Step 1: move the servo
+2:20 Step 2: the barrier logic
+3:24 The test
+3:43 Common mistakes
+4:32 What's next
 
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
 Music: Intergalactic (YouTube Audio Library, no attribution needed).
@@ -45,15 +45,15 @@ Arduino Made Simple oynatma listesi: https://www.youtube.com/playlist?list=PLMbQ
 Kodlar ve bağlantı şeması: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/03-automatic-barrier
 GitHub: https://github.com/emjnbulut/pinbypinlab
 
-Bölümler (TASLAK - süreler kurgudan sonra eklenecek):
+Bölümler:
 0:00 Sonuç
-0:00 Servo ile tanışın
-0:00 Bağlantılar
-0:00 Adım 1: servoyu hareket ettir
-0:00 Adım 2: bariyer mantığı
-0:00 Test
-0:00 Sık yapılan hatalar
-0:00 Sırada ne var
+0:19 Servo ile tanışın
+1:07 Bağlantılar
+1:38 Adım 1: servoyu hareket ettir
+2:20 Adım 2: bariyer mantığı
+3:24 Test
+3:43 Sık yapılan hatalar
+4:32 Sırada ne var
 
 Narration: Chatterbox TTS (Resemble AI, MIT), with the creator's own voice. Accent references: LibriVox (public domain) and Google FLEURS (CC BY 4.0). https://creativecommons.org/licenses/by/4.0/
 Music: Intergalactic (YouTube Audio Library, no attribution needed).

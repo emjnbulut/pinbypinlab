@@ -18,7 +18,7 @@ import sys
 import bmesh
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P") + 1]))
 EP = os.path.dirname(HERE)
@@ -144,7 +144,7 @@ def simulate(dist, t0, t1):
 
 # ======================================================================= scene
 k = uk.UnoKit(tone="navy")
-k.mat_desk(size=(1500.0, 1700.0), center=(40.0, -520.0))
+k.mat_desk(size=(9000.0, 9000.0), center=(40.0, -520.0))   # big enough that low cameras never see past the mat
 F = k.breadboard("F", 20.0)
 uno = k.uno_r3(loc=(110, 105, 0), name="orig")
 uno.rotation_euler = (0, 0, math.radians(180))
@@ -226,18 +226,34 @@ k.box("wall_card", (90, 3, 60), (0, -1.5, 30), k.mat("wall_card", "#e9edf2", 0.6
 PULSE = []
 pm = k._emit_mat("pulse", "#7fe8de", 9.0)
 for i in range(8):
-    me = bpy.data.meshes.new(f"pulse{i}")
-    bm_ = bmesh.new()
-    bmesh.ops.create_circle(bm_, cap_ends=False, segments=48, radius=1.0)
-    bm_.to_mesh(me)
-    bm_.free()
-    ob = bpy.data.objects.new(f"pulse{i}", me)
-    me.materials.append(pm)
-    wf = ob.modifiers.new("w", "WIREFRAME")
-    wf.thickness, wf.use_relative_offset = 0.5, False
+    # an arc (")") with real thickness: a bevelled curve renders, an edge-only circle does not
+    cu = bpy.data.curves.new(f"pulse{i}", "CURVE")
+    cu.dimensions = "3D"
+    sp = cu.splines.new("POLY")
+    n_ = 25
+    sp.points.add(n_ - 1)
+    for j in range(n_):
+        a = math.radians(-55 + 110 * j / (n_ - 1))
+        sp.points[j].co = (math.cos(a), math.sin(a), 0.0, 1.0)
+    cu.bevel_depth, cu.bevel_resolution = 0.05, 2
+    cu.use_fill_caps = True
+    ob = bpy.data.objects.new(f"pulse{i}", cu)
+    cu.materials.append(pm)
     k._link(ob)
-    ob.rotation_euler = (math.radians(90), 0, 0)
     PULSE.append(ob)
+
+
+def place_pulse(ob, apex, r, out):
+    """apex: wavefront point (mm); r: arc radius (mm); out: True = travelling to the wall (-y)."""
+    d = V((0, -1, 0)) if out else V((0, 1, 0))
+    up = V((0, 0, 1))
+    m = Matrix((d, up, d.cross(up))).transposed()      # local X -> travel dir, local Y -> up
+    ob.rotation_euler = m.to_euler()
+    ob.location = apex - d * r                         # parent kit_root is already scaled to mm
+    ob.scale = (r,) * 3
+    ob.data.bevel_depth = 0.9 / r                      # ~0.9 mm thick at any size
+
+
 CAN_T = V((HCX - 13.0, FACE_Y, CAN_Z))
 CAN_R = V((HCX + 13.0, FACE_Y, CAN_Z))
 
@@ -261,6 +277,25 @@ bpy.context.scene.collection.objects.link(_lo)
 _lo.location = (HCX * MM - 0.08, -0.45, 0.42)
 _lo.rotation_euler = (0.25, -0.18, 0)
 k.glare(threshold=2.0)
+# low cameras look past the lit circle: a dim sun keeps the far mat visible and the camera sees a navy horizon
+# instead of black (lighting of the parts is unchanged: the navy only shows on camera rays) - same as ep03_3d.py
+_sd = bpy.data.lights.new("far_fill", "SUN")
+_sd.energy, _sd.angle, _sd.color = 0.35, math.radians(40), pbl.lin("#cfdcff")
+_so = bpy.data.objects.new("far_fill", _sd)
+bpy.context.scene.collection.objects.link(_so)
+_so.rotation_euler = (math.radians(20), 0, math.radians(30))
+_wn = k.scene.world.node_tree
+_bg = _wn.nodes["Background"]
+_sky = _wn.nodes.new("ShaderNodeBackground")
+_sky.inputs["Color"].default_value = (*pbl.lin("#1b2740"), 1)
+_sky.inputs["Strength"].default_value = 1.0
+_lp = _wn.nodes.new("ShaderNodeLightPath")
+_mix = _wn.nodes.new("ShaderNodeMixShader")
+_out = _wn.nodes["World Output"]
+_wn.links.new(_lp.outputs["Is Camera Ray"], _mix.inputs[0])
+_wn.links.new(_bg.outputs[0], _mix.inputs[1])
+_wn.links.new(_sky.outputs[0], _mix.inputs[2])
+_wn.links.new(_mix.outputs[0], _out.inputs["Surface"])
 sc = k.scene
 cam, tgt = pbl.Kit.camera(k, lens=50, fstop=14.0)
 BZ = bz["top"]
@@ -411,8 +446,8 @@ def shot_spec(sh):
     if sid in ("hc_echo", "hc_burst"):   # pulses travel out to the wall card and back
         wall_cm = 25
         mid = (FACE_Y + y_at(wall_cm)) / 2
-        camf = cam_path([(0, V((HCX - 360, mid - 40, 120)), V((HCX, mid, CAN_Z))),
-                         (dur, V((HCX - 320, mid + 10, 95)), V((HCX, mid, CAN_Z)))])
+        camf = cam_path([(0, V((HCX - 520, mid - 10, 170)), V((HCX, mid + 30, CAN_Z))),     # far enough that sensor,
+                         (dur, V((HCX - 470, mid + 40, 140)), V((HCX, mid + 30, CAN_Z)))])  # labels and wall all fit  # labels and wall all fit
         travel = (FACE_Y - y_at(wall_cm))
 
         def st(t):
@@ -424,12 +459,12 @@ def shot_spec(sh):
                 if u < 0.5:
                     d_ = travel * (u / 0.5)
                     c = CAN_T + V((0, -d_, 0))
+                    r = 5 + 0.10 * d_
                 else:
                     d_ = travel * (1 - (u - 0.5) / 0.5)
                     c = CAN_R + V((0, -d_, 0))
-                r = 4 + 0.25 * min(d_, travel)
-                p.location = c * MM
-                p.scale = (r * MM,) * 3
+                    r = 5 + 0.10 * (2 * travel - d_)
+                place_pulse(p, c, min(r, 26), u < 0.5)      # 26 mm: arcs stay above the mat
             TAGS["speaker"]["set"](1.0, 1.0)
             TAGS["mic"]["set"](1.0, 1.0)
         return camf, st, sfx, beeps
