@@ -1,0 +1,206 @@
+<title>Bölüm 12 Kurulum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday, a bench build sheet
+   IDEA the old shoot pack: one top-down breadboard drawing per step, new parts numbered
+   PICTURE the two breadboards + ESP32 drawn from hole coordinates of the Ep12 3D scene
+   COLOUR white ground, ink, amber for new parts, wire colours as on the desk
+   TYPE Figtree + IBM Plex Mono for hole names
+   LAYOUT one column of steps; each drawing full width, scrolls sideways on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f141d);--panel:light-dark(#f6f5f1,#171e2a);--ink:light-dark(#1a1d24,#e9edf4);--muted:light-dark(#5c6575,#9aa6b8);--line:light-dark(#dcd8ce,#2a3445);--acc:light-dark(#c46a00,#ffb547);--bb:light-dark(#f1efe8,#e9e6de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:24px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:26px;line-height:1.1;margin:0}
+.lede{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.warn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px}
+section{margin-top:30px;padding-top:20px;border-top:2px solid var(--line)}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.n{background:var(--acc);color:#1a1200;font-weight:800;border-radius:8px;padding:2px 10px;font-size:18px}
+.head label{margin-left:auto;color:var(--muted);display:flex;gap:6px;align-items:center}
+section.done .scroll{opacity:.5}
+.scroll{overflow-x:auto;margin:12px 0;border-radius:12px;border:1px solid var(--line);background:#121a2b}
+.scroll svg{display:block;min-width:760px;width:100%;height:auto}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--panel);padding:1px 6px;border-radius:5px;white-space:nowrap}
+.note{color:var(--muted);font-size:15px;margin-top:8px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:600}
+pre{margin:0;background:#0b0f16;color:#e6ebf3;font:13px/1.5 "IBM Plex Mono",monospace;padding:14px;overflow-x:auto;border-radius:0 0 12px 12px}
+button{font:600 14px Figtree,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;margin:0 14px 10px}
+.bd{display:inline-block;background:#ffb547;color:#1a1200;font-weight:800;border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;font-size:.85em;margin-right:4px}
+svg text{font-family:Figtree,sans-serif}
+</style>
+<div class="wrap">
+<h1>Bölüm 12 devresi: adım adım</h1>
+<p class="lede">Telefondan kumanda devresi. Görseller yukarıdan bakış: üstte arka breadboard (<b>B</b>), altta ön breadboard (<b>Ö</b>), ESP32 ikisinin arasında, USB solda. Her adımda yeni parçalar parlak ve numaralı, eskiler soluk.</p>
+<div class="warn"><b>Delik adları:</b> <span class="mono">B17e</span> = arka breadboard, 17. satır, e harfi. Satır numaraları ve harfler breadboard'un üstünde yazılı.</div>
+<div class="warn"><b>Önce kontrol:</b> ESP32'nin <b>D23</b> pini 18. satırda olmalı (3V3 4. satırda). Sizinki başka satırdaysa sorun değil: buradaki bütün satır numaralarını aynı farkla kaydırın.</div>
+<div id="steps"></div>
+<section id="kod"><div class="head"><span class="n">7</span><h2>Kodu yükle ve dene</h2></div>
+<ol style="margin-top:12px">
+<li>USB'yi takın. Arduino IDE'de <code>phone_remote</code> dosyasını açıp yükleyin (Adafruit SSD1306 + GFX kütüphaneleri Bölüm 10'dan kurulu).</li>
+<li>OLED <b>open 192.168.4.1</b> ve <b>READY</b> yazmalı.</li>
+<li>Telefon: Wi-Fi ayarları → <b>PinByPin-ESP32</b>, şifre <b>esp32lab</b>. "İnternet yok" derse <b>bağlı kal</b> deyin.</li>
+<li>Tarayıcıya <code>192.168.4.1</code> yazın (www yok). RED / GREEN / BLUE / OFF / RING düğmelerine basın.</li>
+</ol>
+<p class="note">Bu kod henüz gerçek kartta denenmedi; ne gördüğünüzü bana yazın, video da ona göre düzeltilir. Renkler tersse (OFF'ta beyaz yanıyorsa) RGB'niz ortak anotludur, bana söyleyin.</p>
+<details><summary>phone_remote.ino <span class="note" style="font-weight:400">lessons/12-phone-control/code/phone_remote</span></summary>
+<button type="button" id="cp">Kodu kopyala</button><pre id="code">__CODE__</pre></details>
+</section>
+</div>
+<script>
+{
+const P = 2.54, LET = {a:-15.24,b:-12.7,c:-10.16,d:-7.62,e:-5.08,f:5.08,g:7.62,h:10.16,i:12.7,j:15.24};
+const RAIL = {"B+":21.6,"B-":24.14,"Ö+":-21.6,"Ö-":-24.14};
+const YC = {B:28, "Ö":-28};
+const ROWS = 40;
+const X = (n) => (n - 18) * P;
+const H = (s) => { const m = s.match(/^(B|Ö)(\d+)([a-j])$/); return [X(+m[2]), -(YC[m[1]] + LET[m[3]])]; };
+const R = (rail, n) => [X(n), -(YC[rail[0]] + RAIL[rail])];
+const C = {red:"#e5484d", black:"#2b2f36", green:"#2fbf71", blue:"#3b82f6", orange:"#ff8a2a", yellow:"#f2c037"};
+const BACK = ["D23","D22","TX0","RX0","D21","D19","D18","D5","TX2","RX2","D4","D2","D15","GND","3V3"];
+const FRONT = ["EN","VP","VN","D34","D35","D32","D33","D25","D26","D27","D14","D12","D13","GND","VIN"];
+const USED = new Set(["3V3","GND","D21","D22","D32","D25","D26","D27"]);
+
+const wire = (a, b, col) => ({t:"w", a, b, col});
+const STEPS = [
+ {h:"Temizle", parts:[], txt:[
+  "USB kablosunu çıkarın.",
+  "ESP32 dışında her şeyi sökün (eski LED'ler, pot, buton, kablolar).",
+  "ESP32 yerinde kalır: arka sıra pinleri <code>B a</code> harfinde (D23 → <code>B18a</code>, 3V3 → <code>B4a</code>), ön sıra pinleri <code>Ö j</code> harfinde (EN → <code>Ö18j</code>)."]},
+ {h:"Güç kabloları", parts:[
+  wire("B4e", R("B+",4), "red"), wire("B5d", R("B-",5), "black"), wire("Ö5h", R("Ö-",5), "black")], txt:[
+  "[1] Kırmızı: <code>B4e</code> (3V3) → arka breadboard'un üst <b>artı</b> rayı.",
+  "[2] Siyah: <code>B5d</code> (GND) → arka breadboard'un en üst <b>eksi</b> rayı.",
+  "[3] Siyah: <code>Ö5h</code> (öndeki GND) → ön breadboard'un en alt <b>eksi</b> rayı."],
+  note:"Artı ray 3,3 V olacak. VIN'e (5 V) bağlamayın."},
+ {h:"Ray köprüleri", parts:[
+  wire(R("B+",28), R("B+",38), "red"), wire(R("B-",28), R("B-",38), "black"), wire(R("Ö-",28), R("Ö-",38), "black")], txt:[
+  "Sizin breadboard'larda raylar ortada (30. satır civarı) kesik. Kırmızı/mavi çizgi ortada bölünüyorsa bu üç kısa kablo şart:",
+  "[1] Kırmızı: arka <b>artı</b> ray, 28 → 38.",
+  "[2] Siyah: arka <b>eksi</b> ray, 28 → 38.",
+  "[3] Siyah: ön <b>eksi</b> ray, 28 → 38."],
+  note:"Bunlar olmadan OLED ve buzzer elektrik almaz."},
+ {h:"OLED ekran", parts:[
+  {t:"oled"}, wire("B34j", R("B-",34), "black"), wire("B35j", R("B+",35), "red"),
+  wire("B17e", "B36h", "green"), wire("B14e", "B37g", "blue")], txt:[
+  "[1] OLED'in 4 pini <code>B34f</code> <code>B35f</code> <code>B36f</code> <code>B37f</code>, ekran size (öne) bakıyor. Sıra: <b>GND, VCC, SCL, SDA</b>.",
+  "[2] Siyah: <code>B34j</code> → eksi ray. [3] Kırmızı: <code>B35j</code> → artı ray.",
+  "[4] Yeşil (SCL): <code>B17e</code> (D22) → <code>B36h</code>.",
+  "[5] Mavi (SDA): <code>B14e</code> (D21) → <code>B37g</code>."],
+  note:"OLED'inizin pin yazılarına bakın: sıra VCC, GND ise kırmızı ile siyahın yerini değiştirin."},
+ {h:"Buzzer", parts:[
+  {t:"buzz"}, wire("Ö13i", "Ö30a", "orange"), wire("Ö33a", R("Ö-",33), "black")], txt:[
+  "[1] Pasif buzzer: <b>+</b> bacağı <code>Ö30c</code>, diğer bacağı <code>Ö33c</code>.",
+  "[2] Turuncu: <code>Ö13i</code> (D32) → <code>Ö30a</code>.",
+  "[3] Siyah: <code>Ö33a</code> → ön eksi ray."]},
+ {h:"RGB LED ve dirençler", parts:[
+  {t:"rgb"}, {t:"res", a:"Ö22e", b:"Ö22f"}, {t:"res", a:"Ö24e", b:"Ö24f"}, {t:"res", a:"Ö25e", b:"Ö25f"},
+  wire("Ö23a", R("Ö-",23), "black")], txt:[
+  "[1] RGB LED'in 4 bacağı <code>b</code> harfinde, 22–25: <code>Ö22b</code> kırmızı, <code>Ö23b</code> <b>en uzun bacak</b>, <code>Ö24b</code> yeşil, <code>Ö25b</code> mavi.",
+  "[2] [3] [4] Üç 220 Ω direnç ortadaki boşluğun üstünden: <code>Ö22e→Ö22f</code>, <code>Ö24e→Ö24f</code>, <code>Ö25e→Ö25f</code>.",
+  "[5] Siyah: <code>Ö23a</code> → ön eksi ray."]},
+ {h:"RGB kabloları", parts:[
+  wire("Ö11h", "Ö22h", "red"), wire("Ö10g", "Ö24g", "green"), wire("Ö9i", "Ö25i", "blue")], txt:[
+  "[1] Kırmızı: <code>Ö11h</code> (D25) → <code>Ö22h</code>.",
+  "[2] Yeşil: <code>Ö10g</code> (D26) → <code>Ö24g</code>.",
+  "[3] Mavi: <code>Ö9i</code> (D27) → <code>Ö25i</code>."],
+  note:"Bitti. Buton bu bölümde kullanılmıyor; takılıysa kalabilir."},
+];
+
+const pt = (p) => typeof p === "string" ? H(p) : p;
+function drawPart(p, on, badge) {
+  const op = on ? 1 : 0.32; let s = "", bx, by;
+  if (p.t === "w") {
+    const [x1,y1] = pt(p.a), [x2,y2] = pt(p.b), d = Math.hypot(x2-x1, y2-y1);
+    const mx = (x1+x2)/2, my = (y1+y2)/2 - Math.min(6, d*0.12);
+    s = `<path d="M${x1} ${y1} Q${mx} ${my - (d>20?4:0)} ${x2} ${y2}" fill="none" stroke="${C[p.col]}" stroke-width="1.15" stroke-linecap="round"/>`
+      + `<circle cx="${x1}" cy="${y1}" r="0.75" fill="#c8ced6"/><circle cx="${x2}" cy="${y2}" r="0.75" fill="#c8ced6"/>`;
+    const qy = my - (d>20?4:0), t = d > 20 ? 0.22 + 0.25 * (((badge || 1) - 1) % 3) : 0.5; bx = (1-t)**2*x1 + 2*t*(1-t)*mx + t*t*x2; by = (1-t)**2*y1 + 2*t*(1-t)*qy + t*t*y2 - 2.6;
+  } else if (p.t === "res") {
+    const [x1,y1] = H(p.a), [x2,y2] = H(p.b);
+    s = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa1aa" stroke-width="0.5"/><rect x="${x1-1.2}" y="${(y1+y2)/2-3}" width="2.4" height="6" rx="1" fill="#d8c39a" stroke="#8a7550" stroke-width="0.25"/>`
+      + [-1.6,-0.4,0.8].map((o,i)=>`<rect x="${x1-1.2}" y="${(y1+y2)/2+o}" width="2.4" height="0.6" fill="${i==2?"#6b3a1e":"#d9342b"}"/>`).join("");
+    bx = x1; by = (y1+y2)/2 - 5;
+  } else if (p.t === "rgb") {
+    const L = [["Ö22b",C.red,"R"],["Ö23b","#c9ced6","−"],["Ö24b",C.green,"G"],["Ö25b",C.blue,"B"]];
+    const cx = (X(22)+X(25))/2, cy = H("Ö22b")[1] + 4.2;
+    s = L.map(([h,col,l]) => { const [x,y] = H(h); return `<line x1="${x}" y1="${y}" x2="${cx+(x-cx)*0.5}" y2="${cy}" stroke="${col}" stroke-width="${l=="−"?0.9:0.6}"/><circle cx="${x}" cy="${y}" r="0.7" fill="${col}"/><text x="${x}" y="${y-1.6}" font-size="1.7" font-weight="800" text-anchor="middle" fill="${l=="−"?"#555":col}">${l}</text>`; }).join("")
+      + `<circle cx="${cx}" cy="${cy}" r="3" fill="rgba(235,240,255,.92)" stroke="#aeb6c4" stroke-width="0.35"/><text x="${cx}" y="${cy+0.6}" font-size="1.6" font-weight="800" text-anchor="middle" fill="#3a4252">RGB</text>`;
+    bx = cx + 6; by = cy;
+  } else if (p.t === "buzz") {
+    const [x1,y] = H("Ö30c"), [x2] = H("Ö33c"), cx = (x1+x2)/2;
+    s = `<circle cx="${cx}" cy="${y}" r="6" fill="#16181c" stroke="#3a3e45" stroke-width="0.4"/><circle cx="${cx}" cy="${y}" r="1.1" fill="#0a0c10"/>`
+      + `<circle cx="${x1}" cy="${y}" r="0.7" fill="#c8ced6"/><circle cx="${x2}" cy="${y}" r="0.7" fill="#c8ced6"/><text x="${x1+1}" y="${y-2.6}" font-size="2.6" font-weight="800" fill="#eef2f6">+</text>`;
+    bx = cx + 8; by = y;
+  } else if (p.t === "oled") {
+    const [x0,hy] = H("B34f"), [x3] = H("B37f"), cx = (x0+x3)/2;
+    s = `<rect x="${cx-13.6}" y="${hy-1.7}" width="27.3" height="27.8" rx="1.2" fill="#1d4fa3" stroke="#12357a" stroke-width="0.4"/>`
+      + `<rect x="${cx-10.9}" y="${hy+7}" width="21.8" height="11" fill="#05070b"/><text x="${cx}" y="${hy+12}" font-size="1.7" text-anchor="middle" fill="#7fe8de">open 192.168.4.1</text><text x="${cx}" y="${hy+15.8}" font-size="2.6" font-weight="800" text-anchor="middle" fill="#7fe8de">READY</text>`
+      + ["GND","VCC","SCL","SDA"].map((l,i) => { const [x] = H("B"+(34+i)+"f"); return `<circle cx="${x}" cy="${hy}" r="0.75" fill="#e9bd55"/><text x="${x}" y="${hy+3.2}" font-size="1.0" font-weight="800" text-anchor="middle" fill="#fff">${l}</text>`; }).join("");
+    bx = cx; by = hy + 22.5;
+  }
+  const b = badge ? `<circle cx="${bx}" cy="${by}" r="2.2" fill="#ffb547" stroke="#0b1220" stroke-width="0.4"/><text x="${bx}" y="${by+0.9}" font-size="2.5" font-weight="800" text-anchor="middle" fill="#1a1200">${badge}</text>` : "";
+  return `<g opacity="${op}">${s}${b}</g>`;
+}
+
+function board(name) {
+  const yc = -YC[name], x0 = X(-0.9), w = X(ROWS+0.6) - x0;
+  let s = `<rect x="${x0}" y="${yc-27.5}" width="${w}" height="55" rx="2" fill="#f1efe8"/>`;
+  s += `<rect x="${x0}" y="${yc-2.2}" width="${w}" height="4.4" fill="#dedbd2"/>`;
+  for (const [r,y] of Object.entries(RAIL)) if (r[0] === name) {
+    const yy = -(YC[name] + y), col = r[1] === "+" ? "#e5484d" : "#3b82f6";
+    s += `<line x1="${x0+2}" y1="${yy+(r[1]=="+"?1:-1)*(yy<0?1:-1)*1.5}" x2="${X(ROWS)}" y2="${yy+(r[1]=="+"?1:-1)*(yy<0?1:-1)*1.5}" stroke="${col}" stroke-width="0.3"/>`;
+    s += `<text x="${x0+0.6}" y="${yy+0.8}" font-size="2.4" font-weight="800" fill="${col}">${r[1]=="+"?"+":"−"}</text>`;
+    for (let n = 1; n <= ROWS; n++) if (n % 6) s += `<rect x="${X(n)-0.5}" y="${yy-0.5}" width="1" height="1" fill="#6d7480"/>`;
+  }
+  for (const [l,ly] of Object.entries(LET)) {
+    const yy = -(YC[name] + ly);
+    s += `<text x="${X(0)}" y="${yy+0.6}" font-size="1.8" font-weight="800" text-anchor="middle" fill="#4b5563">${l}</text>`;
+    for (let n = 1; n <= ROWS; n++) s += `<rect x="${X(n)-0.5}" y="${yy-0.5}" width="1" height="1" fill="#6d7480"/>`;
+  }
+  const ny = name === "B" ? -(YC.B + LET.f) + -1.8 - 0 : -(YC["Ö"] + LET.e) - 1.8;
+  for (let n = 1; n <= ROWS; n++) if (n === 1 || n % 5 === 0) s += `<text x="${X(n)}" y="${name==="B" ? -(YC.B+LET.j)-1.6 : -(YC["Ö"]+LET.a)+2.6}" font-size="${n%10?1.6:1.9}" font-weight="800" text-anchor="middle" fill="#333">${n}</text>`;
+  s += `<text x="${X(1)}" y="${yc+1.1}" font-size="3" font-weight="800" fill="#8a8f99">${name === "B" ? "B (arka)" : "Ö (ön)"}</text>`;
+  return s;
+}
+function esp() {
+  const top = -(YC.B + LET.a), bot = -(YC["Ö"] + LET.j);
+  let s = `<rect x="${X(0.2)}" y="${top-1.6}" width="${X(21.5)-X(0.2)}" height="${bot-top+3.2}" rx="1" fill="#161b23" stroke="#2a3140" stroke-width="0.3"/>`;
+  s += `<rect x="${X(13)}" y="${top+4}" width="${X(21)-X(13)}" height="${bot-top-8}" rx="0.6" fill="#22364f"/><text x="${(X(13)+X(21))/2}" y="${(top+bot)/2+0.6}" font-size="1.7" text-anchor="middle" fill="#c3cbd7">ESP32</text>`;
+  s += `<rect x="${X(-1.6)}" y="${(top+bot)/2-3.9}" width="${X(1.4)-X(-1.6)}" height="7.8" rx="0.8" fill="#d5dbe2"/><text x="${X(-0.6)}" y="${(top+bot)/2+0.8}" font-size="1.5" font-weight="800" text-anchor="middle" fill="#333" transform="rotate(-90 ${X(-0.6)} ${(top+bot)/2})">USB</text>`;
+  for (let i = 0; i < 15; i++) {
+    const x = X(18 - i);
+    for (const [names, y, ty] of [[BACK, top, top+3.4], [FRONT, bot, bot-2.4]]) {
+      const nm = names[i], hot = USED.has(nm);
+      s += `<circle cx="${x}" cy="${y}" r="0.7" fill="#e9bd55"/><text x="${x}" y="${ty}" font-size="${hot?1.25:1.05}" font-weight="${hot?800:500}" text-anchor="middle" fill="${hot?"#ffb547":"#8d97a8"}">${nm}</text>`;
+    }
+  }
+  return s;
+}
+const BASE = board("B") + board("Ö") + esp();
+const vb = `${X(-2.2)} -57 ${X(ROWS+1.2)-X(-2.2)} 114`;
+let done = {}; try { done = JSON.parse(localStorage.getItem("ep12-kurulum") || "{}"); } catch (e) {}
+document.getElementById("steps").innerHTML = STEPS.map((st, i) => {
+  let old = "", now = "", k = 0;
+  STEPS.slice(0, i).forEach(o => o.parts.forEach(p => old += drawPart(p, false)));
+  st.parts.forEach(p => now += drawPart(p, true, ++k));
+  return `<section id="s${i}"><div class="head"><span class="n">${i}</span><h2>${st.h}</h2><label><input type="checkbox" id="c${i}"> yaptım</label></div>`
+    + `<div class="scroll"><svg viewBox="${vb}" role="img" aria-label="Adım ${i}: ${st.h}">${BASE}${old}${now}</svg></div>`
+    + `<ol>${st.txt.map((t, j) => `<li>${t.replace(/\[(\d)\]/g, '<span class="bd">$1</span>')}</li>`).join("")}</ol>`
+    + (st.note ? `<p class="note">${st.note}</p>` : "") + `</section>`;
+}).join("");
+document.querySelectorAll("section [type=checkbox]").forEach(cb => {
+  cb.checked = !!done[cb.id]; cb.closest("section").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[cb.id] = cb.checked; cb.closest("section").classList.toggle("done", cb.checked); try { localStorage.setItem("ep12-kurulum", JSON.stringify(done)); } catch (e) {} });
+});
+document.getElementById("cp").addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText(document.getElementById("code").innerText); e.target.textContent = "Kopyalandı"; } catch (err) { e.target.textContent = "Seçip Ctrl+C"; }
+  setTimeout(() => e.target.textContent = "Kodu kopyala", 1800);
+});
+}
+</script>
