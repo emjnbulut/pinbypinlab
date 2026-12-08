@@ -161,6 +161,34 @@ s("s31", "b3d:outro", "The code, the wiring and every link are in the descriptio
   "Kodlar, bağlantı şeması ve bütün linkler açıklamada. Siz bir servoyla neyi otomatik yapardınız? Yorumlarda yazın.",
   music="results")
 
+# Turkish dub fit pass (8 Dec): these lines ran 3-58 % longer than the English slot (dub.py --report); dubs are never
+# sped up, so only the spoken Turkish is shortened (meaning kept). The TR subtitle keeps the full sentence.
+DUB_FIT = {
+    "s01": "Oyuncak araba bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
+    "s02": "Sonra kol kendiliğinden, yavaşça kalkıyor ve ışık yeşile dönüyor.",
+    "s04": "Bu Es Ge doksan, hemen her setteki mikro servo. Sadece dönen bir motor değil: açı söylersiniz, oraya gider.",
+    "s05": "Bir kapıya doksan dereceye açıl dediğinizi düşünün. Oraya gelir ve durur, itseniz bile.",
+    "s06": "Teknik olarak: kart her yirmi milisaniyede sinyal kablosuna kısa bir darbe yollar. Açıyı darbenin uzunluğu "
+           "belirler: bir milisaniye bir uç, bir buçuk orta, iki diğer uç.",
+    "s07": "Toplam yaklaşık yüz seksen derece döner. Üstelik hızlıdır: doksan dereceyi saniyenin beşte birinden kısa sürede atlar.",
+    "s10": "Ve iki LED, her biri iki yüz yirmi ohmluk dirençle: yeşil dört numaralı pine, kırmızı ikiye.",
+    "s15": "Şimdi bariyer. Kural basit: bir şey on beş santimetreden yakınsa, aç.",
+    "s16": "Ama tam on beşte duran bir araba düşünün. Ölçüm titrer: on dört, on beş, on altı. Tek sınırla kol seğirir: aç, kapat, aç.",
+    "s17": "Bu yüzden iki sınır var. On beşin altında aç, ama ancak yirminin üstünde kapat. Otomatik kapı gibi: yaklaşınca "
+           "açılır, oradayken kapanmaz.",
+    "s19": "Kol gerçek bir bariyer gibi kalkmalı, fırlamamalı. Millis ile her on milisaniyede bir derece ilerletiyoruz; "
+           "doksan derece yaklaşık saniyenin onda dokuzu sürer.",
+    "s20": "Hiçbir yerde dilay yok; sensör, kol hareket ederken bile saniyede on beş kez kadar ölçmeye devam eder.",
+    "s24": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz "
+           "miliampere kadar çekebilir; bilgisayarın Yu Es Be portu ise genelde beş yüz verir.",
+    "s25": "Çözüm: servoya ayrı bir beş voltluk kaynak verin, o kaynağın toprağını Arduino'nun toprağına bağlayın.",
+    "s26": "Servo hırlıyorsa bir şeye dayanıyordur. Bu çok akım çeker; kola hareket edecek yer bırakın.",
+    "s29": "Artık servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir, iki sınırla seğirmeyi önleyebilirsiniz.",
+}
+for _d in S:
+    if _d["id"] in DUB_FIT:
+        _d["dub"] = DUB_FIT[_d["id"]]
+
 script = {"episode": "uno03", "series": "Arduino Made Simple", "mc_prefix": "uno03",
           "title": "I Built an Automatic Parking Barrier with Arduino (Servo + HC-SR04) | Arduino Made Simple #3",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6,

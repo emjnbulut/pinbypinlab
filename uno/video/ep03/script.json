@@ -16,7 +16,7 @@
    "vis": "b3d:cold_car",
    "text": "A toy car drives up to a barrier. The light is red, and the arm is down.",
    "tr": "Oyuncak bir araba bir bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
-   "dub": "Oyuncak bir araba bir bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
+   "dub": "Oyuncak araba bariyere yaklaşıyor. Işık kırmızı, kol kapalı.",
    "music": "results",
    "scene": "cold"
   },
@@ -25,7 +25,7 @@
    "vis": "b3d:cold_open",
    "text": "Then the arm lifts by itself, slowly and smoothly, and the light turns green.",
    "tr": "Sonra kol kendiliğinden kalkıyor, yavaşça ve yumuşakça. Işık da yeşile dönüyor.",
-   "dub": "Sonra kol kendiliğinden kalkıyor, yavaşça ve yumuşakça. Işık da yeşile dönüyor.",
+   "dub": "Sonra kol kendiliğinden, yavaşça kalkıyor ve ışık yeşile dönüyor.",
    "music": "results",
    "scene": "cold"
   },
@@ -43,7 +43,7 @@
    "vis": "b3d:servo_intro",
    "text": "This is the SG90, the micro servo from almost every starter kit. It's not a motor that just spins. You tell it an angle, and it goes there.",
    "tr": "Bu SG90, neredeyse her başlangıç setinde olan mikro servo. Sadece dönüp duran bir motor değil. Ona bir açı söylersiniz, o da o açıya gider.",
-   "dub": "Bu Es Ge doksan, neredeyse her başlangıç setinde olan mikro servo. Sadece dönüp duran bir motor değil. Ona bir açı söylersiniz, o da o açıya gider.",
+   "dub": "Bu Es Ge doksan, hemen her setteki mikro servo. Sadece dönen bir motor değil: açı söylersiniz, oraya gider.",
    "chapter": "Meet the servo"
   },
   {
@@ -51,21 +51,21 @@
    "vis": "b3d:servo_door",
    "text": "Think of telling a door: open to ninety degrees. It swings there and holds, even if you push it a little.",
    "tr": "Bir kapıya şöyle dediğinizi düşünün: doksan dereceye açıl. Kapı oraya gelir ve orada durur; biraz itseniz bile.",
-   "dub": "Bir kapıya şöyle dediğinizi düşünün: doksan dereceye açıl. Kapı oraya gelir ve orada durur; biraz itseniz bile."
+   "dub": "Bir kapıya doksan dereceye açıl dediğinizi düşünün. Oraya gelir ve durur, itseniz bile."
   },
   {
    "id": "s06",
    "vis": "b3d:servo_pulse",
    "text": "Technically: every twenty milliseconds, the board sends a short pulse on the signal wire. Its length sets the angle. About one millisecond is one end, one and a half is the middle, two is the other end.",
    "tr": "Teknik olarak: kart her yirmi milisaniyede bir, sinyal kablosundan kısa bir darbe gönderir. Açıyı bu darbenin uzunluğu belirler. Yaklaşık bir milisaniye bir uç, bir buçuk orta, iki ise diğer uçtur.",
-   "dub": "Teknik olarak: kart her yirmi milisaniyede bir, sinyal kablosundan kısa bir darbe gönderir. Açıyı bu darbenin uzunluğu belirler. Yaklaşık bir milisaniye bir uç, bir buçuk orta, iki ise diğer uçtur."
+   "dub": "Teknik olarak: kart her yirmi milisaniyede sinyal kablosuna kısa bir darbe yollar. Açıyı darbenin uzunluğu belirler: bir milisaniye bir uç, bir buçuk orta, iki diğer uç."
   },
   {
    "id": "s07",
    "vis": "mc:range",
    "text": "In total it turns about one hundred eighty degrees. And it's fast: on its own, it snaps ninety degrees in less than a fifth of a second.",
    "tr": "Toplamda yaklaşık yüz seksen derece döner. Üstelik hızlıdır: kendi haline bırakırsanız, doksan dereceyi saniyenin beşte birinden kısa sürede atlar.",
-   "dub": "Toplamda yaklaşık yüz seksen derece döner. Üstelik hızlıdır: kendi haline bırakırsanız, doksan dereceyi saniyenin beşte birinden kısa sürede atlar."
+   "dub": "Toplam yaklaşık yüz seksen derece döner. Üstelik hızlıdır: doksan dereceyi saniyenin beşte birinden kısa sürede atlar."
   },
   {
    "id": "s08",
@@ -87,7 +87,7 @@
    "vis": "b3d:wire_leds",
    "text": "And two LEDs, each through a two hundred twenty ohm resistor: green on pin four, red on pin two.",
    "tr": "Ve iki LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, kırmızı iki numaralı pine.",
-   "dub": "Ve iki LED, her biri iki yüz yirmi ohmluk bir dirençle: yeşil dört numaralı pine, kırmızı iki numaralı pine."
+   "dub": "Ve iki LED, her biri iki yüz yirmi ohmluk dirençle: yeşil dört numaralı pine, kırmızı ikiye."
   },
   {
    "id": "s11",
@@ -124,7 +124,7 @@
    "vis": "mc:rule",
    "text": "Now the barrier. The rule sounds simple: if something is closer than fifteen centimeters, open.",
    "tr": "Şimdi bariyer. Kural basit görünüyor: bir şey on beş santimetreden yakınsa, aç.",
-   "dub": "Şimdi bariyer. Kural basit görünüyor: bir şey on beş santimetreden yakınsa, aç.",
+   "dub": "Şimdi bariyer. Kural basit: bir şey on beş santimetreden yakınsa, aç.",
    "chapter": "Step 2: the barrier logic"
   },
   {
@@ -132,14 +132,14 @@
    "vis": "mc:jitter",
    "text": "But picture a car stopping right at fifteen. The reading flickers: fourteen, fifteen, sixteen. With one limit, the arm would twitch: open, close, open.",
    "tr": "Ama tam on beşte duran bir araba düşünün. Ölçüm titreşir: on dört, on beş, on altı. Tek bir sınırla kol seğirirdi: aç, kapat, aç.",
-   "dub": "Ama tam on beşte duran bir araba düşünün. Ölçüm titreşir: on dört, on beş, on altı. Tek bir sınırla kol seğirirdi: aç, kapat, aç."
+   "dub": "Ama tam on beşte duran bir araba düşünün. Ölçüm titrer: on dört, on beş, on altı. Tek sınırla kol seğirir: aç, kapat, aç."
   },
   {
    "id": "s17",
    "vis": "mc:two_limits",
    "text": "So we use two limits. Open below fifteen, but close only above twenty. Like an automatic door: it opens when you step close, and it doesn't close while you're still standing there.",
    "tr": "Bu yüzden iki sınır kullanıyoruz. On beşin altında aç, ama yalnızca yirminin üstünde kapat. Otomatik bir kapı gibi: yaklaşınca açılır, siz hâlâ oradayken kapanmaz.",
-   "dub": "Bu yüzden iki sınır kullanıyoruz. On beşin altında aç, ama yalnızca yirminin üstünde kapat. Otomatik bir kapı gibi: yaklaşınca açılır, siz hâlâ oradayken kapanmaz."
+   "dub": "Bu yüzden iki sınır var. On beşin altında aç, ama ancak yirminin üstünde kapat. Otomatik kapı gibi: yaklaşınca açılır, oradayken kapanmaz."
   },
   {
    "id": "s18",
@@ -154,14 +154,14 @@
    "vis": "ide:smooth_code",
    "text": "The arm should move like a real barrier, not snap. With millis, we move it one degree every ten milliseconds, so ninety degrees take about nine tenths of a second.",
    "tr": "Kol gerçek bir bariyer gibi hareket etmeli, birden fırlamamalı. millis ile her on milisaniyede bir derece ilerletiyoruz; böylece doksan derece yaklaşık saniyenin onda dokuzu sürüyor.",
-   "dub": "Kol gerçek bir bariyer gibi hareket etmeli, birden fırlamamalı. Millis ile her on milisaniyede bir derece ilerletiyoruz; böylece doksan derece yaklaşık saniyenin onda dokuzu sürüyor."
+   "dub": "Kol gerçek bir bariyer gibi kalkmalı, fırlamamalı. Millis ile her on milisaniyede bir derece ilerletiyoruz; doksan derece yaklaşık saniyenin onda dokuzu sürer."
   },
   {
    "id": "s20",
    "vis": "ide:smooth_code2",
    "text": "There's no delay anywhere, so the sensor keeps measuring about fifteen times a second, even while the arm moves.",
    "tr": "Hiçbir yerde delay yok; bu yüzden sensör, kol hareket ederken bile saniyede yaklaşık on beş kez ölçmeye devam ediyor.",
-   "dub": "Hiçbir yerde dilay yok; bu yüzden sensör, kol hareket ederken bile saniyede yaklaşık on beş kez ölçmeye devam ediyor."
+   "dub": "Hiçbir yerde dilay yok; sensör, kol hareket ederken bile saniyede on beş kez kadar ölçmeye devam eder."
   },
   {
    "id": "s21",
@@ -190,7 +190,7 @@
    "vis": "mc:mistake_power",
    "text": "If your board restarts, or the servo shakes, check the power. A small servo can draw up to eight hundred milliamps while it moves, and a computer's USB port usually gives about five hundred.",
    "tr": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz miliampere kadar akım çekebilir; bilgisayarın USB portu ise genelde beş yüz civarı verir.",
-   "dub": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz miliampere kadar akım çekebilir; bilgisayarın Yu Es Be portu ise genelde beş yüz civarı verir.",
+   "dub": "Kartınız yeniden başlıyorsa ya da servo titriyorsa, güce bakın. Küçük bir servo hareket ederken sekiz yüz miliampere kadar çekebilir; bilgisayarın Yu Es Be portu ise genelde beş yüz verir.",
    "chapter": "Common mistakes"
   },
   {
@@ -198,14 +198,14 @@
    "vis": "mc:mistake_power2",
    "text": "The fix: give the servo its own five-volt supply, and connect that supply's ground to the Arduino's ground.",
    "tr": "Çözüm: servoya ayrı bir beş voltluk güç kaynağı verin ve o kaynağın toprağını Arduino'nun toprağına bağlayın.",
-   "dub": "Çözüm: servoya ayrı bir beş voltluk güç kaynağı verin ve o kaynağın toprağını Arduino'nun toprağına bağlayın."
+   "dub": "Çözüm: servoya ayrı bir beş voltluk kaynak verin, o kaynağın toprağını Arduino'nun toprağına bağlayın."
   },
   {
    "id": "s26",
    "vis": "mc:mistake_growl",
    "text": "And if the servo growls, it's pushing against something. That draws a lot of current, so give the arm room to move.",
    "tr": "Servo hırlıyorsa da bir şeye dayanıyordur. Bu çok akım çeker; o yüzden kola hareket edecek yer bırakın.",
-   "dub": "Servo hırlıyorsa da bir şeye dayanıyordur. Bu çok akım çeker; o yüzden kola hareket edecek yer bırakın."
+   "dub": "Servo hırlıyorsa bir şeye dayanıyordur. Bu çok akım çeker; kola hareket edecek yer bırakın."
   },
   {
    "id": "s27",
@@ -227,7 +227,7 @@
    "vis": "mc:recap",
    "text": "Now you can move a servo to any angle, move it smoothly with millis, and keep a system from twitching with two limits.",
    "tr": "Artık bir servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir ve iki sınırla bir sistemin seğirmesini önleyebilirsiniz.",
-   "dub": "Artık bir servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir ve iki sınırla bir sistemin seğirmesini önleyebilirsiniz.",
+   "dub": "Artık servoyu istediğiniz açıya götürebilir, millis ile yumuşakça hareket ettirebilir, iki sınırla seğirmeyi önleyebilirsiniz.",
    "chapter": "What's next"
   },
   {
