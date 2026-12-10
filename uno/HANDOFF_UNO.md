@@ -163,3 +163,10 @@ NEXT:
   16 Dec 17:00) and on the Ep3 Shorts after 22 Dec 17:00 (details page -> right panel "İlgili video" pencil -> pick the episode -> Kaydet).
 - Done: Related video = Ep1 on Ep1 Shorts VCPQ8X236DU (TR) + Hicy5YeJjiU (EN).
 - Whisper check of weak lines: all correct (low scores only from digits vs words).
+
+### 10 Dec 2026 ~21:15 - Shorts metadata + Ep3 API leftovers DONE
+- `uno_short_meta.py` run for all 4 Shorts: titles/desc/tags/thumb set, private + publishAt verified via API
+  (Ep2 TR 16 Dec 14:00Z, EN 17 Dec 19:00Z; Ep3 TR 23 Dec 14:00Z, EN 24 Dec 19:00Z).
+- `build/ep03_finish_api.py` done: Ep3 vi caption + 12 localizations (Ep2 and Ep3 both 12 subs + 12 titles, checked).
+- Still TODO (needs public episodes): Related video on Ep2 Shorts after 15 Dec 17:00 (before 16 Dec 17:00), on Ep3 Shorts after
+  22 Dec 17:00; end screens Ep1 -> Ep2 (after 15 Dec), Ep2 -> Ep3 (after 22 Dec). ESP32 Ep11 end screen -> Ep12 also still open.

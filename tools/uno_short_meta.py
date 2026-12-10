@@ -37,4 +37,5 @@ def main(sdir, lang, vid, when):
     print("OK", vid, v["snippet"]["title"], v["status"]["privacyStatus"], v["status"].get("publishAt"))
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # emoji titles crash the cp1254 console
     main(*sys.argv[1:5])
