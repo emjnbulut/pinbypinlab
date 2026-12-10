@@ -149,3 +149,17 @@ NEXT:
   then Studio: Related video = the episode (picker may not list a private/scheduled video: if empty, set it after the episode is public),
   paid/AI = Hayir.
 - Later TODO: Ep1 end screen video -> Ep2 (after 15 Dec), Ep2 end screen -> Ep3 (after 22 Dec), Related video on Ep1 Shorts.
+
+### 10 Dec 2026 ~04:40 - all 4 Shorts built + uploaded PRIVATE (Studio wizard: thumb, not for kids, paid/AI = Hayir)
+| Short | ID | publishAt (API, after quota reset) |
+|---|---|---|
+| Ep2 TR | `0dm1qYSQxQw` | 2026-12-16T14:00:00Z (17:00 TR) |
+| Ep2 EN | `_fk09YTrbS0` | 2026-12-17T19:00:00Z (22:00 TR) |
+| Ep3 TR | `3a-QYvEyj-g` | 2026-12-23T14:00:00Z |
+| Ep3 EN | `ZuyvWHYH3aU` | 2026-12-24T19:00:00Z |
+- After 11:00 TR: `tools/uno_short_meta.py video/shorts/<ep> <lang> <ID> <publishAt>` for each (title/desc/tags/schedule/thumb),
+  then `build/ep03_finish_api.py` (Ep3 vi caption + 12 titles). Titles are still "uno02 short tr" etc. until then.
+- **Related video** cannot be set yet: Studio's picker lists only PUBLIC videos. Set it on the Ep2 Shorts after 15 Dec 17:00 (before
+  16 Dec 17:00) and on the Ep3 Shorts after 22 Dec 17:00 (details page -> right panel "İlgili video" pencil -> pick the episode -> Kaydet).
+- Done: Related video = Ep1 on Ep1 Shorts VCPQ8X236DU (TR) + Hicy5YeJjiU (EN).
+- Whisper check of weak lines: all correct (low scores only from digits vs words).
