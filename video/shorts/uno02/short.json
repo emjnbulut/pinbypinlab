@@ -1,0 +1,234 @@
+{
+ "episode": "uno02",
+ "engine": "chatterbox",
+ "source": "uno/video/ep02/build/ep02_final.mp4",
+ "schedule": "uno/video/ep02/build/schedule.json",
+ "music_ep": "uno/video/ep01",
+ "note": "Arduino Made Simple #2 promo Short (TR + EN), crops of the final Ep2 render. Related video = Ep2 MsL4QmWWp00. TR: Turkish on-screen text, 'siz'.",
+ "cta": {
+  "en": "Full lesson",
+  "tr": "Dersin tamamı",
+  "sub": {
+   "en": "linked: related video",
+   "tr": "bağlantı: ilgili video"
+  }
+ },
+ "segments": [
+  {
+   "id": "h0",
+   "chip": {
+    "en": "ARDUINO MADE SIMPLE #2",
+    "tr": "ARDUINO BASİT #2"
+   },
+   "headline": {
+    "en": "A parking sensor you build",
+    "tr": "Kendi park sensörünüz"
+   },
+   "say": {
+    "en": "The closer this car gets, the faster it beeps. And it's just an Arduino.",
+    "tr": "Bu araba yaklaştıkça bipler hızlanıyor. Ve hepsi tek bir Arduino ile."
+   },
+   "show": {
+    "en": "The closer this car gets, the faster it beeps. And it's just an Arduino.",
+    "tr": "Bu araba yaklaştıkça bipler hızlanıyor. Ve hepsi tek bir Arduino ile."
+   },
+   "shots": [
+    {
+     "src": 1.5,
+     "crop": [
+      240,
+      0,
+      1080,
+      1080
+     ]
+    },
+    {
+     "src": 8.0,
+     "crop": [
+      800,
+      0,
+      1080,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "chip": {
+    "en": "THE TRICK",
+    "tr": "PÜF NOKTASI"
+   },
+   "headline": {
+    "en": "It listens for an echo",
+    "tr": "Yankıyı dinliyor"
+   },
+   "say": {
+    "en": "This sensor shouts, too high for you to hear, and listens for the echo.",
+    "tr": "Bu sensör, sizin duyamayacağınız kadar ince bir sesle bağırıyor ve yankıyı dinliyor."
+   },
+   "show": {
+    "en": "This sensor shouts, too high for you to hear, and listens for the echo.",
+    "tr": "Bu sensör, sizin duyamayacağınız kadar ince bir sesle bağırıyor ve yankıyı dinliyor."
+   },
+   "shots": [
+    {
+     "src": 22.0,
+     "crop": [
+      420,
+      0,
+      1500,
+      1080
+     ]
+    },
+    {
+     "src": 36.0,
+     "crop": [
+      200,
+      180,
+      1700,
+      900
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "chip": {
+    "en": "THE MATH",
+    "tr": "HESAP"
+   },
+   "headline": {
+    "en": "Time ÷ 58 = cm",
+    "tr": "Süre ÷ 58 = cm"
+   },
+   "say": {
+    "en": "Time the echo in microseconds, divide by fifty-eight, and you get centimeters.",
+    "tr": "Yankının süresini mikrosaniye olarak ölçün, elli sekize bölün, sonuç santimetre."
+   },
+   "show": {
+    "en": "Time the echo in microseconds, divide by 58, and you get centimeters.",
+    "tr": "Yankının süresini mikrosaniye olarak ölçün, 58'e bölün, sonuç santimetre."
+   },
+   "shots": [
+    {
+     "src": 60.0,
+     "crop": [
+      120,
+      0,
+      1560,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "chip": {
+    "en": "THREE ZONES",
+    "tr": "ÜÇ BÖLGE"
+   },
+   "headline": {
+    "en": "Green, yellow, red",
+    "tr": "Yeşil, sarı, kırmızı"
+   },
+   "say": {
+    "en": "Far away: green and quiet. Closer: yellow, and the beeps speed up.",
+    "tr": "Uzaktaysa yeşil ve sessiz. Yaklaşınca sarı, bipler hızlanıyor."
+   },
+   "show": {
+    "en": "Far away: green and quiet. Closer: yellow, and the beeps speed up.",
+    "tr": "Uzaktaysa yeşil ve sessiz. Yaklaşınca sarı, bipler hızlanıyor."
+   },
+   "shots": [
+    {
+     "src": 150.0,
+     "crop": [
+      0,
+      120,
+      1700,
+      1000
+     ]
+    },
+    {
+     "src": 162.0,
+     "crop": [
+      150,
+      120,
+      1650,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "chip": {
+    "en": "TOO CLOSE",
+    "tr": "ÇOK YAKIN"
+   },
+   "headline": {
+    "en": "Red light, long tone",
+    "tr": "Kırmızı ışık, uzun ses"
+   },
+   "say": {
+    "en": "Under twenty centimeters: red, and one long tone. Stop!",
+    "tr": "Yirmi santimetrenin altında kırmızı ve tek uzun ses. Dur!"
+   },
+   "show": {
+    "en": "Under 20 cm: red, and one long tone. Stop!",
+    "tr": "20 cm'nin altında kırmızı ve tek uzun ses. Dur!"
+   },
+   "shots": [
+    {
+     "src": 216.0,
+     "crop": [
+      360,
+      0,
+      1080,
+      1080
+     ]
+    },
+    {
+     "src": 224.0,
+     "crop": [
+      480,
+      0,
+      1440,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "chip": {
+    "en": "FULL BUILD",
+    "tr": "TAM YAPIM"
+   },
+   "headline": {
+    "en": "Episode 2: code + wiring",
+    "tr": "Bölüm 2: kod + bağlantı"
+   },
+   "say": {
+    "en": "The full build, with the code and the wiring, is in Episode 2. The link is right below.",
+    "tr": "Kodu ve bağlantılarıyla tam yapım ikinci bölümde. Bağlantı hemen aşağıda."
+   },
+   "show": {
+    "en": "The full build, with the code and the wiring, is in Episode 2. The link is right below.",
+    "tr": "Kodu ve bağlantılarıyla tam yapım 2. bölümde. Bağlantı hemen aşağıda."
+   },
+   "shots": [
+    {
+     "src": 15.0,
+     "crop": [
+      60,
+      0,
+      1740,
+      1080
+     ]
+    }
+   ]
+  }
+ ]
+}

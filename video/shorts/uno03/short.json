@@ -1,0 +1,225 @@
+{
+ "episode": "uno03",
+ "engine": "chatterbox",
+ "source": "uno/video/ep03/build/ep03_final.mp4",
+ "schedule": "uno/video/ep03/build/schedule.json",
+ "music_ep": "uno/video/ep01",
+ "note": "Arduino Made Simple #3 promo Short (TR + EN), crops of the final Ep3 render. Related video = Ep3 a0rDGjQTWZo. TR: Turkish on-screen text, 'siz'.",
+ "cta": {
+  "en": "Full lesson",
+  "tr": "Dersin tamamı",
+  "sub": {
+   "en": "linked: related video",
+   "tr": "bağlantı: ilgili video"
+  }
+ },
+ "segments": [
+  {
+   "id": "h0",
+   "chip": {
+    "en": "ARDUINO MADE SIMPLE #3",
+    "tr": "ARDUINO BASİT #3"
+   },
+   "headline": {
+    "en": "It opens by itself",
+    "tr": "Kendi kendine açılıyor"
+   },
+   "say": {
+    "en": "A car drives up, and the barrier lifts by itself, slowly and smoothly.",
+    "tr": "Bir araba yaklaşıyor ve bariyer kendi kendine, yavaşça kalkıyor."
+   },
+   "show": {
+    "en": "A car drives up, and the barrier lifts by itself, slowly and smoothly.",
+    "tr": "Bir araba yaklaşıyor ve bariyer kendi kendine, yavaşça kalkıyor."
+   },
+   "shots": [
+    {
+     "src": 2.0,
+     "crop": [
+      300,
+      0,
+      1200,
+      1080
+     ]
+    },
+    {
+     "src": 9.0,
+     "crop": [
+      300,
+      0,
+      1260,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h1",
+   "chip": {
+    "en": "THE MOTOR",
+    "tr": "MOTOR"
+   },
+   "headline": {
+    "en": "Tell it an angle",
+    "tr": "Ona bir açı söyleyin"
+   },
+   "say": {
+    "en": "The secret is a tiny servo. You tell it an angle, and it goes there and holds.",
+    "tr": "Sırrı küçük bir servo motor. Ona bir açı söylüyorsunuz, oraya gidip orada duruyor."
+   },
+   "show": {
+    "en": "The secret is a tiny servo. You tell it an angle, and it goes there and holds.",
+    "tr": "Sırrı küçük bir servo motor. Ona bir açı söylüyorsunuz, oraya gidip orada duruyor."
+   },
+   "shots": [
+    {
+     "src": 25.0,
+     "crop": [
+      420,
+      0,
+      1200,
+      1080
+     ]
+    },
+    {
+     "src": 35.0,
+     "crop": [
+      300,
+      0,
+      1260,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h2",
+   "chip": {
+    "en": "THE PROBLEM",
+    "tr": "SORUN"
+   },
+   "headline": {
+    "en": "One limit = twitching",
+    "tr": "Tek sınır = titreme"
+   },
+   "say": {
+    "en": "But with one limit, a car stopping right at the line makes the arm twitch.",
+    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba kolu titretir."
+   },
+   "show": {
+    "en": "But with one limit, a car stopping right at the line makes the arm twitch.",
+    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba kolu titretir."
+   },
+   "shots": [
+    {
+     "src": 158.0,
+     "crop": [
+      240,
+      60,
+      1500,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "chip": {
+    "en": "THE FIX",
+    "tr": "ÇÖZÜM"
+   },
+   "headline": {
+    "en": "Two limits",
+    "tr": "İki sınır"
+   },
+   "say": {
+    "en": "The fix: two limits. Open below fifteen centimeters, close only above twenty.",
+    "tr": "Çözüm iki sınır: on beş santimetrenin altında açılsın, ancak yirminin üstünde kapansın."
+   },
+   "show": {
+    "en": "The fix: two limits. Open below 15 cm, close only above 20.",
+    "tr": "Çözüm iki sınır: 15 cm'nin altında açılsın, ancak 20'nin üstünde kapansın."
+   },
+   "shots": [
+    {
+     "src": 168.0,
+     "crop": [
+      300,
+      60,
+      1560,
+      1000
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "chip": {
+    "en": "THE TEST",
+    "tr": "TEST"
+   },
+   "headline": {
+    "en": "Smooth, like the real thing",
+    "tr": "Gerçeği gibi yumuşak"
+   },
+   "say": {
+    "en": "And it moves smoothly, just like a real barrier.",
+    "tr": "Ve gerçek bir bariyer gibi yumuşacık hareket ediyor."
+   },
+   "show": {
+    "en": "And it moves smoothly, just like a real barrier.",
+    "tr": "Ve gerçek bir bariyer gibi yumuşacık hareket ediyor."
+   },
+   "shots": [
+    {
+     "src": 212.0,
+     "crop": [
+      240,
+      0,
+      1380,
+      1080
+     ]
+    },
+    {
+     "src": 218.0,
+     "crop": [
+      150,
+      0,
+      1260,
+      1080
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "chip": {
+    "en": "FULL BUILD",
+    "tr": "TAM YAPIM"
+   },
+   "headline": {
+    "en": "Episode 3: code + wiring",
+    "tr": "Bölüm 3: kod + bağlantı"
+   },
+   "say": {
+    "en": "The full build, with the code and the wiring, is in Episode 3. The link is right below.",
+    "tr": "Kodu ve bağlantılarıyla tam yapım üçüncü bölümde. Bağlantı hemen aşağıda."
+   },
+   "show": {
+    "en": "The full build, with the code and the wiring, is in Episode 3. The link is right below.",
+    "tr": "Kodu ve bağlantılarıyla tam yapım 3. bölümde. Bağlantı hemen aşağıda."
+   },
+   "shots": [
+    {
+     "src": 16.0,
+     "crop": [
+      360,
+      0,
+      1140,
+      1080
+     ]
+    }
+   ]
+  }
+ ]
+}

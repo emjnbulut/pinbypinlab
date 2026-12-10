@@ -134,3 +134,18 @@ NEXT:
   HI dub_check flags almost every line (Whisper labels it Urdu / Latin-vs-Devanagari words): read the `heard:` text instead.
 - Run heavy jobs ONE at a time (Blender + Chatterbox/VoxCPM together get killed by the low-memory reaper).
 - Open: Ep3 description still has the EP2_URL placeholder (fill after Ep2 is uploaded); upload/schedule waits for Emin's watch.
+
+### 10 Dec 2026 ~03:30 - Ep2 + Ep3 SCHEDULED, Shorts in production (Emin: "upload, schedule, then Shorts, then save and stop")
+- Ep2 `MsL4QmWWp00` scheduled **15 Dec 17:00**, Ep3 `a0rDGjQTWZo` scheduled **22 Dec 17:00** (uploaded by Emin in Studio from
+  YAYIN/YUKLE_uno02_uno03; metadata via `tools/uno_schedule.py`: EN title/desc/tags, Education, en-US, not for kids, thumb A,
+  playlist PLMbQZyGaNr3M). Studio: A/B thumbs A vs B, paid = Hayir, AI = Hayir, end screen 1 video (best for viewer) + subscribe
+  (last 20 s), 4 dubs TR/HI/PT/ES + per-language A thumbs (both episodes).
+- Ep2: 12 subs + 12 titles done. Ep3: 11 subs done; **vi caption + 12 titles/descriptions still TODO** (API quota ran out):
+  `.venv/Scripts/python.exe build/ep03_finish_api.py` after 11:00 TR (quota reset = midnight Pacific).
+- Shorts: `video/shorts/uno02`, `video/shorts/uno03` (short.json + youtube.md), queue `bash build/shorts_uno23.sh >> build/shorts_uno23.log 2>&1`
+  (resumable, done marks build/short_<ep>_<lang>.done, outputs + thumb_<lang>.jpg copied to YAYIN/<ep>/shorts/).
+  Plan: TR Ep2 Short 16 Dec 17:00 (14:00Z), EN 17 Dec 22:00 (19:00Z); TR Ep3 Short 23 Dec 17:00, EN 24 Dec 22:00.
+  Upload each in Studio (file_upload < 10 MB), then `tools/uno_short_meta.py video/shorts/<ep> <lang> <ID> <publishAt>`,
+  then Studio: Related video = the episode (picker may not list a private/scheduled video: if empty, set it after the episode is public),
+  paid/AI = Hayir.
+- Later TODO: Ep1 end screen video -> Ep2 (after 15 Dec), Ep2 end screen -> Ep3 (after 22 Dec), Related video on Ep1 Shorts.
