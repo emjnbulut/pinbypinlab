@@ -12,7 +12,7 @@ Build an automatic parking barrier with Arduino Uno: an HC-SR04 ultrasonic senso
 Covers how a servo takes an angle (a pulse every 20 ms, 1 to 2 ms), wiring, the Servo library, write and attach, why two limits (open below 15 cm, close above 20 cm) stop the arm from twitching, smooth motion with millis instead of delay, and servo power (800 mA vs a 500 mA USB port).
 
 Episode 1 (Arduino Uno setup): https://youtu.be/ZmSU1taUJ4s
-Episode 2 (parking sensor): EP2_URL
+Episode 2 (parking sensor): https://youtu.be/MsL4QmWWp00
 Arduino Made Simple playlist: https://www.youtube.com/playlist?list=PLMbQZyGaNr3M
 Code and wiring: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/03-automatic-barrier
 GitHub: https://github.com/emjnbulut/pinbypinlab
@@ -40,7 +40,7 @@ Arduino Uno ile otomatik park bariyeri yapın: HC-SR04 ultrasonik sensör arabay
 Bir servonun açıyı nasıl aldığı (20 ms'de bir darbe, 1 ile 2 ms), bağlantılar, Servo kütüphanesi, write ve attach, kolun seğirmesini önleyen iki sınır (15 cm altında aç, 20 cm üstünde kapat), delay yerine millis ile yumuşak hareket ve servo gücü (800 mA'e karşı 500 mA'lik USB portu) bu videoda.
 
 Bölüm 1 (Arduino Uno kurulumu): https://youtu.be/ZmSU1taUJ4s
-Bölüm 2 (park sensörü): EP2_URL
+Bölüm 2 (park sensörü): https://youtu.be/MsL4QmWWp00
 Arduino Made Simple oynatma listesi: https://www.youtube.com/playlist?list=PLMbQZyGaNr3M
 Kodlar ve bağlantı şeması: https://github.com/emjnbulut/pinbypinlab/tree/main/uno/lessons/03-automatic-barrier
 GitHub: https://github.com/emjnbulut/pinbypinlab
@@ -67,5 +67,5 @@ Arduino servo, SG90 servo Arduino, Arduino automatic barrier, Arduino parking ba
 ## Upload checklist
 
 - Final EN video, 4 separate dub tracks (tr, hi, pt, es), 12 subtitle languages.
-- Studio: add the Episode 2 link (replace EP2_URL) once Ep2 is published; thumbnail A/B (A vs B), playlist Arduino Made Simple, not for kids, paid/AI = No, Education, English.
+- Studio: add the Episode 2 link (replace https://youtu.be/MsL4QmWWp00) once Ep2 is published; thumbnail A/B (A vs B), playlist Arduino Made Simple, not for kids, paid/AI = No, Education, English.
 - After upload: python tools/publish.py uno/video/ep03 <VIDEO_ID> (12 subs + titles/descriptions).

@@ -19,7 +19,7 @@ EP1 = "https://youtu.be/ZmSU1taUJ4s"
 PLAYLIST = "https://www.youtube.com/playlist?list=PLMbQZyGaNr3M"
 REPO = "https://github.com/emjnbulut/pinbypinlab"
 CODE = REPO + "/tree/main/uno/lessons/03-automatic-barrier"
-EP2 = "EP2_URL"  # placeholder: Episode 2 is not published yet
+EP2 = "https://youtu.be/MsL4QmWWp00"  # Episode 2, scheduled 15 Dec 2026
 
 
 def chapter_times():
