@@ -40,7 +40,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(<Chip refNode={st} text={TXT.open} color={UT.ok} solid size={54} x={560} y={-60} hidden />);
   view.add(<Chip refNode={st2} text={TXT.close} color={UT.bad} solid size={54} x={560} y={-60} hidden />);
   view.add(<Chip refNode={st3} text={TXT.open} color={UT.ok} solid size={54} x={560} y={-60} hidden />);
-  view.add(<Chip refNode={tw} text={TXT.twitch} color={UT.bad} solid size={64} x={0} y={330} hidden />);
+  view.add(<Chip refNode={tw} text={TXT.twitch} color={UT.bad} solid size={64} x={380} y={340} hidden />);
 
   yield* h1.in();
   yield* atWord(T, 'car', 0.7, 0.2);

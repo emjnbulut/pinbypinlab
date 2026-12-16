@@ -1,5 +1,5 @@
 """Set title/description/tags/schedule/thumbnail of an Uno promo Short uploaded in Studio (from video/shorts/<ep>/youtube.md).
-Usage: python tools/uno_short_meta.py video/shorts/uno02 tr VIDEO_ID 2026-12-16T14:00:00Z
+Usage: python tools/uno_short_meta.py video/shorts/uno02 tr VIDEO_ID 2026-12-16T14:00:00Z   (or "none": stays private, unscheduled)
 Related video is set in Studio (no API field)."""
 import sys, re
 from pathlib import Path
@@ -28,7 +28,7 @@ def main(sdir, lang, vid, when):
     assert v["snippet"]["channelId"] == CHANNEL
     code = "en-US" if lang == "en" else "tr"
     sn = {"title": title, "description": desc, "tags": tags, "categoryId": "27", "defaultLanguage": lang, "defaultAudioLanguage": code}
-    st = {"privacyStatus": "private", "publishAt": when, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+    st = {"privacyStatus": "private", "publishAt": None if when == "none" else when,  # "none" = metadata only, no schedule yet "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
           "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
     yt.videos().update(part="snippet,status", body={"id": vid, "snippet": sn, "status": st}).execute()
     thumb = ROOT / "YAYIN" / sdir.name / "shorts" / f"thumb_{lang}.jpg"

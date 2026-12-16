@@ -170,3 +170,13 @@ NEXT:
 - `build/ep03_finish_api.py` done: Ep3 vi caption + 12 localizations (Ep2 and Ep3 both 12 subs + 12 titles, checked).
 - Still TODO (needs public episodes): Related video on Ep2 Shorts after 15 Dec 17:00 (before 16 Dec 17:00), on Ep3 Shorts after
   22 Dec 17:00; end screens Ep1 -> Ep2 (after 15 Dec), Ep2 -> Ep3 (after 22 Dec). ESP32 Ep11 end screen -> Ep12 also still open.
+
+## 15 Dec 2026 — Ep3 fix pass PAUSED (Emin: narration/animation will change later)
+- Ep3 rebuilt locally with fixes (build/ep03_final.mp4 + 4 dubs, 17:33): s08 "brown" retake (seed 4), tag lifts + sensor-origin radar beams
+  (ep03_3d.py), shorter Barrier.ino comments, chip moves (uno03_smooth_code2, uno03_jitter), think ticks (assemble.py), music fade_out 1.5.
+  av_qa: 0 FAIL. NOT uploaded. Old Ep3 a0rDGjQTWZo is private + unscheduled.
+- TR Short: YAYIN/uno03/shorts/uno03_short_tr_v3.mp4 has Turkish diagrams (scenes uno03_jitter_tr / uno03_two_limits_tr,
+  short.json "alt" per-language shots). Not uploaded; 2IJUn5p2qbQ (v2) is private, metadata fixed, no schedule.
+  Gemini review taskYT4.md was sent; its answer may be in bridge/gemini-to-claude.md ("tr short v3").
+- EN Short ZuyvWHYH3aU: schedule/link set by Emin himself on 15 Dec ("ben ayarladım"); check its link when the new Ep3 is up.
+- Since narration/animation will change, re-run the whole Ep3 chain after the new script; the tools above stay.

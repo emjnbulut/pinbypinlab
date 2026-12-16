@@ -295,6 +295,7 @@ SFX = {
     "ring_1": lambda: piezo(1319, 0.18, 0.5),
     "ring_2": lambda: piezo(1047, 0.30, 0.5),
     "tap": lambda: noise(0.018, 0.16, hp=False, seed=5),
+    "think_tick": lambda: noise(0.014, 0.10, hp=False, seed=7),  # soft clock tick under a thinking pause
     "whoosh": lambda: whoosh(0.32, 0.10),
     # Episode 14 (lessons/14-fruit-piano): touch = tone(NOTE, 200), playBack() = tone(NOTE, 250); NOTE 523/659/784,
     # challenge high DO 1047 (README)
@@ -314,9 +315,27 @@ SFX = {
 }
 
 
+def think_ticks(ep: Path) -> list:
+    """script.json "think_ticks": true -> a soft tick every second inside each thinking pause (segment "pad" >= 2 s),
+    so the pause never sounds like dead air (Gemini review of Uno Ep1/Ep3, 15 Dec 2026)."""
+    script = json.loads((ep / "script.json").read_text(encoding="utf-8"))
+    if not script.get("think_ticks"):
+        return []
+    sched = json.loads((ep / "build" / "schedule.json").read_text(encoding="utf-8"))["segments"]
+    out = []
+    for s in script["segments"]:
+        if s.get("pad", 0) >= 2.0:
+            t, end = sched[s["id"]]["end"] + 0.5, sched[s["id"]]["end"] + s["pad"] - 0.3
+            while t < end:
+                out.append({"t": round(t, 3), "kind": "think_tick"})
+                t += 1.0
+    return out
+
+
 def sfx(ep: Path, duration: float):
     p = ep / "b3d" / "build" / "shots.json"
     events = [e for sh in json.loads(p.read_text()) for e in sh["sfx"]] if p.exists() else []
+    events += think_ticks(ep)
     real = [(r["start"], r["end"]) for r in runs(ep)[0] if r["vis"].startswith("real:")]
     events = [e for e in events if not any(a <= e["t"] < b for a, b in real)]  # the real clip replaces those shots
     buf = np.zeros(int((duration + 2) * SR), np.float32)

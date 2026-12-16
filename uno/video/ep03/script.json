@@ -10,6 +10,7 @@
  "bumpers": false,
  "scene_gap": 0.6,
  "dub_stretch": false,
+ "think_ticks": true,
  "segments": [
   {
    "id": "s01",
@@ -70,10 +71,11 @@
   {
    "id": "s08",
    "vis": "b3d:wire_servo",
-   "text": "Let's wire it. The servo has three wires. Brown goes to ground, red to five volts, and orange, the signal, to pin six.",
+   "text": "Let's wire it. The servo has three wires. The brown wire goes to ground, red to five volts, and orange, the signal, to pin six.",
    "tr": "Hadi bağlayalım. Servonun üç kablosu var. Kahverengi toprağa, kırmızı beş volta, turuncu yani sinyal ise altı numaralı pine.",
    "dub": "Hadi bağlayalım. Servonun üç kablosu var. Kahverengi toprağa, kırmızı beş volta, turuncu yani sinyal ise altı numaralı pine.",
-   "chapter": "Wiring"
+   "chapter": "Wiring",
+   "pad": 0.11
   },
   {
    "id": "s09",

@@ -7,6 +7,7 @@ short.json lists narration segments; each has text per language ("say" is spoken
 "show" is the on-screen caption), a headline, and shots. Only "say" is needed per
 language; on-screen text (show, headline, chip, cta) falls back to English.
 Shots are moments of the rendered episode video ("src" seconds, optional "speed", optional "pan" = end x) cropped to a region [x, y, w, h].
+"alt": {"tr": {"file": "video/mc/output/x_tr.mp4", "src": 5.9}} swaps a shot's source for one language (e.g. a Turkish-text copy).
 Instead of "src", "at": ["s10", "Pull", -0.3] anchors a shot to a word of the episode narration (word text or index,
 optional offset in seconds; needs "schedule" = the episode's build/schedule.json), so shots stay right when the narration changes.
 "engine": "chatterbox" (optional "cbx" settings, see tools/cbx.py) narrates with Chatterbox instead of edge-tts.
@@ -115,6 +116,8 @@ def decode(p):
 
 def main(sdir: Path, lang: str):
     spec = json.loads((sdir / "short.json").read_text(encoding="utf-8"))
+    for s in spec["segments"]:  # a shot may swap its source per language: "alt": {"tr": {"file": ..., "src": ...}}
+        s["shots"] = [{**{k: v for k, v in sh.items() if k != "alt"}, **sh.get("alt", {}).get(lang, {})} for sh in s["shots"]]
     out = sdir / "build" / lang
     out.mkdir(parents=True, exist_ok=True)
     resolve_src(spec)

@@ -32,7 +32,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   yield* atWord(T, 'even', 5.46, 0.1);
   yield* all(cMeasure.ref().opacity(0, 0.2), ide.hlOff(0.2));
   yield* jumpTo(ide, 80);
-  const cArm = chipAt(ide, 89, 330, TXT.arm, UT.copperLight, 34);
+  const cArm = chipAt(ide, 89, 150, TXT.arm, UT.copperLight, 34);
   cam().add(cArm.node);
   yield* focusLines(cam, ide, 85, 96, 1.4, 0.5);
   yield* all(ide.hl(87, 95), popIn(cArm.ref(), 0.4));

@@ -250,6 +250,30 @@ breadboard'a oturmadı.
 - **Kod çalışma kontrolü:** derlemek yetmez; döngüde her turda tekrarlanan `tone()`, ekran çizimi, flash yazma
   aranır, girişe özel pinlere (34–39) buton bağlanmaz (bkz. hafıza: verify-sketches-and-hardware).
 
+## 14. Yayın öncesi göz/kulak kontrolü (Gemini incelemesi) — 15 Aralık 2026
+
+Claude videoyu izleyemiyor ve sesi duyamıyor. Bu yüzden her bölüm ve Short yüklenmeden önce Gemini izleyip dinliyor
+(köprü: Documents/PinByPin-agents/bridge, anahtar YT). Claude, Gemini'nin her iddiasını kare alarak ya da ölçerek
+doğruluyor. Gemini 15 Aralık'ta bir Short'ta olmayan bir 1 kHz bip "duydu".
+Uno Ep1/Ep2 ile Ep3 ve Short'larında bulunan hata türleri ve kuralları:
+
+- **Otomatik kontrol:** `python tools/av_qa.py <final.mp4> <script.json>` FAIL vermeden yükleme yok.
+  Araç kenardan taşan etiketleri, seslendirmede büyük harfle yazılmış gündelik kelimeleri (HIGH, LOW, ON, OK...),
+  sessizlikleri ve donuk görüntüleri buluyor.
+- **TTS:** konuşulan metinde HIGH/LOW/ON küçük harfle yazılır (ekrandaki yazı büyük kalabilir). Renk ve kısa
+  kelimeler de bozulabiliyor (Ep3 01:11 "Brown" → "Blong"). Her satırı Gemini dinler ya da Whisper kelime
+  güvenine bakılır.
+- **Gösteri kadrajı:** sonuç anlatılırken sonuç görünür. Araba testinde LED'ler kadrajda olur (Ep2 03:30
+  LED'ler görünmüyordu). Adı söylenen parça başka bir parçanın arkasında kalmaz (Ep2 01:31 buzzer).
+- **Etiketler:** kenardan en az 60 px içeride durur, iki etiket üst üste binmez (Ep1 02:20 "BOLD = CONNECT",
+  Ep3 02:36 TWITCH!/ONE LIMIT, 03:22 "WHILE THE ARM MOVES"). Uzun kod yorumları sağdan kesilmez, kısaltılır.
+- **Ses efektleri:** bip ve uyarı tonları konuşmanın altında 10–12 dB kısılır ya da konuşmanın arasına konur.
+- **Düşünme molası:** 2,5–4,5 s mola kalır (lesson_lint), ama sessiz olmaz: altında hafif tik sesi veya
+  kısık müzik olur. Arka arkaya iki mola konmaz.
+- **Son:** son 20 saniyede bitiş ekranı kartları için boş alan olur. Müzik kesilip 2 s sessizlik kalmaz.
+- **Short'lar:** TR Short'ta Türkçe cümle iki anlama çekmez (Ep3 "bir araba kolu titretir"). Alt yazı ve
+  "Dersin tamamı" etiketi Shorts arayüzünün alt-sol başlık alanından yukarıda durur.
+
 ## Yüklemede yapay zekâ etiketi tercihi — 23 Ekim 2026
 
 Kullanıcı, videolar yüklenirken yapay zekâ etiketi görünmesini istemiyor. Gelecek yüklemelerde sırf üretimde AI araçları kullanıldı diye otomatik `Evet / Yes` seçme.

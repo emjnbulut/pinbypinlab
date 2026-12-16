@@ -11,8 +11,8 @@ const int RED_LED_PIN = 2;
 
 const int CLOSED_ANGLE = 0;
 const int OPEN_ANGLE = 90;
-const int OPEN_BELOW_CM = 15;                 // open when closer than 15 cm
-const int CLOSE_ABOVE_CM = 20;                // close only above 20 cm (hysteresis)
+const int OPEN_BELOW_CM = 15;                 // open under 15 cm
+const int CLOSE_ABOVE_CM = 20;                // close over 20 cm
 const int OUT_OF_RANGE_CM = 999;
 const unsigned long ECHO_TIMEOUT_US = 30000;  // 30 ms timeout (~5 m max)
 

@@ -104,11 +104,11 @@
    },
    "say": {
     "en": "But with one limit, a car stopping right at the line makes the arm twitch.",
-    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba kolu titretir."
+    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba, bariyerin kolunu titretir."
    },
    "show": {
     "en": "But with one limit, a car stopping right at the line makes the arm twitch.",
-    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba kolu titretir."
+    "tr": "Ama tek bir sınır olursa, tam sınırda duran bir araba, bariyerin kolunu titretir."
    },
    "shots": [
     {
@@ -118,7 +118,13 @@
       60,
       1500,
       1000
-     ]
+     ],
+     "alt": {
+      "tr": {
+       "file": "video/mc/output/uno03_jitter_tr.mp4",
+       "src": 5.87
+      }
+     }
     }
    ]
   },
@@ -148,7 +154,13 @@
       60,
       1560,
       1000
-     ]
+     ],
+     "alt": {
+      "tr": {
+       "file": "video/mc/output/uno03_two_limits_tr.mp4",
+       "src": 4.99
+      }
+     }
     }
    ]
   },

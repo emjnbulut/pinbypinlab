@@ -60,10 +60,10 @@ s("s07", "mc:range", "In total it turns about one hundred eighty degrees. And it
   "beşte birinden kısa sürede atlar.")
 
 # ---- chapter: wiring
-s("s08", "b3d:wire_servo", "Let's wire it. The servo has three wires. Brown goes to ground, red to five volts, and "
+s("s08", "b3d:wire_servo", "Let's wire it. The servo has three wires. The brown wire goes to ground, red to five volts, and "
   "orange, the signal, to pin six.",
   "Hadi bağlayalım. Servonun üç kablosu var. Kahverengi toprağa, kırmızı beş volta, turuncu yani sinyal ise altı "
-  "numaralı pine.", chapter="Wiring")
+  "numaralı pine.", chapter="Wiring", pad=0.11)  # 15 Dec: seed-4 retake is 0.11 s shorter; pad keeps later timings
 s("s09", "b3d:wire_hc", "The distance sensor: its power pins go to five volts and ground, trig to pin nine, and echo "
   "to pin ten.",
   "Mesafe sensörü: güç pinleri beş volta ve toprağa, trig dokuz numaralı pine, echo ise on numaralı pine.",
@@ -192,7 +192,7 @@ for _d in S:
 script = {"episode": "uno03", "series": "Arduino Made Simple", "mc_prefix": "uno03",
           "title": "I Built an Automatic Parking Barrier with Arduino (Servo + HC-SR04) | Arduino Made Simple #3",
           "version": 1, "draft": True, "lead_in": 0.4, "sting_after": None, "bumpers": False, "scene_gap": 0.6,
-          "dub_stretch": False, "segments": S}
+          "dub_stretch": False, "think_ticks": True, "segments": S}
 here = Path(__file__).parent
 (here / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1), encoding="utf-8")
 (here / "dub").mkdir(exist_ok=True)

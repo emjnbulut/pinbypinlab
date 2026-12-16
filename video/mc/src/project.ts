@@ -118,6 +118,8 @@ import uno03_predict from './scenes/uno03_predict?scene';
 import uno03_rule from './scenes/uno03_rule?scene';
 import uno03_jitter from './scenes/uno03_jitter?scene';
 import uno03_two_limits from './scenes/uno03_two_limits?scene';
+import uno03_jitter_tr from './scenes/uno03_jitter_tr?scene';
+import uno03_two_limits_tr from './scenes/uno03_two_limits_tr?scene';
 import uno03_barrier_code from './scenes/uno03_barrier_code?scene';
 import uno03_smooth_code from './scenes/uno03_smooth_code?scene';
 import uno03_smooth_code2 from './scenes/uno03_smooth_code2?scene';
@@ -247,6 +249,8 @@ uno03_range,
     uno03_rule,
     uno03_jitter,
     uno03_two_limits,
+    uno03_jitter_tr,
+    uno03_two_limits_tr,
     uno03_barrier_code,
     uno03_smooth_code,
     uno03_smooth_code2,

@@ -396,7 +396,7 @@ SWEEP = []
 for i in range(7):
     m_ = k._emit_mat(f"sweep{i}", "#47e08a", [7.0, 3.6, 2.0, 1.1, 0.6, 0.35, 0.2][i])
     ln = k.box(f"sweep_ln{i}", (260.0, 1.2, 0.5), (130.0, 0, 0.35), m_, None)
-    pv = k.empty(f"sweep_pv{i}", (TX - 5.4, TY, 0))
+    pv = k.empty(f"sweep_pv{i}", (TX - 5.4, TY, RIG_TOP.z + 2.0))  # beams leave the sensor, not the floor
     ln.parent = pv
     SWEEP.append(pv)
 
@@ -445,17 +445,17 @@ def tag(name, text, at, color="#ffb547", lift=12.0):
     TAGS[name] = k.tag(text, at, color, lift)
 
 
-tag("t_sv_gnd", "GND", RB, "#e9edf2", 22)
-tag("t_sv_5v", "5V", RR, "#ff6b6b", 32)
+tag("t_sv_gnd", "GND", RB, "#e9edf2", 12)
+tag("t_sv_5v", "5V", RR, "#ff6b6b", 46)
 tag("t_sv_sig", "PIN 6", UD6, "#ff8a2a", 22)
 tag("t_trig", "TRIG → 9", F.hole(HC0 + 1, "e"), "#7fa8ff", 32)
 tag("t_echo", "ECHO → 10", F.hole(HC0 + 2, "e"), "#c4a5ff", 46)
 tag("t_vcc", "5V", F.hole(HC0, "e"), "#ff6b6b", 16)
 tag("t_gnd", "GND", F.hole(HC0 + 3, "e"), "#e9edf2", 16)
-tag("t_red", "2", F.hole(14, "j"), "#ff6b6b", 16)
-tag("t_grn", "4", F.hole(30, "j"), "#2fbf71", 16)
-tag("t_res1", "220 Ω", F.hole(16, "i"), "#ffb547", 20)
-tag("t_res2", "220 Ω", F.hole(32, "i"), "#ffb547", 20)
+tag("t_red", "2", F.hole(14, "j"), "#ff6b6b", 46)
+tag("t_grn", "4", F.hole(30, "j"), "#2fbf71", 46)
+tag("t_res1", "220 Ω", F.hole(16, "i"), "#ffb547", 12)
+tag("t_res2", "220 Ω", F.hole(32, "i"), "#ffb547", 12)
 
 
 def vis(group, on):
