@@ -15,13 +15,19 @@ export default makeScene2D(exact(DUR, function* (view) {
 
   const ide = new IdeWindow({board: {name: 'Select Board'}});
   view.add(ide.node());
+  // Reserve a strip below the tab for the toolbar labels.
+  ide.setScroll(-4);
+  ide.tabTxt().x(-664).fontSize(16);
   const p = ide.pos;
-  const cVerify = new Callout({label: TXT.verify, at: [-640, -190], to: [p.verify[0] + 6, p.verify[1] + 30]});
-  const cUpload = new Callout({label: TXT.upload, at: [-290, -125], to: [p.upload[0] + 4, p.upload[1] + 30]});
-  const cBoard = new Callout({label: TXT.board, at: [-260, -190], to: [p.board[0] + 20, p.board[1] + 30]});
-  const cCode = new Callout({label: TXT.code, at: [260, -70], to: [-60, -250]});
+  const cVerify = new Callout({label: TXT.verify, at: [-682, -226], to: [p.verify[0], p.verify[1] + 30], size: 38});
+  const cUpload = new Callout({label: TXT.upload, at: [-375, -226], to: [p.upload[0], p.upload[1] + 30], size: 38});
+  const cBoard = new Callout({label: TXT.board, at: [-260, -226], to: [p.board[0] + 20, p.board[1] + 30]});
+  const cCode = new Callout({label: TXT.code, at: [260, 20], to: [-40, ide.lineY(1)]});
   view.add(cVerify.node());
+  cVerify.arrow().points([[-763, -261], [p.verify[0], -277], [p.verify[0], -336]]).arrowSize(16);
   view.add(cUpload.node());
+  // Route the arrow below the filename and above VERIFY.
+  cUpload.arrow().points([[-426, -261], [-476, -278], [p.upload[0] - 18, -278], [p.upload[0] - 18, -336]]).arrowSize(16);
   view.add(cBoard.node());
   view.add(cCode.node());
 

@@ -18,9 +18,11 @@ export default makeScene2D(exact(DUR, function* (view) {
   const grid = addUnoBackdrop(view);
   yield unoDrift(grid, DUR);
 
-  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 28, code: BLINK, sketch: 'Blink', status: 'Arduino Uno on COM3'});
+  // Keep the original line numbers, with the inline notes replaced by the animated labels.
+  const code = BLINK.replace(/ \(File .*| +\/\/.*/g, '');
+  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 28, code, sketch: 'Blink', status: 'Arduino Uno on COM3'});
   view.add(ide.node());
-  const X = 190;
+  const X = 168;
   const chips = [createRef<Rect>(), createRef<Rect>(), createRef<Rect>(), createRef<Rect>()];
   const cols = [UT.ok, UT.copperLight, UT.dim, UT.copperLight];
   [TXT.on, TXT.wait, TXT.off, TXT.wait].forEach((t, i) => {
@@ -32,8 +34,8 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(<Rect ref={barBg} x={X} y={ide.lineY(6) + 3 * 70 + 50} width={300} height={14} radius={7} fill={'#2b3a58'} opacity={0} />);
   view.add(<Rect ref={bar} x={X - 150} y={ide.lineY(6) + 3 * 70 + 50} offsetX={-1} width={0} height={14} radius={7} fill={UT.copperLight} opacity={0} />);
   const idle = createRef<Rect>();
-  view.add(<Chip refNode={idle} text={TXT.idle} color={UT.pcbLight} size={34} x={-120} y={ide.lineY(11) + 60} hidden />);
-  const board = new BoardIcon({x: 230, y: -235, scale: 0.42});
+  view.add(<Chip refNode={idle} text={TXT.idle} color={UT.pcbLight} size={34} x={-200} y={ide.lineY(11) + 45} hidden />);
+  const board = new BoardIcon({x: X, y: -166, scale: 0.39});
   view.add(board.node());
   board.root().opacity(0);
 
@@ -47,7 +49,7 @@ export default makeScene2D(exact(DUR, function* (view) {
 
   const cam = codeCam(view, [grid]);
   yield* windowIn(ide);
-  yield* all(board.root().opacity(1, 0.4), ide.hl(6, 11, 0.3, false), focusLines(cam, ide, 6, 11, 1.6, 0.9));
+  yield* all(board.root().opacity(1, 0.4), ide.hl(6, 11, 0.3, false), focusLines(cam, ide, 6, 11, 1.5, 0.9, -250, -127));
   yield* atWord(T, 'digitalWrite', 3.4, 0.2);
   yield* all(ide.hl(7), popIn(chips[0](), 0.3), board.setLed(true, 0.15));
   yield* atWord(T, 'delay', 7.9, 0.2);

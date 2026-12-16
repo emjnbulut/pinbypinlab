@@ -18,13 +18,17 @@ export default makeScene2D(exact(DUR, function* (view) {
   const grid = addUnoBackdrop(view);
   yield unoDrift(grid, DUR);
 
-  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 28, code: BLINK, sketch: 'Blink', status: 'Arduino Uno on COM3'});
+  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 25, code: BLINK, sketch: 'Blink', status: 'Arduino Uno on COM3'});
   view.add(ide.node());
+  // Reserve a strip below the tab for the toolbar labels.
+  ide.setScroll(-4);
   const p = ide.pos;
-  const cV = new Callout({label: TXT.verify, at: [-520, -200], to: [p.verify[0] + 6, p.verify[1] + 30]});
-  const cU = new Callout({label: TXT.upload, at: [-400, -200], to: [p.upload[0] + 4, p.upload[1] + 30]});
+  const cV = new Callout({label: TXT.verify, at: [-682, -226], to: [p.verify[0], p.verify[1] + 30], size: 38});
+  const cU = new Callout({label: TXT.upload, at: [-585, -226], to: [p.upload[0], p.upload[1] + 30], size: 38});
   view.add(cV.node());
+  cV.arrow().points([[-763, -261], [p.verify[0], -277], [p.verify[0], -336]]).arrowSize(16);
   view.add(cU.node());
+  cU.arrow().points([[-645, -261], [p.upload[0] - 18, -278], [p.upload[0] - 18, -336]]).arrowSize(16);
   const cursor = new Cursor({x: -300, y: -100});
   view.add(cursor.node());
 

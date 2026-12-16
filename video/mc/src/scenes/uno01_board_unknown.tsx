@@ -46,7 +46,6 @@ export default makeScene2D(exact(DUR, function* (view) {
   const dim = createRef<Rect>();
   const dlg = createRef<Node>();
   const search = createRef<Txt>();
-  const caret = createRef<Rect>();
   const rows = BOARDS.map(() => createRef<Rect>());
   const rowTxt = BOARDS.map(() => createRef<Txt>());
   const portRows = [createRef<Rect>(), createRef<Rect>()];
@@ -62,7 +61,7 @@ export default makeScene2D(exact(DUR, function* (view) {
       <Txt x={-480} y={-170} offsetX={-1} text={TXT.boards} fontFamily={FONT.ui} fontWeight={700} fontSize={22} fill={UT.dim} />
       <Rect x={-260} y={-120} width={440 + 40} height={52} radius={8} fill={'#0f1318'} stroke={UT.pcbLight} lineWidth={3} />
       <Txt ref={search} x={-480} y={-120} offsetX={-1} text={''} fontFamily={FONT.ui} fontWeight={600} fontSize={28} fill={'#ffffff'} />
-      <Rect ref={caret} x={-476} y={-120} width={3} height={32} fill={UT.copperLight} />
+      <Rect x={() => search().text() ? search().x() + search().width() + 4 : -488} y={-120} width={3} height={32} fill={UT.copperLight} />
       <Txt x={-482} y={-120} offsetX={-1} text={TXT.search} fontFamily={FONT.ui} fontSize={24} fill={'#5d6a82'} opacity={() => (search().text() === '' ? 1 : 0)} />
       {BOARDS.map((b, i) => (
         <Node>
@@ -115,7 +114,6 @@ export default makeScene2D(exact(DUR, function* (view) {
   yield* cursor.click();
   yield* atWord(T, 'type', 8.1, 0.0);
   yield* search().text(TXT.typed, 0.5);
-  caret().x(-476 + 3 * 15.5 + 10);
   // the list filters down to Arduino Uno
   yield* all(
     ...rows.map((r, i) => (i === UNO_ROW ? all(rowTxt[i]().y(ROW_Y(0) + 20, 0.4, easeInOutCubic), r().y(ROW_Y(0) + 20, 0.4, easeInOutCubic)) : rowTxt[i]().opacity(0, 0.3))),

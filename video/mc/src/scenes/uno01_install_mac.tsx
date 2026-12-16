@@ -46,11 +46,11 @@ export default makeScene2D(exact(DUR, function* (view) {
     <Node ref={macHalf} x={-480} y={50} opacity={0}>
       <Chip text={TXT.mac} color={UT.pcbLight} size={44} y={-330} />
       <FolderIcon refNode={folder} x={190} y={30} w={300} />
-      <Txt x={190} y={170} text={TXT.apps} fontFamily={FONT.ui} fontWeight={700} fontSize={38} fill={UT.text} />
+      <Txt x={190} y={226} text={TXT.apps} fontFamily={FONT.ui} fontWeight={700} fontSize={38} fill={UT.text} />
       <Line points={[[-120, 20], [20, 20]]} stroke={UT.dim} lineWidth={6} lineDash={[18, 14]} lineCap={'round'} endArrow arrowSize={18} />
       <Node ref={app} x={-240} y={30}>
         <AppIcon size={170} />
-        <Txt y={118} text={TXT.app} fontFamily={FONT.ui} fontWeight={700} fontSize={32} fill={UT.text} />
+        <Txt y={136} text={TXT.app} fontFamily={FONT.ui} fontWeight={700} fontSize={32} fill={UT.text} />
       </Node>
       <Circle ref={macCheck} x={300} y={-50} size={70} fill={UT.ok} opacity={0} scale={0.3}>
         <CheckIcon size={1.5} />

@@ -23,15 +23,16 @@ export default makeScene2D(exact(DUR, function* (view) {
   const bPrint = ide.box(6, 'Serial.println');
   const bCount = ide.box(10, 'count = count + 1');
   const bDelay = ide.box(13, 'delay(1000)');
+  for (const box of [bPrint(), bCount(), bDelay()]) box.height(ide.lh - 2);
   const line = createRef<Rect>();
   const count = createRef<Rect>();
   const every = createRef<Rect>();
-  view.add(<Chip refNode={line} text={TXT.line} color={UT.pcbLight} solid size={34} x={260} y={ide.lineY(6)} hidden />);
-  view.add(<Chip refNode={count} text={TXT.count} color={UT.copperLight} solid size={34} x={260} y={ide.lineY(10)} hidden />);
-  view.add(<Chip refNode={every} text={TXT.every} color={UT.ok} solid size={34} x={260} y={ide.lineY(13) + 18} hidden />);
+  view.add(<Chip refNode={line} text={TXT.line} color={UT.pcbLight} solid size={34} x={215} y={ide.lineY(6) + 22} hidden />);
+  view.add(<Chip refNode={count} text={TXT.count} color={UT.copperLight} solid size={34} x={215} y={ide.lineY(10)} hidden />);
+  view.add(<Chip refNode={every} text={TXT.every} color={UT.ok} solid size={34} x={215} y={ide.lineY(13) + 18} hidden />);
 
   const cam = codeCam(view, [grid]);
-  yield* all(windowIn(ide), focusLines(cam, ide, 6, 13, 1.5, 0.8));
+  yield* all(windowIn(ide), focusLines(cam, ide, 6, 13, 1.42, 0.8, -214, -130));
   yield* until(0.55);
   yield* all(ide.hl(6), ide.showBox(bPrint()), popIn(line(), 0.35));
   yield* until(3.4);
