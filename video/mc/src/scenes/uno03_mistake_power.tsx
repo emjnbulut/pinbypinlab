@@ -33,7 +33,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(<Chip refNode={cS} text={TXT.shake} color={UT.bad} solid size={46} x={520} y={-220} hidden />);
   const row = (y: number, label: string, ref: any, tref: any, col: string, nref: any) => (
     <Node ref={nref} y={y} opacity={0}>
-      <Txt x={-900} offsetX={-1} text={label} fontFamily={FONT.ui} fontWeight={900} fontSize={46} fill={UT.text} />
+      <Txt x={-870} offsetX={-1} text={label} fontFamily={FONT.ui} fontWeight={900} fontSize={44} fill={UT.text} />
       <Rect ref={ref} x={-620} offsetX={-1} width={0} height={110} radius={14} fill={col} />
       <Txt ref={tref} x={-620} offsetX={-1} text={''} fontFamily={FONT.ui} fontWeight={900} fontSize={56} fill={UT.text} opacity={0} />
     </Node>

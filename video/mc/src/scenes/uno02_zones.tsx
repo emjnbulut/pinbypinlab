@@ -19,6 +19,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(h1.node());
   const bar = new ZonesBar({y: -10});
   view.add(bar.node());
+  bar.root().children()[0].x(-815); // keep the sensor icon >= 60 px inside the frame (was 37 px)
   const tl = createRef<Node>();
   view.add(
     <Node ref={tl} x={760} y={-330} opacity={0} scale={0.6}>

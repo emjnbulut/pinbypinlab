@@ -24,7 +24,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   const c0 = chipAt(ide, 3, 250, TXT.servo, UT.copperLight, 34);
   const c1 = chipAt(ide, 1, 250, TXT.lib, UT.copperLight, 34);
   const c2 = chipAt(ide, 6, 250, TXT.obj, UT.copperLight, 34);
-  const c3 = chipAt(ide, 10, 250, TXT.pin, UT.ok, 34);
+  const c3 = chipAt(ide, 10, 250, TXT.pin, UT.ok, 34, 30); // dy 30: keep the chip off the comment on the line above
   [c0, c1, c2, c3].forEach(c => view.add(c.node));
 
   const cam = codeCam(view, [grid]);

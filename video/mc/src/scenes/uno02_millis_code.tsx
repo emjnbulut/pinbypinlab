@@ -34,7 +34,7 @@ export default makeScene2D(exact(DUR, function* (view) {
       <Rect ref={m1} x={-560} y={30} width={90} height={110} radius={12} fill={UT.ok} opacity={0} />
       <Rect ref={f1} x={-515} y={30} offsetX={-1} width={0} height={110} radius={12} fill={'#3a4458'} stroke={UT.bad} lineWidth={() => (f1().width() > 6 ? 4 : 0)} />
       <Txt x={-230} y={30} text={TXT.frozen} fontFamily={FONT.ui} fontWeight={900} fontSize={60} fill={UT.bad} opacity={() => Math.min(1, f1().width() / 300)} />
-      <Txt x={-560} y={130} text={TXT.measure} fontFamily={FONT.ui} fontWeight={800} fontSize={34} fill={UT.ok} opacity={() => m1().opacity()} />
+      <Txt x={-560} y={140} text={TXT.measure} fontFamily={FONT.ui} fontWeight={800} fontSize={44} fill={UT.ok} opacity={() => m1().opacity()} />
     </Rect>,
   );
   view.add(<Chip refNode={no} text={TXT.no} color={UT.bad} solid size={48} x={330} y={250} hidden />);

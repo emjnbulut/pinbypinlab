@@ -20,6 +20,7 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(h1.node());
   const bar = new ZonesBar({y: -10});
   view.add(bar.node());
+  bar.root().children()[0].x(-815); // keep the sensor icon >= 60 px inside the frame (was 37 px)
   // beep ticks under the yellow zone: gaps shrink 600 -> 150 ms (scaled)
   const gaps = [88, 74, 60, 50, 40, 32, 26, 22];
   const ticks: ReturnType<typeof createRef<Rect>>[] = [];
