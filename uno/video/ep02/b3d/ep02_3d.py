@@ -547,6 +547,54 @@ def shot_spec(sh):
     raise KeyError("no spec for shot " + sid)
 
 
+# ======================================================================= export (three.js bake-off, 16 Dec 2026)
+# blender -b -P ep02_3d.py -- --export DIR --shots cold_car  -> DIR/scene.glb + DIR/<shot>.json (per-frame camera,
+# car and LED state; positions in glTF axes = Blender (x, z, -y), metres). Procedural materials (grid mat, breadboard
+# print) do not survive glTF: the JSON lists them so the web renderer can rebuild them.
+if opt("--export"):
+    exd = opt("--export")
+    os.makedirs(exd, exist_ok=True)
+
+    def gl(v):
+        return [round(v.x, 6), round(v.z, 6), round(-v.y, 6)]
+    ZONE = [None]
+    _set_zone = set_zone
+
+    def set_zone(zone):  # noqa: F811 - record the zone base() asks for
+        ZONE[0] = zone
+        _set_zone(zone)
+    for sh in SHOTS:
+        if ONLY and sh["id"] not in ONLY:
+            continue
+        camf, st, sfx, beeps = shot_spec(sh)
+        n = max(1, round((sh["end"] - sh["start"]) * FPS))
+        frames = []
+        for f in range(1, n + 1):
+            t = (f - 1) / FPS
+            p, q = camf(t)
+            st(t)
+            bpy.context.view_layer.update()
+            zone = ZONE[0]
+            frames.append({"t": round(t, 4), "cam": gl(p * MM), "target": gl(q * MM),
+                           "car": gl(car.matrix_world.translation), "car_visible": not car.hide_render,
+                           "zone": zone})
+        st(0.0)
+        bpy.context.view_layer.update()
+        vfov = math.degrees(2 * math.atan(cam.data.sensor_width / 2 / cam.data.lens * sc.render.resolution_y / sc.render.resolution_x))
+        json.dump({"shot": sh["id"], "fps": FPS, "res": [sc.render.resolution_x, sc.render.resolution_y],
+                   "lens_mm": cam.data.lens, "sensor_w_mm": cam.data.sensor_width, "vfov_deg": round(vfov, 4),
+                   "fstop": FSTOP.get(sh["id"], 14.0) if "FSTOP" in globals() else 14.0,
+                   "leds": {nm: "led_" + nm for nm in LEDO}, "beeps": sorted(beeps),
+                   "procedural": {"gridmat": {"tone": k.tone, "base_line_major": list(uk.TONES[k.tone])},
+                                  "breadboard": "print texture from video/b3d/tex.py (may export as image)"},
+                   "frames": frames}, open(os.path.join(exd, sh["id"] + ".json"), "w"), indent=0)
+    for o in sc.objects:
+        o.hide_viewport = o.hide_render
+    bpy.ops.export_scene.gltf(filepath=os.path.join(exd, "scene.glb"), export_format="GLB", use_visible=True,
+                              export_lights=True, export_cameras=False, export_apply=True)
+    print("EXPORT_DONE", exd)
+    sys.exit(0)
+
 # ======================================================================= render
 os.makedirs(OUT, exist_ok=True)
 sc.render.image_settings.file_format = "PNG"
