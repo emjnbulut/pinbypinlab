@@ -1,3 +1,14 @@
+# Update - 16 December 2026 (read first)
+
+- New rules from 15 Dec (Astra + Emin): AGENTS.md + video/STUDIO.md. No camera footage ever (C0 clips / shoot lists are
+  obsolete: Ep13 no longer waits for a clip, only for Emin's watch + a date). Audio work (own-voice upgrade, mix targets)
+  is POSTPONED until Emin sends a new voice recording.
+- three.js vs Blender bake-off (same GLB, Uno Ep2 cold_car/cold_red): video/three/ (Astra) renders 0.52 s/frame on the
+  Intel iGPU, Blender EEVEE 16 samples ~1 s/frame on the RTX. Looks close; Blender better on reflections/AO/LED glow/DOF.
+  Sheets: build/bakeoff3d/compare_*.jpg (worktree ../esp32-from-zero-astra3d). Export: `ep02_3d.py -- --export DIR`.
+- Uno Ep2 s24 fixed to "under 20 cm" (all languages) for the re-edit. Green mat: `UNO_MAT=green`.
+- Next (Astra's plan): Uno Ep2 new first 45 s in the new style, then compare with the live version.
+
 # Update - 4 December 2026 noon (read first)
 
 YouTube: Ep12 v3 `U6xyZDmtq6o` SCHEDULED 4 Dec 17:00 (full package: 12 subs/titles, 4 dubs + per-language C thumbs,
