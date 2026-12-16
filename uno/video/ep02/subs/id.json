@@ -25,7 +25,7 @@
   "s21": "Sebagai gantinya, kita cek jam dengan millis, seperti melirik jam saat memasak: sudah waktunya bip berikutnya? Kalau belum, ukur lagi.",
   "s22": "Mari kita uji. Mobil mulai dari jauh: hijau, dan sunyi.",
   "s23": "Lebih dekat: kuning, dan bip mulai berbunyi, pelan dulu, lalu makin cepat.",
-  "s24": "Dan di 20 sentimeter: merah, dan nada panjang. Berhenti!",
+  "s24": "Dan di bawah 20 sentimeter: merah, dan nada panjang. Berhenti!",
   "s25": "Kejutan yang umum: arahkan ke bantal atau sweter, dan sensor mungkin tidak melihatnya sama sekali. Benda lembut menyerap suara, bukan memantulkannya.",
   "s26": "Dan kalau buzzermu hanya berklik atau memainkan satu bip tetap, mungkin itu yang aktif. Punya kita pasif: ia memainkan nada apa pun yang dikirim tone.",
   "s27": "Jeda dan katakan dengan kata-katamu: kenapa kita tidak bisa pakai delay untuk irama bip?",

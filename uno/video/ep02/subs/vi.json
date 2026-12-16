@@ -25,7 +25,7 @@
   "s21": "Thay vào đó, ta xem đồng hồ bằng millis, như liếc nhìn đồng hồ khi nấu ăn: đã đến lúc tiếng bíp tiếp theo chưa? Nếu chưa, đo lại.",
   "s22": "Hãy thử nào. Chiếc xe bắt đầu từ xa: xanh, và yên lặng.",
   "s23": "Gần hơn: vàng, và tiếng bíp bắt đầu, lúc đầu chậm, rồi nhanh dần và nhanh dần.",
-  "s24": "Và ở 20 centimet: đỏ, và tiếng dài. Dừng lại!",
+  "s24": "Và dưới 20 centimet: đỏ, và tiếng dài. Dừng lại!",
   "s25": "Một điều bất ngờ thường gặp: hướng nó vào một cái gối hoặc áo len, nó có thể không thấy gì. Vật mềm nuốt âm thanh thay vì phản lại.",
   "s26": "Và nếu buzzer của bạn chỉ kêu tách hoặc phát một tiếng bíp cố định, có thể bạn có loại chủ động. Của chúng ta là loại thụ động: nó phát nốt nào mà tone gửi đến.",
   "s27": "Hãy tạm dừng và nói bằng lời của bạn: tại sao ta không thể dùng delay để tạo nhịp bíp?",

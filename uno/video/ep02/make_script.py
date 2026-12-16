@@ -119,8 +119,8 @@ s("s22", "b3d:test_far", "Let's test it. The car starts far away: green, and qui
   "Hadi test edelim. Araba uzaktan başlıyor: yeşil ve sessiz.", chapter="The test")
 s("s23", "b3d:test_mid", "Closer: yellow, and the beeps start, slow at first, then faster and faster.",
   "Yaklaşıyor: sarı ve bipler başlıyor; önce yavaş, sonra gittikçe hızlı.")
-s("s24", "b3d:test_close", "And at twenty centimeters: red, and the long tone. Stop!",
-  "Ve yirmi santimetrede: kırmızı ve uzun ses. Dur!")
+s("s24", "b3d:test_close", "And under twenty centimeters: red, and the long tone. Stop!",
+  "Ve yirmi santimetrenin altında: kırmızı ve uzun ses. Dur!")
 
 # ---- chapter: common mistakes
 s("s25", "mc:mistake_soft", "A common surprise: point it at a pillow or a sweater, and it may not see it at all. "

@@ -25,7 +25,7 @@
   "s21": "Stattdessen prüfen wir die Uhr mit millis, wie ein Blick auf die Uhr beim Kochen: Ist es Zeit für den nächsten Piepton? Wenn nicht, miss noch mal.",
   "s22": "Testen wir es. Das Auto startet weit weg: grün und leise.",
   "s23": "Näher: gelb, und die Pieptöne beginnen, erst langsam, dann immer schneller.",
-  "s24": "Und bei 20 Zentimetern: rot, und der lange Ton. Stopp!",
+  "s24": "Und unter 20 Zentimetern: rot, und der lange Ton. Stopp!",
   "s25": "Eine häufige Überraschung: Richte ihn auf ein Kissen oder einen Pullover, und er sieht es vielleicht gar nicht. Weiche Dinge schlucken den Schall, statt ihn zurückzuschicken.",
   "s26": "Und wenn dein Buzzer nur klickt oder einen festen Piepton spielt, hast du vielleicht den aktiven. Unserer ist passiv: Er spielt die Note, die tone ihm schickt.",
   "s27": "Pausiere und sag es in eigenen Worten: Warum können wir delay nicht für den Piepton-Rhythmus nutzen?",

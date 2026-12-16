@@ -25,7 +25,7 @@
   "s21": "À la place, on regarde l'horloge avec millis, comme un coup d'œil à la montre en cuisinant : est-ce l'heure du prochain bip ? Sinon, on mesure à nouveau.",
   "s22": "Testons. La voiture démarre loin : vert, et silence.",
   "s23": "Plus près : jaune, et les bips commencent, lents d'abord, puis de plus en plus rapides.",
-  "s24": "Et à 20 centimètres : rouge, et le long son. Stop !",
+  "s24": "Et sous 20 centimètres : rouge, et le long son. Stop !",
   "s25": "Une surprise courante : pointez-le vers un oreiller ou un pull, et il risque de ne rien voir. Les matières molles absorbent le son au lieu de le renvoyer.",
   "s26": "Et si votre buzzer ne fait que cliquer ou joue un seul bip fixe, c'est peut-être un buzzer actif. Le nôtre est passif : il joue la note que tone lui envoie.",
   "s27": "Pause, et dites-le avec vos mots : pourquoi ne peut-on pas utiliser delay pour le rythme des bips ?",

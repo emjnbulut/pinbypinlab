@@ -24,7 +24,7 @@
   "s21": "Onun yerine millis ile saate bakıyoruz; yemek yaparken saatinize göz atmak gibi: bir sonraki bip zamanı geldi mi? Gelmediyse yeniden ölç.",
   "s22": "Hadi test edelim. Araba uzaktan başlıyor: yeşil ve sessiz.",
   "s23": "Yaklaşıyor: sarı ve bipler başlıyor; önce yavaş, sonra gittikçe hızlı.",
-  "s24": "Ve 20 santimetrede: kırmızı ve uzun ses. Dur!",
+  "s24": "Ve 20 santimetrenin altında: kırmızı ve uzun ses. Dur!",
   "s25": "Sık yaşanan bir sürpriz: bir yastığa ya da kazağa doğrultun, onu hiç görmeyebilir. Yumuşak şeyler sesi geri sektirmek yerine yutar.",
   "s26": "Buzzer'ınız sadece tık sesi çıkarıyorsa ya da hep aynı bipi çalıyorsa, elinizdeki aktif buzzer olabilir. Bizimki pasif: tone ona hangi notayı gönderirse onu çalar.",
   "s27": "Durdurun ve kendi cümlelerinizle söyleyin: bip ritmi için neden delay kullanamıyoruz?",

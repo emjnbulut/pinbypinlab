@@ -191,9 +191,9 @@
   {
    "id": "s24",
    "vis": "b3d:test_close",
-   "text": "And at twenty centimeters: red, and the long tone. Stop!",
-   "tr": "Ve yirmi santimetrede: kırmızı ve uzun ses. Dur!",
-   "dub": "Ve yirmi santimetrede: kırmızı ve uzun ses. Dur!"
+   "text": "And under twenty centimeters: red, and the long tone. Stop!",
+   "tr": "Ve yirmi santimetrenin altında: kırmızı ve uzun ses. Dur!",
+   "dub": "Ve yirmi santimetrenin altında: kırmızı ve uzun ses. Dur!"
   },
   {
    "id": "s25",

@@ -24,7 +24,7 @@
   "s21": "Em vez disso, olhamos o relógio com millis, como espiar o relógio enquanto cozinha: já é hora do próximo bipe? Se não, meça de novo.",
   "s22": "Vamos testar. O carro começa longe: verde, e quieto.",
   "s23": "Mais perto: amarelo, bipes lentos, depois mais rápidos.",
-  "s24": "E a 20 centímetros: vermelho, e o som longo. Pare!",
+  "s24": "E abaixo de 20 centímetros: vermelho, e o som longo. Pare!",
   "s25": "Surpresa comum: aponte para um travesseiro ou um suéter e ele pode nem enxergar. Coisas macias engolem o som em vez de devolver.",
   "s26": "E se seu buzzer só estala ou toca um bipe fixo, pode ser o ativo. O nosso é passivo: toca a nota que o tone enviar.",
   "s27": "Pause e explique com suas palavras: por que não podemos usar delay no ritmo dos bipes?",

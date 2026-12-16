@@ -24,7 +24,7 @@
   "s21": "En cambio, revisamos el reloj con millis, como mirar el reloj mientras cocinas: ¿ya toca el siguiente pitido? Si no, mide otra vez.",
   "s22": "Probemos. El carro empieza lejos: verde, y en silencio.",
   "s23": "Más cerca: amarillo, pitidos lentos, luego más rápidos.",
-  "s24": "Y a 20 centímetros: rojo, y el sonido largo. ¡Alto!",
+  "s24": "Y por debajo de 20 centímetros: rojo, y el sonido largo. ¡Alto!",
   "s25": "Una sorpresa común: apúntalo a una almohada o un suéter y quizá ni lo vea. Lo suave se traga el sonido en vez de devolverlo.",
   "s26": "Y si tu buzzer solo hace clic o toca un pitido fijo, quizá es el activo. El nuestro es pasivo: toca la nota que tone le envíe.",
   "s27": "Pausa y dilo con tus palabras: ¿por qué no usar delay para el ritmo de los pitidos?",
