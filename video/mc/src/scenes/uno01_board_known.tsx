@@ -31,7 +31,7 @@ export default makeScene2D(exact(DUR, function* (view) {
     rows: [{label: TXT.uno, bold: true}, {label: '', sep: true}, {label: TXT.other}],
   });
   view.add(list.node());
-  const cBold = new Callout({label: TXT.bold, at: [20, -230], to: [-262, -352]});
+  const cBold = new Callout({label: TXT.bold, at: [-20, -312], to: [p.board[0] + 225, p.board[1] + 6], size: 30});
   view.add(cBold.node());
   const cursor = new Cursor({x: 200, y: 200});
   view.add(cursor.node());

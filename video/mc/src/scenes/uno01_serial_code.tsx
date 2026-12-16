@@ -22,18 +22,22 @@ export default makeScene2D(exact(DUR, function* (view) {
   view.add(ide.node());
   const bBegin = ide.box(5, 'Serial.begin');
   const bNum = ide.box(5, '9600', UT.pcbLight);
+  // Keep the parentheses visible between the two highlights.
+  for (const box of [bBegin(), bNum()]) {
+    box.width(box.width() - 8).height(ide.lh - 2);
+  }
   const board = createRef<Rect>();
   const pc = createRef<Rect>();
   const link = createRef<Line>();
   const speed = createRef<Rect>();
-  const X = 250;
-  view.add(<Chip refNode={board} text={TXT.board} color={UT.pcbLight} solid size={34} x={X} y={-110} hidden />);
-  view.add(<Chip refNode={pc} text={TXT.pc} color={UT.copperLight} solid size={34} x={X} y={50} hidden />);
-  view.add(<Line ref={link} points={[[X, -66], [X, 6]]} stroke={UT.text} lineWidth={8} lineCap={'round'} startArrow endArrow arrowSize={20} end={0} />);
-  view.add(<Chip refNode={speed} text={TXT.speed} color={UT.pcbLight} size={36} x={X - 40} y={160} hidden />);
+  const X = 180;
+  view.add(<Chip refNode={board} text={TXT.board} color={UT.pcbLight} solid size={34} x={X} y={-61} hidden />);
+  view.add(<Chip refNode={pc} text={TXT.pc} color={UT.copperLight} solid size={34} x={X} y={65} hidden />);
+  view.add(<Line ref={link} points={[[X, -23], [X, 27]]} stroke={UT.text} lineWidth={8} lineCap={'round'} startArrow endArrow arrowSize={14} end={0} />);
+  view.add(<Chip refNode={speed} text={TXT.speed} color={UT.pcbLight} size={32} x={X} y={142} hidden />);
 
   const cam = codeCam(view, [grid]);
-  yield* all(windowIn(ide), focusLines(cam, ide, 3, 8, 1.6, 0.8, undefined, 40));
+  yield* all(windowIn(ide), focusLines(cam, ide, 3, 8, 1.42, 0.8, -214, -10));
   // "the board can talk back"
   yield* until(2.6);
   yield* all(popIn(board(), 0.35), delay(0.2, popIn(pc(), 0.35)), delay(0.3, link().end(1, 0.4)));

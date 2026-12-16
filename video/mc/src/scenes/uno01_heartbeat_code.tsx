@@ -18,31 +18,37 @@ export default makeScene2D(exact(DUR, function* (view) {
   const grid = addUnoBackdrop(view);
   yield unoDrift(grid, DUR);
 
-  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 24, code: BLINK, sketch: 'Blink', status: 'Arduino Uno on COM3'});
+  // Compact only the comments that run past the zoomed editor or under a chip.
+  const blink = BLINK.replace(/ \(File .*/, '.');
+  const pattern = MYPATTERN.replace(/ Only the delay.*| - one beat lasts.*/g, '');
+  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 24, code: blink, sketch: 'Blink', status: 'Arduino Uno on COM3'});
   view.add(ide.node());
   const b1 = ide.box(8, '1000');
   const b2 = ide.box(10, '1000');
+  b1().height(ide.lh - 2);
+  b2().height(ide.lh - 2);
   const chips = [createRef<Rect>(), createRef<Rect>(), createRef<Rect>(), createRef<Rect>()];
   const rows = [8, 10, 12, 14];
   const cols = [UT.ok, UT.dim, UT.ok, UT.copperLight];
   [TXT.on1, TXT.off1, TXT.on2, TXT.rest].forEach((t, i) => {
-    view.add(<Chip refNode={chips[i]} text={t} color={cols[i]} solid size={30} x={140} y={ide.lineY(8) + i * 62} hidden />);
+    view.add(<Chip refNode={chips[i]} text={t} color={cols[i]} solid size={30} x={132} y={ide.lineY(8) + i * 66 - 16} hidden />);
   });
 
   const cam = codeCam(view, [grid]);
-  yield* all(windowIn(ide), focusLines(cam, ide, 6, 11, 1.8, 0.8));
+  yield* all(windowIn(ide), focusLines(cam, ide, 6, 11, 1.43, 0.8, -218, -100));
   yield* atWord(T, 'yours', 1.2, 0.0);
   yield* all(ide.showBox(b1()), ide.showBox(b2()));
   yield* atWord(T, 'changing', 2.3, 0.0);
   yield* all(b1().opacity(0, 0.2), b2().opacity(0, 0.2));
   ide.setTitle(TXT.title);
-  yield* all(ide.morphCode(MYPATTERN, 1.5), focusLines(cam, ide, 7, 15, 1.8, 1.2));
+  yield* all(ide.morphCode(pattern, 1.5), focusLines(cam, ide, 7, 15, 1.5, 1.2, -250, -152));
   // the four numbers, one by one
   const nums = ['100', '150', '100', '650'];
   const t = [4.25, 6.65, 8.65, 10.75]; // on 100 / off 150 / on 100 / rest 650 (spoken times)
   for (let i = 0; i < 4; i++) {
     yield* until(t[i]);
     const bx = ide.box(rows[i], `delay(${nums[i]})`);
+    bx().height(ide.lh - 2);
     yield* all(ide.hl(rows[i], rows[i], 0.2, false), ide.showBox(bx()), popIn(chips[i](), 0.35));
   }
   yield* until(DUR);

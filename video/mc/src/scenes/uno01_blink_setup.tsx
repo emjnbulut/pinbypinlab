@@ -18,24 +18,28 @@ export default makeScene2D(exact(DUR, function* (view) {
   const grid = addUnoBackdrop(view);
   yield unoDrift(grid, DUR);
 
-  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 28, code: BLINK, sketch: 'Blink', status: 'Arduino Uno on COM3'});
+  // Keep the original line numbers, with the inline notes replaced by the animated labels.
+  const code = BLINK.replace(/ \(File .*| +\/\/.*/g, '');
+  const ide = new IdeWindow({board: {name: 'Arduino Uno', port: 'COM3', bold: true}, fs: 28, code, sketch: 'Blink', status: 'Arduino Uno on COM3'});
   view.add(ide.node());
   const bPin = ide.box(3, 'LED_BUILTIN');
   const bOut = ide.box(3, 'OUTPUT');
+  bPin().height(ide.lh - 2);
+  bOut().height(ide.lh - 2);
   const pin = createRef<Rect>();
   const out = createRef<Rect>();
   const [px, py] = ide.spanBox(3, 'LED_BUILTIN');
   const [ox] = ide.spanBox(3, 'OUTPUT');
-  view.add(<Chip refNode={pin} text={TXT.pin} color={UT.pcbLight} solid size={34} x={px} y={py + 52} hidden />);
-  view.add(<Chip refNode={out} text={TXT.out} color={UT.copperLight} solid size={34} x={ox + 130} y={py + 52} hidden />);
-  const board = new BoardIcon({x: 250, y: 90, scale: 0.62});
+  view.add(<Chip refNode={pin} text={TXT.pin} color={UT.pcbLight} solid size={30} x={px} y={py + 54} hidden />);
+  view.add(<Chip refNode={out} text={TXT.out} color={UT.copperLight} solid size={30} x={ox + 130} y={py + 54} hidden />);
+  const board = new BoardIcon({x: 214, y: 76, scale: 0.6});
   view.add(board.node());
   board.root().opacity(0);
-  const call = new Callout({label: TXT.label, at: [10, -30], to: [262, -60], size: 44});
+  const call = new Callout({label: TXT.label, at: [138, -48], to: [286, 32], size: 32});
   view.add(call.node());
 
   const cam = codeCam(view, [grid]);
-  yield* all(windowIn(ide), focusLines(cam, ide, 2, 5, 1.6, 0.8));
+  yield* all(windowIn(ide), focusLines(cam, ide, 2, 5, 1.5, 0.8, -250, 38));
   yield* atWord(T, 'pinMode', 1.1, 0.3);
   yield* ide.hl(3);
   yield* atWord(T, 'thirteen', 1.9, 0.1);
