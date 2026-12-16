@@ -19,6 +19,7 @@ const TEXT = {
   A: {en: ['START', 'HERE'], tr: ['BURADAN', 'BAŞLA'], hi: ['यहाँ से', 'शुरू करें'], pt: ['COMECE', 'AQUI'], es: ['EMPIEZA', 'AQUÍ']},
   B: {en: ['PORT NOT', 'SHOWING?'], tr: ['PORT', 'GÖRÜNMÜYOR?'], hi: ['Port नहीं', 'दिख रहा?'], pt: ['PORTA NÃO', 'APARECE?'], es: ['¿NO SALE', 'EL PUERTO?']},
 };
+TEXT.C = TEXT.A;   // 16 Dec re-edit: same words on the green-mat hero (hero_c.png)
 const CHIP = {en: 'ARDUINO MADE SIMPLE · EP 1', tr: 'ARDUINO BASİT · BÖLÜM 1', hi: 'ARDUINO MADE SIMPLE · EP 1',
   pt: 'ARDUINO MADE SIMPLE · EP 1', es: 'ARDUINO MADE SIMPLE · EP 1'};
 
@@ -46,7 +47,7 @@ const page = (hero, l1, l2, chip, lang, maxW = [600, 660]) => `<!doctype html><h
 const browser = await chromium.launch();
 const pg = await browser.newPage({viewport: {width: 1280, height: 720}});
 for (const v of Object.keys(TEXT)) {
-  const hero = fs.readFileSync(path.join(SRC, v === 'A' ? 'hero_a.png' : 'hero_b.png')).toString('base64');
+  const hero = fs.readFileSync(path.join(SRC, `hero_${v.toLowerCase()}.png`)).toString('base64');
   for (const [lang, [l1, l2]] of Object.entries(TEXT[v])) {
     await pg.setContent(page(hero, l1, l2, CHIP[lang], lang, v === 'B' ? [540, 560] : [600, 660]));
     await pg.waitForTimeout(150);

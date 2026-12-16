@@ -19,7 +19,7 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out = os.path.abspath(argv[0]) if argv else os.path.join(HERE, "build", "thumbs")
 os.makedirs(out, exist_ok=True)
 
-k = uk.UnoKit(tone="navy")
+k = uk.UnoKit(tone=os.environ.get("UNO_MAT", "navy"))
 k.mat_desk(size=(520.0, 360.0), center=(20.0, 40.0))
 orig = k.uno_r3(loc=(0, 0, 0), variant="original", name="orig")
 clone = k.uno_r3(loc=(140, 0, 0), variant="clone", name="clone")
@@ -49,4 +49,14 @@ cam.data.lens = 70
 cam.data.dof.aperture_fstop = 5.0
 sc.render.filepath = os.path.join(out, "hero_b.png")
 bpy.ops.render.render(write_still=True)
+# C (16 Dec re-edit look, UNO_MAT=green): view A on the green mat, L LED glowing hard
+if os.environ.get("UNO_MAT") == "green":
+    k.led("L", True, 45.0, board="orig")
+    cam.location = V((-62, -118, 74)) * MM
+    tgt.location = V((22, 28, 5)) * MM
+    cam.data.lens = 50
+    cam.data.dof.focus_object = tgt
+    cam.data.dof.aperture_fstop = 9.0
+    sc.render.filepath = os.path.join(out, "hero_c.png")
+    bpy.ops.render.render(write_still=True)
 print("THUMB_HERO_DONE", out)

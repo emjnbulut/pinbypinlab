@@ -54,7 +54,11 @@ VIEWS = {
     # B: 3/4 of the whole build, car close, red LED glowing; build kept in the right two thirds
     "hero_b": (g["WIDE"] + V((-170, -330, 210)), g["WIDE"] + V((10, -95, 0)), 42, 9.0),
 }
+if os.environ.get("EP2_V2") == "1":   # 16 Dec re-edit look: green mat; ONE focus = the glowing red LED, car looming
+    RED = g["LEDO"]["red"]["top"]
+    VIEWS = {"hero_c": VIEWS["hero_a"]}   # same side view as A (car nose in the waves), green mat + bright red LED
 for name, (p, q, lens, fstop) in VIEWS.items():
+
     cam.location = p * MM
     tgt.location = q * MM
     cam.data.lens = lens
