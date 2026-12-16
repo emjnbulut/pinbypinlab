@@ -33,6 +33,7 @@ X_TOP10, X_TOP8, X_POW8, X_ANA6 = 18.796, 45.72, 27.94, 50.8
 TONES = {  # mat base, grid line, major line
     "classic": ("#2a5fbf", "#9fb9ea", "#c9d8f5"),
     "navy": ("#1e2a40", "#5d7396", "#8ea3c4"),
+    "green": ("#1c4436", "#5b9479", "#8cc2a6"),   # electronics silicone work mat (STUDIO.md, 15 Dec 2026)
 }
 
 

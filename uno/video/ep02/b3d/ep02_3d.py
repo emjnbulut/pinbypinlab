@@ -162,7 +162,7 @@ SOUNDS = []   # (shot-relative t, sfx kind) from the last simulate() calls; shot
 
 
 # ======================================================================= scene
-k = uk.UnoKit(tone="navy")
+k = uk.UnoKit(tone=os.environ.get("UNO_MAT", "navy"))   # UNO_MAT=green: STUDIO.md work-mat look
 k.mat_desk(size=(9000.0, 9000.0), center=(40.0, -520.0))   # big enough that low cameras never see past the mat
 F = k.breadboard("F", 20.0)
 uno = k.uno_r3(loc=(110, 105, 0), name="orig")
@@ -306,7 +306,7 @@ _so.rotation_euler = (math.radians(20), 0, math.radians(30))
 _wn = k.scene.world.node_tree
 _bg = _wn.nodes["Background"]
 _sky = _wn.nodes.new("ShaderNodeBackground")
-_sky.inputs["Color"].default_value = (*pbl.lin("#1b2740"), 1)
+_sky.inputs["Color"].default_value = (*pbl.lin({"green": "#142a22"}.get(k.tone, "#1b2740")), 1)
 _sky.inputs["Strength"].default_value = 1.0
 _lp = _wn.nodes.new("ShaderNodeLightPath")
 _mix = _wn.nodes.new("ShaderNodeMixShader")
