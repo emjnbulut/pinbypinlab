@@ -37,6 +37,11 @@ TONES = {  # mat base, grid line, major line
 }
 
 
+# lit-LED emission + point light; UNO_LED_GLOW=bright (16 Dec): a lit LED must read as ON at phone size
+BRIGHT = os.environ.get("UNO_LED_GLOW") == "bright"
+LED_GLOW = (18.0, 0.35) if BRIGHT else (6.0, 0.05)
+
+
 class UnoKit(pbl.Kit):
     def __init__(self, tone="navy", **kw):
         super().__init__(**kw)
@@ -523,9 +528,16 @@ class UnoKit(pbl.Kit):
         lo.location = (c.x, c.y, z0 + 4.0)
         info = {"group": g, "top": Vector((c.x, c.y, z0 + 8.0))}
 
+        base_off = tuple(b.inputs["Base Color"].default_value)
+        mx = max(rgb) or 1.0
+        sat = tuple((x / mx) ** 2 for x in rgb)          # saturated emission: a lit red reads red, not pink
+
         def set(on):
-            b.inputs["Emission Strength"].default_value = 6.0 * on
-            ld.energy = 0.05 * on
+            b.inputs["Emission Strength"].default_value = LED_GLOW[0] * on
+            ld.energy = LED_GLOW[1] * on
+            if BRIGHT:
+                b.inputs["Emission Color"].default_value = (*sat, 1)
+                b.inputs["Base Color"].default_value = tuple(o + (q * 0.5 - o) * on for o, q in zip(base_off, (*sat, 1)))
         info["set"] = set
         set(0.0)
         return info

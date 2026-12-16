@@ -162,7 +162,7 @@ SOUNDS = []   # (shot-relative t, sfx kind) from the last simulate() calls; shot
 
 
 # ======================================================================= scene
-k = uk.UnoKit(tone=os.environ.get("UNO_MAT", "navy"))   # UNO_MAT=green: STUDIO.md work-mat look
+k = uk.UnoKit(tone=os.environ.get("UNO_MAT", "green" if os.environ.get("EP2_V2") == "1" else "navy"))   # UNO_MAT=green: STUDIO.md work-mat look
 k.mat_desk(size=(9000.0, 9000.0), center=(40.0, -520.0))   # big enough that low cameras never see past the mat
 F = k.breadboard("F", 20.0)
 uno = k.uno_r3(loc=(110, 105, 0), name="orig")
@@ -414,6 +414,10 @@ def draw_wires(groups_t):
 HCV = V((HCX, F.hole(HC0, "a").y, CAN_Z))
 LEDC = (LEDO["red"]["top"] + LEDO["green"]["top"]) / 2
 WIDE = V((40, 30, 10))
+V2 = os.environ.get("EP2_V2") == "1"     # 16 Dec re-edit (green mat, result-first opening, brighter LEDs)
+V2_CAM0 = V((-14, 140, 46))   # behind the LED row, off to the red side: the car lane stays clear of the sensor
+V2_CAM1 = V((-8, 118, 42))
+FOCUSF, LENS = {}, {}
 
 
 # ======================================================================= shots
@@ -428,6 +432,34 @@ def shot_spec(sh):
         beeps.extend(bp)
         sfx.extend((t_, kd) for t_, kd in SOUNDS if 0 <= t_ < dur)
         return st_
+
+    if sid == "cold_car" and V2:  # v2 (16 Dec, STUDIO.md): result first - glowing LEDs in the foreground, car looming
+        cm = lambda t: 80 - 58 * smooth(t / dur)  # noqa: E731  behind them; slow push, focus follows the car
+        state = drive(cm)
+
+        def camf(t):
+            u = smooth(t / dur)
+            return V2_CAM0.lerp(V2_CAM1, u), V((HCX - 8, y_at(cm(t)) - 40, -26))
+        FOCUSF[sid] = lambda t: V((HCX, y_at(cm(t)) - 40, 16))
+        LENS[sid] = 35
+
+        def st(t):
+            base(t, car_cm=cm(t), zone=state(t)[0])
+        return camf, st, sfx, beeps
+
+    if sid == "cold_red" and V2:  # same camera keeps pushing; on RED the focus racks from the car to the LEDs
+        cm = lambda t: 22 - 10 * smooth(t / (dur * 0.5))  # noqa: E731
+        state = drive(cm)
+        t_red = next((i * 0.02 for i in range(int(dur / 0.02)) if state(i * 0.02)[0] == "red"), 0.6)
+        camf = cam_path([(0, V2_CAM1, V((HCX - 8, y_at(22) - 40, -26))),
+                         (dur, LEDO["red"]["top"] + V((26, 95, 30)), LEDC + V((0, -20, -6)))])
+        car_pt = lambda t: V((HCX, y_at(cm(t)) - 40, 16))  # noqa: E731
+        FOCUSF[sid] = lambda t: car_pt(t).lerp(LEDO["red"]["top"], smooth((t - t_red) / 0.7))
+        LENS[sid] = 35
+
+        def st(t):
+            base(t, car_cm=cm(t), zone=state(t)[0])
+        return camf, st, sfx, beeps
 
     if sid == "cold_car":         # car rolls in from 80 cm to ~22 cm; yellow beeps speed up
         cm = lambda t: 80 - 58 * smooth(t / dur)  # noqa: E731
@@ -457,6 +489,8 @@ def shot_spec(sh):
     if sid == "hc_intro":         # macro orbit on the sensor; SPEAKER / MICROPHONE labels
         ts, tm = wt("speaker"), wt("microphone")
         camf = orbit(HCV, 75, 25, -125, -65, dur)
+        if V2:   # camera grammar: orbit only for the opener/outro -> straight push toward the two cans
+            camf = cam_path([(0, HCV + V((-30, -120, 40)), HCV), (dur, HCV + V((-16, -68, 22)), HCV)])
 
         def st(t):
             base(t, zone=None)
@@ -494,6 +528,8 @@ def shot_spec(sh):
         grp = {"wire_hc": "hc", "wire_buzzer": "buzzer", "wire_leds": "leds"}[sid]
         names = GROUPS[grp]
         camf = cam_path([(0, WIDE + V((-40, -170, 190)), WIDE + V((0, -10, 0))), (dur, WIDE + V((10, -140, 170)), WIDE)])
+        if V2 and grp == "buzzer":   # live version: the sensor hid the buzzer -> look down over the sensor onto it
+            camf = cam_path([(0, BZ + V((-30, 80, 150)), BZ), (dur, BZ + V((-20, 62, 125)), BZ)])
         prior = {"hc": [], "buzzer": GROUPS["hc"], "leds": GROUPS["hc"] + GROUPS["buzzer"]}[grp]
 
         def st(t):
@@ -522,6 +558,13 @@ def shot_spec(sh):
         cm = lambda t: a + (b - a) * smooth(t / (dur * 0.85))  # noqa: E731
         state = drive(cm)
         camf = side_cam(cm)
+        if V2:   # the live version lost the LEDs off-screen here: keep them in the foreground, car behind them
+            c0 = {"test_far": V2_CAM0, "test_mid": V2_CAM1, "test_close": V2_CAM1 + V((4, -10, -2))}[sid]
+
+            def camf(t, c0=c0):
+                return c0 + V((2, -10, -2)) * smooth(t / dur), V((HCX - 8, y_at(cm(t)) - 40, -26))
+            FOCUSF[sid] = lambda t: V((HCX, y_at(cm(t)) - 40, 16)).lerp(LEDC, 0.6)
+            LENS[sid] = 35
 
         def st(t):
             base(t, car_cm=cm(t), zone=state(t)[0])
@@ -546,6 +589,12 @@ def shot_spec(sh):
 
     raise KeyError("no spec for shot " + sid)
 
+
+if "--probe" in argv:   # print key scene coordinates (mm) for shot design
+    print("PROBE", {"HCX": HCX, "FACE_Y": FACE_Y, "CAN_Z": CAN_Z, "LEDC": tuple(LEDC), "red": tuple(LEDO["red"]["top"]),
+                    "green": tuple(LEDO["green"]["top"]), "BZ": tuple(BZ), "uno": tuple(uno.location), "WIDE": tuple(WIDE),
+                    "car80": y_at(80), "car20": y_at(20)})
+    sys.exit(0)
 
 # ======================================================================= export (three.js bake-off, 16 Dec 2026)
 # blender -b -P ep02_3d.py -- --export DIR --shots cold_car  -> DIR/scene.glb + DIR/<shot>.json (per-frame camera,
@@ -598,13 +647,16 @@ if opt("--export"):
 # ======================================================================= render
 os.makedirs(OUT, exist_ok=True)
 sc.render.image_settings.file_format = "PNG"
-FSTOP = {"hc_intro": 9.0, "hc_echo": 12.0, "hc_burst": 12.0}
+FSTOP = {"hc_intro": 9.0, "hc_echo": 12.0, "hc_burst": 12.0, **({"cold_car": 5.6, "cold_red": 5.6, "test_far": 8.0, "test_mid": 8.0, "test_close": 8.0} if V2 else {})}
 index, OVL, ANCH = [], {}, {}
 for sh in SHOTS:
     if ONLY and sh["id"] not in ONLY:
         continue
     camf, st, sfx, beeps = shot_spec(sh)
     cam.data.dof.aperture_fstop = FSTOP.get(sh["id"], 14.0)
+    cam.data.lens = LENS.get(sh["id"], 50)
+    fof = FOCUSF.get(sh["id"])
+    cam.data.dof.focus_object = None if fof else tgt
     n = max(1, round((sh["end"] - sh["start"]) * FPS))
     index.append({"id": sh["id"], "segs": sh["segs"], "start": sh["start"], "frames": n,
                   "sfx": [{"t": round(sh["start"] + t, 3), "kind": kd} for t, kd in sorted(sfx)],
@@ -623,6 +675,8 @@ for sh in SHOTS:
         p, q = camf(t)
         cam.location = p * MM
         tgt.location = q * MM
+        if fof:
+            cam.data.dof.focus_distance = (fof(t) - p).length * MM
         st(t)
         bpy.context.view_layer.update()
         ov = []
