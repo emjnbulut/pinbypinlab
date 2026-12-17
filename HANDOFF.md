@@ -319,6 +319,11 @@ Earlier notes follow.
 
 # ESP32 From Zero — devir notu
 
+## 17 Dec 2026 00:xx - STOP POINT (Uno Ep2 v2)
+- v2 draft built once (TASLAK/ep02_v2_taslak.mp4, ep02_v2_ilk55sn.mp4, -15.4 LUFS) but s04 hc_intro push ended too close (SPEAKER tag cut at top, ~0:28).
+- Fixed in ep02_3d.py (wider push end); re-render was killed by low memory at 90/417 frames. Resume: `bash build/uno02_v2.sh > build/uno02_v2.log 2>&1` (resumable, only hc_intro remains), then send bridge/taskYT5.md to Gemini (send.sh YT), verify, show Emin v1 vs v2 first 55 s.
+- New thumbnails C + title options ready for Emin: YAYIN/yeni_kapak_baslik_16aralik/ (OKU.md). Not shown yet.
+
 ## Animasyon ve öğretim kararı — 23 Ekim 2026
 
 Kullanıcı yeni videolarda okunabilir büyük kod ve bağlantılar, eşzamanlı kod/devre neden-sonuç gösterimi, kavramları sırayla anlatma, tam ekran gerçek devre sonuçları, parçaları kapatmayan açıklamalar ve tahmin-deneme soruları kullanılmasını onayladı. [Üretim rehberinin 4. bölümünü ve güncel kontrol listesini](video/PRODUCTION_GUIDELINES.md) uygula. Bölüm 4 öncelikleri: çalışan sonuçla açılış, büyük kod satırları, millis() zaman çizgisi ve gerçek devre denemesi. Bu not gelecekteki üretim içindir.

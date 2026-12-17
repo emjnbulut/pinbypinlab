@@ -490,7 +490,7 @@ def shot_spec(sh):
         ts, tm = wt("speaker"), wt("microphone")
         camf = orbit(HCV, 75, 25, -125, -65, dur)
         if V2:   # camera grammar: orbit only for the opener/outro -> straight push toward the two cans
-            camf = cam_path([(0, HCV + V((-30, -120, 40)), HCV), (dur, HCV + V((-16, -68, 22)), HCV)])
+            camf = cam_path([(0, HCV + V((-30, -125, 42)), HCV + V((0, 0, 6))), (dur, HCV + V((-20, -92, 30)), HCV + V((0, 0, 8)))])  # ends wide enough for both tags
 
         def st(t):
             base(t, zone=None)
