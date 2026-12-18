@@ -1,3 +1,16 @@
+# Update - 18 December 2026 (read first)
+
+- Studio audit: private = Uno Ep3 a0rDGjQTWZo (old, unscheduled), Ep3 Shorts 2IJUn5p2qbQ (TR v2, was public 17 Dec then
+  hidden), ZuyvWHYH3aU (EN), 3a-QYvEyj-g (TR v1 duplicate), _fk09YTrbS0 (old Ep2 EN duplicate of public Qc4QPxBuMAQ).
+  Nothing made public; Ep3 release waits for the v2 re-edit + Emin.
+- Emin: re-edit Ep3 to the 15 Dec rules, work WITH Astra (Codex) and Gemini. Astra job PBLEP3V2 (worktree
+  ../esp32-from-zero-astra-ep3v2, branch uno/ep03-v2): EP3_V2=1 in ep03_3d.py (green mat, result-first opening, LEDs in
+  frame in the tests, locked wiring cameras + top-down every-connection view). Chain after review/merge:
+  `bash build/uno03_v2.sh > build/uno03_v2.log 2>&1` (moves v1 frames to b3d/build/shots_v1). Then Ep3 Shorts re-render.
+- Gemini taskYT6 (bridge, conv YT): Ep3 number/equality audit + mix check. taskYT5 (Ep2 v1 vs v2 opening) not sent yet.
+- tools/build.py compose: two-pass loudnorm -14.5 LUFS / -2 dBTP. Uno Ep2 v2 draft done: uno/video/ep02/build/TASLAK/
+  ep02_v2_taslak.mp4 (-15.0 LUFS, -1.8 dBTP) + ep02_v1/v2_ilk55sn.mp4 for Emin.
+
 # Update - 16 December 2026 (read first)
 
 - New rules from 15 Dec (Astra + Emin): AGENTS.md + video/STUDIO.md. No camera footage ever (C0 clips / shoot lists are
