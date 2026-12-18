@@ -21,4 +21,6 @@ done
 mkdir -p $E/build/TASLAK
 cp $E/build/ep03_final.mp4 $E/build/TASLAK/uno03_v2_taslak.mp4
 ffmpeg -v error -y -i $E/build/TASLAK/uno03_v2_taslak.mp4 -vf scale=1280:-2 -c:v libx264 -crf 26 -c:a aac -b:a 128k $E/build/TASLAK/uno03_v2_720p.mp4
+UK_SAMPLES=128 "$B" -b -P $E/b3d/thumb.py > $E/build/v2_thumb.log 2>&1 && node $E/make_thumbs.mjs >> $E/build/v2_thumb.log 2>&1 \
+  || echo "THUMBS FAILED (see $E/build/v2_thumb.log)"
 echo "ALL DONE $(date +%T)"
