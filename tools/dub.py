@@ -159,7 +159,10 @@ def main(ep: Path, lang: str, report_only: bool):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(wav)],
                    input=(buf * 32767).astype(np.int16).tobytes(), check=True)
     m4a = wav.with_suffix(".m4a")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", "192k", str(m4a)], check=True)
+    # same 2-pass loudness as the English track (build.py compose): dubs came out at -16..-18 LUFS / -1.0 dBTP (Uno Ep3, 18 Dec)
+    from build import loudnorm_2pass
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", loudnorm_2pass(wav), "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "192k", str(m4a)], check=True)
     final = ep / "build" / f"{ep.name}_final.mp4"
     if final.exists():
         mp4 = ep / "build" / f"{ep.name}_{lang}_dub.mp4"
