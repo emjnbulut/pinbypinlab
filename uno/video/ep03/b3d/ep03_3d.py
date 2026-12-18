@@ -8,6 +8,7 @@ SG90 on a small cabinet beside the lane (signal D6, power to the right rails). B
 (sim_barrier): measure every 65 ms, open when d < 15 cm, stay open while d <= 20, close 2 s after d > 20, the arm
 ramps 1 degree per 10 ms; LEDs green = open, red = closed. Camera moves = video/b3d/camgrammar.py.
 Geometry check (arm vs car vs cabinet) is printed at start-up ("CHECK ...").
+Use --probe for scene coordinates without rendering. EP3_V2=1 selects the December re-edit.
 """
 import json
 import math
@@ -25,6 +26,9 @@ EP = os.path.dirname(HERE)
 UNO = os.path.dirname(os.path.dirname(EP))
 sys.path.insert(0, os.path.join(UNO, "b3d"))
 sys.path.insert(0, os.path.join(os.path.dirname(UNO), "video", "b3d"))
+V2 = os.environ.get("EP3_V2") == "1"
+if V2:
+    os.environ.setdefault("UNO_LED_GLOW", "bright")  # uk reads this at import
 import uk  # noqa: E402
 import pbl  # noqa: E402
 from pbl import MM, smooth  # noqa: E402
@@ -154,7 +158,7 @@ def sim_barrier(dist, t0, t1, open0=False):
 
 
 # ======================================================================= scene (Ep2 set, minus buzzer + yellow LED)
-k = uk.UnoKit(tone="navy")
+k = uk.UnoKit(tone=os.environ.get("UNO_MAT", "green") if V2 else "navy")
 k.mat_desk(size=(9000.0, 9000.0), center=(40.0, -520.0))   # big enough that low cameras never see past the mat
 F = k.breadboard("F", 20.0)
 uno = k.uno_r3(loc=(110, 105, 0), name="orig")
@@ -416,8 +420,7 @@ bpy.context.scene.collection.objects.link(_lo)
 _lo.location = ((HCX + 20) * MM - 0.05, -0.40, 0.44)
 _lo.rotation_euler = (0.25, -0.12, 0)
 k.glare(threshold=2.0)
-# low cameras look past the lit circle: a dim sun keeps the far mat visible and the camera sees a navy horizon
-# instead of black (lighting of the parts is unchanged: the navy only shows on camera rays)
+# Match the horizon to the mat on camera rays only, leaving the lighting of the parts unchanged.
 _sd = bpy.data.lights.new("far_fill", "SUN")
 _sd.energy, _sd.angle, _sd.color = 0.35, math.radians(40), pbl.lin("#cfdcff")
 _so = bpy.data.objects.new("far_fill", _sd)
@@ -426,7 +429,7 @@ _so.rotation_euler = (math.radians(20), 0, math.radians(30))
 _wn = k.scene.world.node_tree
 _bg = _wn.nodes["Background"]
 _sky = _wn.nodes.new("ShaderNodeBackground")
-_sky.inputs["Color"].default_value = (*pbl.lin("#1b2740"), 1)
+_sky.inputs["Color"].default_value = (*pbl.lin({"green": "#142a22"}.get(k.tone, "#1b2740")), 1)
 _sky.inputs["Strength"].default_value = 1.0
 _lp = _wn.nodes.new("ShaderNodeLightPath")
 _mix = _wn.nodes.new("ShaderNodeMixShader")
@@ -701,6 +704,41 @@ WIDE = V((60, -60, 10))
 ARM_C = V((X_P - 45, Y_ARM, Z_P))
 SV_C = V((X_S - 2, Y_S - 14, Z_P))
 
+if "--probe" in argv:
+    print("PROBE mm", {"sensor": tuple(HCV), "face_y": FACE_Y, "servo": tuple(SV_C),
+                       "pivot": (X_P, Y_ARM, Z_P), "uno": tuple(uno.location),
+                       **{nm: tuple(o["top"]) for nm, o in LEDO.items()}})
+    print("PROBE pins", {nm: tuple(tg["at"]) for nm, tg in TAGS.items()})
+    for sh in SHOTS:
+        sid, start, end = sh["id"], sh["start"], sh["end"]
+        if sid in ("cold_car", "cold_open", "test_approach", "test_open", "test_close"):
+            scn = COLD if sid.startswith("cold") else TEST
+            print("PROBE", sid, round((end - start) * FPS), "frames, nose (x, y, yaw)", scn.car(start), scn.car(end))
+    sys.exit(0)
+
+
+LENS, FOCUSF = {}, {}
+
+
+def overhead(x, y, width):
+    # 50 mm lens, 36 mm sensor. Keep a tiny Y offset so TRACK_TO has an unambiguous up axis.
+    q = V((x, y, 12))
+    return q + V((0, -0.01, width * 50 / 36)), q
+
+
+def label_positions(positions):
+    # A vertical lift projects onto the pin from above. Fan the leaders out in the board plane.
+    for name, (x, y) in positions.items():
+        tg = TAGS[name]
+        tg["top"] = V((x, y, tg["at"].z))
+
+
+# Look down from the Uno side so the long cable runs across the widescreen frame.
+OVERVIEW = V((350, 112, 354)), V((73, -23, 12))
+SERVO_LABELS = {"t_sv_sig": (9, 96), "t_sv_gnd": (157, 15), "t_sv_5v": (169, -20)}
+SUMMARY = {**SERVO_LABELS, "t_red": (-70, 79), "t_grn": (-33, 89),
+           "t_trig": (45, -60), "t_echo": (92, -42)}
+
 
 # ======================================================================= shots
 def shot_spec(sh):
@@ -715,6 +753,30 @@ def shot_spec(sh):
             ang, op = scn.state(ta)
             base(t, car_pose=scn.car(ta), zone="green" if op else "red", angle=ang)
         return st
+
+    if V2 and sid in ("cold_car", "test_approach"):
+        # Look past the lamps down the lane. Slide parallel to the frame as the car approaches.
+        cold = sid == "cold_car"
+        p, q = ((V((-236, 312, 155)), V((48, -142, 15))) if cold else
+                (V((-209, 135, 120)), V((62, -115, 14))))
+        camf = cam_path([(0, p, q), (dur, p + V((20, 16, 0)), q)])
+        LENS[sid] = 65 if cold else 39
+        red = wt("red", default=dur * 0.6)
+        FOCUSF[sid] = lambda t: ARM_C.lerp(LEDC, 0.45 * smooth((t - red + 1.1) / 1.1))
+        return camf, scn_state(COLD if cold else TEST), sfx
+
+    if V2 and sid in ("cold_open", "test_open", "test_close"):
+        # Leave room for the entire 90-degree lift and keep the same axis through the drive-through.
+        LENS[sid] = 40
+        # Cut closer on "the light is red again", after the car and arm have cleared.
+        cut = wt("light", default=dur * 0.75) if sid == "test_close" else dur
+        FOCUSF[sid] = lambda t: ARM_C.lerp(LEDC, 0.5) if t < cut else LEDO["red"]["top"]
+
+        def camf(t):
+            if t < cut:
+                return V((-260, 112, 126)), V((65, -90, 46))
+            return V((-100, 120, 66)), V((65, -76, 18))
+        return camf, scn_state(COLD if sid == "cold_open" else TEST), sfx
 
     if sid == "cold_car":
         camf = cam_path([(0, V((HCX - 90, -820, 50)), V((HCX + 5, -170, 22))), (dur, V((HCX - 20, -820, 50)), V((HCX + 25, -170, 22)))])
@@ -801,6 +863,9 @@ def shot_spec(sh):
         tcut = dur * 0.58
         pa = (V((X_S + 200, Y_S - 330, 430)), V((X_S - 25, Y_S + 55, 5)))
         pb = (V((185, -70, 190)), V((95, 46, 12)))
+        if V2:
+            # Cut to a steeper view along the leads, keeping the servo and all three ends together.
+            pa, pb = OVERVIEW, (V((205, -27, 383)), V((92, -27, 12)))
 
         def camf(t):
             return pa if t < tcut else pb
@@ -811,15 +876,33 @@ def shot_spec(sh):
             for i, nm in enumerate(names):
                 gt[nm] = smooth((t - 0.5 - i * 1.5) / 1.3)
             draw_wires(gt)
+            if V2:
+                label_positions(SERVO_LABELS if t < tcut else
+                                {"t_sv_sig": (43, -30), "t_sv_gnd": (147, 77), "t_sv_5v": (150, -4)})
             for i, (tn, nm) in enumerate(zip(["t_sv_gnd", "t_sv_5v", "t_sv_sig"], names)):
                 t_on = 0.5 + i * 1.5 + 1.2
-                TAGS[tn]["set"](fade(t, t_on, dur + 1) if t >= tcut - 0.0 or True else 0.0, pop(t, t_on))
+                TAGS[tn]["set"](fade(t, t_on, dur + 1), pop(t, t_on))
         return camf, st, sfx
 
     if sid in ("wire_hc", "wire_leds"):
         grp = "hc" if sid == "wire_hc" else "leds"
         names = GROUPS[grp]
-        if grp == "hc":
+        if V2:
+            # All four wires have landed before the cut on "trig" / "green".
+            if grp == "hc":
+                tcut = wt("trig", default=dur * 0.5)
+                pa, pb = overhead(72, 23, 146), overhead(72, 32, 180)
+                labels = {"t_vcc": (23, 17), "t_trig": (48, 39), "t_echo": (96, 39), "t_gnd": (118, 17)}
+                after = {"t_vcc": (10, 22), "t_trig": (14, 59), "t_echo": (134, 59), "t_gnd": (135, 22)}
+            else:
+                tcut = wt("green", default=dur * 0.6)
+                pa, pb = overhead(17, 36, 135), OVERVIEW
+                labels = {"t_red": (-21, 54), "t_grn": (20, 54), "t_res1": (-4, 10), "t_res2": (35, 10)}
+                after = SUMMARY
+
+            def camf(t):
+                return pa if t < tcut else pb
+        elif grp == "hc":
             camf = cam_path([(0, V((HCX - 50, -200, 140)), V((HCX - 5, 18, 12))), (dur, V((HCX + 0, -200, 140)), V((HCX + 45, 18, 12)))])
         else:
             camf = cam_path([(0, V((10, -170, 170)), V((22, 24, 10))), (dur, V((22, -170, 170)), V((22, 24, 10)))])
@@ -830,6 +913,12 @@ def shot_spec(sh):
             for i, nm in enumerate(names):
                 gt[nm] = smooth((t - 0.4 - i * 0.7) / 0.6)
             draw_wires(gt)
+            if V2:
+                label_positions(labels if t < tcut else after)
+                if grp == "leds" and t >= tcut:
+                    for tn in SUMMARY:
+                        TAGS[tn]["set"](1.0, 1.15)
+                    return
             if grp == "hc":
                 for i, tn in enumerate(["t_vcc", "t_trig", "t_echo", "t_gnd"]):
                     TAGS[tn]["set"](fade(t, 0.4 + i * 0.7, dur + 1), pop(t, 0.4 + i * 0.7))
@@ -909,6 +998,11 @@ FSTOP = {"servo_intro": 8.0, "servo_door": 11.0, "servo_pulse": 9.0, "step1_swee
 STYLE = {"cold_car": "truck", "cold_open": "lock", "cold_title": "orbit", "servo_intro": "push", "servo_door": "lock",
          "servo_pulse": "lock", "wire_servo": "keep", "wire_hc": "truck", "wire_leds": "push", "step1_sweep": "lock",
          "test_approach": "truck", "test_open": "lock", "test_close": "keep", "next_teaser": "orbit", "outro": "lock"}
+if V2:
+    FSTOP.update(cold_car=40, test_approach=24, cold_open=28, test_open=28, test_close=28)
+    # Explicit locks and hard cuts. camgrammar's "lock" adds a 3% creep during connections.
+    STYLE.update(cold_open="keep", test_open="keep", wire_hc="keep", wire_leds="keep")
+    FSTOP.update(wire_servo=24, wire_hc=24, wire_leds=24)
 index, OVL, ANCH = [], {}, {}
 for sh in SHOTS:
     if ONLY and sh["id"] not in ONLY:
@@ -916,6 +1010,9 @@ for sh in SHOTS:
     camf, st, sfx = shot_spec(sh)
     camf = restyle(STYLE.get(sh["id"], "push"), camf, sh["end"] - sh["start"])
     cam.data.dof.aperture_fstop = FSTOP.get(sh["id"], 14.0)
+    cam.data.lens = LENS.get(sh["id"], 50)
+    fof = FOCUSF.get(sh["id"])
+    cam.data.dof.focus_object = None if fof else tgt
     n = max(1, round((sh["end"] - sh["start"]) * FPS))
     index.append({"id": sh["id"], "segs": sh["segs"], "start": sh["start"], "frames": n,
                   "sfx": [{"t": round(sh["start"] + t, 3), "kind": kd} for t, kd in sorted(sfx)], "beeps": []})
@@ -933,6 +1030,8 @@ for sh in SHOTS:
         p, q = camf(t)
         cam.location = p * MM
         tgt.location = q * MM
+        if fof:
+            cam.data.dof.focus_distance = (fof(t) - p).length * MM
         st(t)
         bpy.context.view_layer.update()
         ov = []
