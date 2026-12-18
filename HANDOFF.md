@@ -337,7 +337,7 @@ Earlier notes follow.
   playlist (old a0rDGjQTWZo removed from playlist, stays private), 12 subs + 12 titles. Studio: not for kids / paid=Hayır /
   AI=Hayır, 4 dubs uploaded (rebuilt today with v2 SFX + 2-pass loudnorm, tools/dub.py 0d66eff), end screen = best-for-viewer
   video + subscribe (last 20 s), A/B thumbnail test C vs B set.
-- Per-language thumbnails (thumb_C_tr/hi/pt/es) did NOT stick on the Diller dialog (video still processing): retry.
+- Per-language thumbnails thumb_C_tr/hi/pt/es set on the Diller page (17:20; the image input is inside "<lang> dilinde ayrıntılar").
 - Shorts v4 private + scheduled: TR CO3Gk2ceQxI 19 Dec 17:00, EN QtsK6SH46oY 20 Dec 22:00 (youtube.md links 47H7cs6ChBA).
 - AFTER 20:00: Related video = Ep3 on both Shorts; Uno Ep2 (MsL4QmWWp00) end screen video -> Ep3.
 - Audio: SFX now auto-duck 14 dB under speech (music.duck_sfx, c3139a5). Ep2 v2 draft rebuilt with it (Gemini YT5 picks v2).
