@@ -41,6 +41,8 @@ VIEWS = {
     # B: 3/4 of the whole build, car under the open barrier, build in the right two thirds
     "hero_b": (g["WIDE"] + V((-300, -430, 300)), g["WIDE"] + V((-60, -60, 30)), 52, 9.0),
 }
+if os.environ.get("EP3_V2") == "1":   # 18 Dec re-edit look: green mat, bright LEDs; same low view as A
+    VIEWS = {"hero_c": VIEWS["hero_a"]}
 for name, (p, q, lens, fstop) in VIEWS.items():
     cam.location = p * MM
     tgt.location = q * MM
