@@ -4,7 +4,7 @@
  "source": "uno/video/ep03/build/ep03_final.mp4",
  "schedule": "uno/video/ep03/build/schedule.json",
  "music_ep": "uno/video/ep01",
- "note": "Arduino Made Simple #3 promo Short (TR + EN), crops of the final Ep3 render. Related video = Ep3 a0rDGjQTWZo. TR: Turkish on-screen text, 'siz'.",
+ "note": "Arduino Made Simple #3 promo Short (TR + EN), crops of the final Ep3 render. Related video = Ep3 (v2 re-edit, 18 Dec; new ID after upload). TR: Turkish on-screen text, 'siz'.",
  "cta": {
   "en": "Full lesson",
   "tr": "Dersin tamamı",
@@ -36,9 +36,9 @@
     {
      "src": 2.0,
      "crop": [
-      300,
+      460,
       0,
-      1200,
+      1260,
       1080
      ]
     },
@@ -225,7 +225,7 @@
     {
      "src": 13.0,
      "crop": [
-      360,
+      420,
       0,
       1140,
       1080
