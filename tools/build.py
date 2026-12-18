@@ -104,7 +104,7 @@ def audio(ep: Path):
     fx = ep / "build" / "sfx.wav"  # v2 episodes: buzzer/click sounds of the 3D shots (video/b3d/assemble.py)
     if fx.exists():
         a = decode(fx)[:len(buf)]
-        buf[:len(a)] += a
+        buf[:len(a)] += music.duck_sfx(buf[:len(a)], a, SR)
     # fade_out 1.5 s: the 3 s default faded the outro music into ~2 s of dead air at the very end (Uno Ep3, 15 Dec)
     buf = music.mix(buf, SR, decode, level=0.08, fade_in=1.0, fade_out=1.5, win=music.windows(ep, sched), ep=ep)
     peak = np.max(np.abs(buf)) or 1

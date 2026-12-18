@@ -66,6 +66,29 @@ def duck_env(voice: np.ndarray, sr: int) -> np.ndarray:
     return np.repeat(out, hop)[: len(voice)]
 
 
+def duck_sfx(voice: np.ndarray, fx: np.ndarray, sr: int, under_db: float = 14.0, win: float = 0.05) -> np.ndarray:
+    """Keep sound effects `under_db` below the narration while someone speaks (STUDIO.md: SFX 12-18 dB under speech).
+    Uno Ep2's long 1 kHz warning tone ran 7-9 dB OVER the voice (Gemini + Astra, 18 Dec). Levels are 50 ms RMS frames;
+    speech level and gain are held over +-150 ms so the effect does not pump between words. Outside speech: untouched."""
+    n = int(win * sr)
+    L = min(len(voice), len(fx)) // n
+    if L == 0:
+        return fx
+    v = np.sqrt(np.mean(voice[:L * n].reshape(L, n) ** 2, axis=1)) + 1e-9
+    f = np.sqrt(np.mean(fx[:L * n].reshape(L, n) ** 2, axis=1)) + 1e-9
+    k = 3
+    pad = np.pad(v, k, mode="edge")
+    vmax = np.max(np.stack([pad[i:i + L] for i in range(2 * k + 1)]), axis=0)   # speech level held over gaps
+    on = vmax > 10 ** (-40 / 20)
+    g = np.where(on, np.minimum(1.0, vmax * 10 ** (-under_db / 20) / f), 1.0)
+    pad = np.pad(g, k, mode="edge")
+    g = np.min(np.stack([pad[i:i + L] for i in range(2 * k + 1)]), axis=0)      # duck a little early / release late
+    g = np.convolve(np.pad(g, 2, mode="edge"), np.ones(5) / 5, mode="valid")
+    t = (np.arange(L) + 0.5) * n
+    gain = np.interp(np.arange(len(fx)), t, g).astype(np.float32)
+    return fx * gain
+
+
 def windows(ep: Path, sched: dict):
     """Where the music may play (PRODUCTION_GUIDELINES.md section 10, Mayer's coherence principle: no music under the
     explanation): the cold open up to the sting, full-screen real footage (build/clips.json) and the outro scene.
