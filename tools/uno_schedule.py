@@ -1,7 +1,7 @@
 """Set metadata/schedule/thumbnail/playlist for an Uno episode uploaded in Studio, then 12 subs + titles via publish.py.
 Usage: python tools/uno_schedule.py uno/video/ep02 VIDEO_ID 2026-12-15T14:00:00Z
 """
-import sys, json, re
+import os, sys, json, re
 from pathlib import Path
 from googleapiclient.http import MediaFileUpload
 sys.path.insert(0, str(Path(__file__).parent))
@@ -27,8 +27,8 @@ def main(epdir, vid, when):
           "embeddable": True, "publicStatsViewable": True, "license": "youtube"}
     yt.videos().update(part="snippet,status", body={"id": vid, "snippet": sn, "status": st}).execute()
     print("snippet+status ok", when)
-    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(ep / "build" / "thumbs" / "thumb_A.jpg"), mimetype="image/jpeg")).execute()
-    print("thumbnail A ok")
+    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(ep / "build" / "thumbs" / f"thumb_{os.environ.get('THUMB', 'A')}.jpg"), mimetype="image/jpeg")).execute()
+    print("thumbnail", os.environ.get("THUMB", "A"), "ok")
     have = [i["snippet"]["resourceId"]["videoId"] for i in yt.playlistItems().list(part="snippet", playlistId=PLAYLIST, maxResults=50).execute()["items"]]
     if vid not in have:
         yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": PLAYLIST, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()

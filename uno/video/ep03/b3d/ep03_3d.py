@@ -791,7 +791,10 @@ def shot_spec(sh):
         camf = cam_path([(0, V((-330, -620, 280)), V((70, -60, 10))), (dur, V((260, -600, 500)), V((70, -140, 10)))])
 
         def st(t):
-            base(t, car_pose=(HCX, y_at(17.5), 0.0), zone="red", angle=0)
+            if V2:   # continuity with cold_open (arm just opened, green): 17.5 cm is inside the 15-20 band -> stays open
+                base(t, car_pose=(HCX, y_at(17.5), 0.0), zone="green", angle=90)
+            else:
+                base(t, car_pose=(HCX, y_at(17.5), 0.0), zone="red", angle=0)
         return camf, st, sfx
 
     if sid == "servo_intro":
