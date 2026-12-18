@@ -1,5 +1,17 @@
 # Update - 18 December 2026 (read first)
 
+## 18 Dec 17:10 — Uno Ep3 v2 SCHEDULED (today 20:00 TR)
+- Ep3 v2 = 47H7cs6ChBA (Emin picked the file), scheduled 2026-12-18T17:00Z via build/ep03_v2_publish.sh: EN meta, thumb C,
+  playlist (old a0rDGjQTWZo removed from playlist, stays private), 12 subs + 12 titles. Studio: not for kids / paid=Hayır /
+  AI=Hayır, 4 dubs uploaded (rebuilt today with v2 SFX + 2-pass loudnorm, tools/dub.py 0d66eff), end screen = best-for-viewer
+  video + subscribe (last 20 s), A/B thumbnail test C vs B set.
+- Per-language thumbnails thumb_C_tr/hi/pt/es set on the Diller page (17:20; the image input is inside "<lang> dilinde ayrıntılar").
+- Shorts v4 private + scheduled: TR CO3Gk2ceQxI 19 Dec 17:00, EN QtsK6SH46oY 20 Dec 22:00 (youtube.md links 47H7cs6ChBA).
+- AFTER 20:00: Related video = Ep3 on both Shorts; Uno Ep2 (MsL4QmWWp00) end screen video -> Ep3.
+- Audio: SFX now auto-duck 14 dB under speech (music.duck_sfx, c3139a5). Ep2 v2 draft rebuilt with it (Gemini YT5 picks v2).
+  Live Ep2 untouched; Emin decides. ESP32 Ep13 waits for Emin's watch.
+
+
 - Studio audit: private = Uno Ep3 a0rDGjQTWZo (old, unscheduled), Ep3 Shorts 2IJUn5p2qbQ (TR v2, was public 17 Dec then
   hidden), ZuyvWHYH3aU (EN), 3a-QYvEyj-g (TR v1 duplicate), _fk09YTrbS0 (old Ep2 EN duplicate of public Qc4QPxBuMAQ).
   Nothing made public; Ep3 release waits for the v2 re-edit + Emin.
@@ -331,17 +343,6 @@ The displaced local Episode 4 sketch was preserved at build/recovery/challenge_s
 Earlier notes follow.
 
 # ESP32 From Zero — devir notu
-
-## 18 Dec 17:10 — Uno Ep3 v2 SCHEDULED (today 20:00 TR)
-- Ep3 v2 = 47H7cs6ChBA (Emin picked the file), scheduled 2026-12-18T17:00Z via build/ep03_v2_publish.sh: EN meta, thumb C,
-  playlist (old a0rDGjQTWZo removed from playlist, stays private), 12 subs + 12 titles. Studio: not for kids / paid=Hayır /
-  AI=Hayır, 4 dubs uploaded (rebuilt today with v2 SFX + 2-pass loudnorm, tools/dub.py 0d66eff), end screen = best-for-viewer
-  video + subscribe (last 20 s), A/B thumbnail test C vs B set.
-- Per-language thumbnails thumb_C_tr/hi/pt/es set on the Diller page (17:20; the image input is inside "<lang> dilinde ayrıntılar").
-- Shorts v4 private + scheduled: TR CO3Gk2ceQxI 19 Dec 17:00, EN QtsK6SH46oY 20 Dec 22:00 (youtube.md links 47H7cs6ChBA).
-- AFTER 20:00: Related video = Ep3 on both Shorts; Uno Ep2 (MsL4QmWWp00) end screen video -> Ep3.
-- Audio: SFX now auto-duck 14 dB under speech (music.duck_sfx, c3139a5). Ep2 v2 draft rebuilt with it (Gemini YT5 picks v2).
-  Live Ep2 untouched; Emin decides. ESP32 Ep13 waits for Emin's watch.
 
 ## 17 Dec 2026 00:xx - STOP POINT (Uno Ep2 v2)
 - v2 draft built once (TASLAK/ep02_v2_taslak.mp4, ep02_v2_ilk55sn.mp4, -15.4 LUFS) but s04 hc_intro push ended too close (SPEAKER tag cut at top, ~0:28).
