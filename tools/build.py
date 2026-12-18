@@ -297,6 +297,17 @@ def subs(ep: Path):
 
 
 # ---------- compose ----------
+def loudnorm_2pass(wav, I=-14.5, TP=-2.0, LRA=11):
+    """Two-pass loudnorm filter string (measured -> linear). Single-pass dynamic mode missed the STUDIO.md targets
+    (Uno Ep2 v2: -15.4 LUFS / -1.1 dBTP after AAC)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav), "-af",
+                        f"loudnorm=I={I}:TP={TP}:LRA={LRA}:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True, check=True)
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    return (f"loudnorm=I={I}:TP={TP}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+            f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+
+
 def compose(ep: Path):
     b = ep / "build"
     clips = json.loads((b / "clips.json").read_text(encoding="utf-8")) if (b / "clips.json").exists() else []
@@ -334,9 +345,10 @@ def compose(ep: Path):
     filters += [f"{last}{norm}[body]", f"[2:v]{norm}[in]", f"[3:v]{norm}[out]"]
     tc = bumpers.cut(ep)
     if tc is None:  # no bumpers ("bumpers": false): the episode picture alone + its audio
-        # Arduino Made Simple plan: -14 LUFS integrated, true peak -1.5 dB (the narration mix itself sits near -22)
+        # STUDIO.md (15 Dec): -16..-14 LUFS, true peak <= -1.5 dBTP after AAC; single-pass loudnorm + AAC overshot to -1.4
+        # (Uno Ep3, 18 Dec) -> aim at -14.5 LUFS / -2.0 dBTP for headroom
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(b / "video.mp4"), "-i", str(full), "-map", "0:v", "-map", "1:a",
-                        "-vf", norm, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                        "-vf", norm, "-af", loudnorm_2pass(full), "-ar", "48000",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
                         "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
                        check=True)
