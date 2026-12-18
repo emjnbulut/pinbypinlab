@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uno Radar · Pin by Pin Lab</title>
+<style>
+  * { box-sizing: border-box }
+  :root {
+    color-scheme: dark;
+    font: clamp(16px, 1.25vw, 26px)/1.35 system-ui, sans-serif;
+    color: #ecfff6;
+    background: #071512;
+    --mint: #62ffac;
+    --line: #294b41;
+  }
+  body { margin: 0 }
+  main {
+    width: min(94%, 1920px);
+    height: 100vh;
+    height: 100svh;
+    min-height: 580px;
+    margin: auto;
+    padding: 1em 0;
+    display: flex;
+    flex-direction: column;
+    gap: .7em;
+  }
+  header, .actions, h1, .stats, .mode { display: flex; align-items: center; gap: .6em }
+  header { justify-content: space-between }
+  h1 { margin: 0; font-size: 1.45em; letter-spacing: -.04em; gap: .35em }
+  svg { width: 1.35em; color: var(--mint) }
+  button, select {
+    font: inherit;
+    font-weight: 650;
+    border: 1px solid #497662;
+    border-radius: .55rem;
+    background: #102c23;
+    color: inherit;
+    padding: .65em 1em;
+    cursor: pointer;
+  }
+  #connect { background: var(--mint); color: #042115; border-color: var(--mint) }
+  button:hover:enabled, select:hover { filter: brightness(1.15) }
+  button:disabled { opacity: .5; cursor: default }
+  :focus-visible { outline: 3px solid white; outline-offset: 4px }
+  .scope {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 100%, #0b3827, #061e16 75%, #061813);
+    overflow: hidden;
+  }
+  canvas { position: absolute; width: 100%; height: 100% }
+  .mode {
+    position: absolute;
+    top: 1em; left: 1.2em;
+    color: #bbd4cb;
+    font-weight: 650; letter-spacing: .09em; font-size: .85em;
+  }
+  .mode::before { content: ""; height: .55em; width: .55em; border-radius: 50%; background: currentColor }
+  .mode[data-source="demo"] { color: #ffda83 }
+  .mode[data-source="live"] { color: var(--mint) }
+  .stats { justify-content: center; gap: 0 }
+  .stats > div { width: 32%; padding: 0 1rem; text-align: center }
+  .stats > div + div { border-left: 1px solid var(--line) }
+  .label { display: block; font-size: .85em; color: #b1d6c8; font-weight: 600 }
+  output { font-size: 2em; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--mint) }
+  select { margin-top: .2em; padding: .3em .65em; font-size: 1.1em }
+  #message { margin: 0; font-size: .9em; color: #c0d9cf; text-align: center }
+  @media (max-width: 720px) {
+    main { min-height: 510px; height: auto; padding: .7em 0 }
+    header { flex-direction: column }
+    button { font-size: .91em; padding: .8em .55em }
+    .scope { flex: none; height: 65vw }
+    .mode { font-size: .68em; top: .6em; left: .8em }
+    .stats > div { padding: 0 .15em; width: 33.33% }
+    select { font-size: .96em; padding: .25em }
+    output { font-size: 1.35em }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.6">
+        <circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="11"/>
+        <path d="M22 22L35 8"/><circle cx="22" cy="22" r="2" fill="currentColor"/>
+        <circle cx="10" cy="31" r="2" fill="currentColor"/>
+      </svg>
+      Uno Radar
+    </h1>
+    <div class="actions">
+      <button id="connect">Connect Arduino</button>
+      <button id="demo">Demo (no board)</button>
+    </div>
+  </header>
+  <div class="scope">
+    <canvas id="radar" aria-label="Radar from 0 degrees on the right to 180 on the left. Straight ahead is 90 degrees."></canvas>
+    <div id="mode" class="mode">STANDBY</div>
+  </div>
+  <section class="stats" aria-label="Last reading and range">
+    <div><span class="label">Angle</span><output id="angle">—</output></div>
+    <div><span class="label">Distance</span><output id="distance">—</output></div>
+    <div>
+      <label class="label" for="range">Max range</label>
+      <select id="range">
+        <option value="50" selected>50 cm</option>
+        <option value="100">100 cm</option>
+        <option value="150">150 cm</option>
+        <option value="200">200 cm</option>
+        <option value="400">400 cm</option>
+      </select>
+    </div>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+
+<script id="sample" type="text/plain">angle:15,distance:0
+angle:16,distance:0
+angle:17,distance:0
+angle:18,distance:0
+angle:19,distance:0
+angle:20,distance:148
+angle:50,distance:149
+angle:79,distance:149
+angle:80,distance:29
+angle:81,distance:29
+angle:82,distance:29
+angle:83,distance:29
+angle:84,distance:29
+angle:85,distance:29
+angle:90,distance:29
+angle:97,distance:29
+angle:98,distance:29
+angle:99,distance:29
+angle:100,distance:29
+angle:101,distance:149
+angle:165,distance:149
+angle:100,distance:29
+angle:99,distance:29
+angle:98,distance:29
+angle:97,distance:29
+angle:96,distance:29
+angle:95,distance:29
+angle:94,distance:29
+angle:90,distance:29
+angle:81,distance:29
+angle:80,distance:29
+angle:79,distance:148
+angle:78,distance:148
+angle:77,distance:148
+angle:76,distance:148</script>
+
+<script id="parser">
+// Radar.ino sends one pair of unsigned integers per line.
+function parseRadarLine(line) {
+  const fields = /^angle:(\d{1,3}),distance:(\d+)\r?$/.exec(line);
+  if (!fields) return null;
+  const angle = Number(fields[1]);
+  const distance = Number(fields[2]);
+  if (angle > 180 || !Number.isSafeInteger(distance)) return null;
+  return {angle, distance};
+}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const canvas = byId("radar");
+const ctx = canvas.getContext("2d");
+const range = byId("range");
+const connect = byId("connect");
+const demo = byId("demo");
+const message = byId("message");
+const mode = byId("mode");
+const serialAvailable = Boolean(navigator.serial?.requestPort);
+const standby = serialAvailable
+  ? "Close Serial Monitor and Serial Plotter before connecting. The radar reads at 9600 baud."
+  : "This browser can’t connect to the board. Open this file in desktop Chrome or Edge, or try Demo here.";
+
+let beam = null, direction = 1, travel = 0;
+let lastReading = 0;
+const hits = new Map();
+const radians = Math.PI / 180;
+
+function reset(source, label, hint) {
+  mode.dataset.source = source;
+  mode.textContent = label;
+  message.textContent = hint;
+  byId("angle").textContent = byId("distance").textContent = "—";
+  beam = null;
+  travel = 0;
+  direction = 1;
+  hits.clear();
+  draw();
+}
+
+function aim(angle) {
+  if (beam !== null && beam !== angle) {
+    direction = Math.sign(angle - beam);
+    travel += Math.abs(angle - beam);
+  }
+  beam = angle;
+}
+
+function showReading({angle, distance}) {
+  aim(angle);
+  lastReading = performance.now();
+  byId("angle").textContent = angle + "°";
+  byId("distance").textContent = distance === 0 ? "No echo" : distance + " cm";
+  if (distance > 0) hits.set(angle, {distance, travel});
+}
+
+// Work in CSS pixels with the origin at the center of the baseline.
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+  }
+  const font = Math.max(11, Math.min(w / 54, h / 23, 36));
+  const radius = Math.min(w / 2 - 2.3 * font, h - 3.7 * font);
+  if (radius <= 0) return;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.translate(w / 2, (h + radius) / 2 + .36 * font);
+  const max = Number(range.value);
+  function point(deg, r) {
+    return [Math.cos(deg * radians) * r, -Math.sin(deg * radians) * r];
+  }
+  function ray(deg, start, end, color, width) {
+    ctx.beginPath();
+    ctx.moveTo(...point(deg, start));
+    ctx.lineTo(...point(deg, end));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.font = "600 " + font + "px system-ui";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (let a = 0; a <= 180; a += 2) {
+    if (a % 30 === 0) {
+      ray(a, 0, radius, "#347e58", 1.5);
+      ctx.fillStyle = "#b7eccc";
+      ctx.fillText(a + "°", ...point(a, radius + font * 1.35));
+    }
+    ray(a, radius - font * (a % 10 ? .22 : .52), radius, "#5fb780", 1.5);
+  }
+  for (let i = 1; i <= 5; i++) {
+    const r = radius * i / 5;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, Math.PI, 2 * Math.PI);
+    ctx.strokeStyle = i === 5 ? "#61cc8c" : "#329460";
+    ctx.lineWidth = i === 5 ? 2.5 : 1.6;
+    ctx.stroke();
+    ctx.strokeStyle = "#08241a";
+    ctx.lineWidth = 6;
+    const label = (max * i / 5) + (w >= 700 ? " cm" : "");
+    ctx.strokeText(label, ...point(163, r));
+    ctx.fillStyle = "#9eeabe";
+    ctx.fillText(label, ...point(163, r));
+  }
+  if (beam !== null) {
+    // Thin overlapping sectors form a soft trail behind the sweep.
+    for (let i = 0; i < 28; i++) {
+      const a = beam - direction * i;
+      if (a < 0 || a > 180) break;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const end = Math.min(180, Math.max(0, a - direction));
+      ctx.arc(0, 0, radius, -a * radians, -end * radians, direction < 0);
+      ctx.fillStyle = "rgba(37,255,123," + (.34 * (1 - i / 28)) + ")";
+      ctx.fill();
+    }
+    ctx.shadowColor = "#28ff80";
+    ctx.shadowBlur = 12;
+    ray(beam, 0, radius, "#66ff99", Math.max(2, font * .15));
+    ctx.shadowBlur = 0;
+  }
+  // Two passes between 15 and 165 degrees, regardless of the step delay.
+  const idle = demoIndex === -1 ? Math.max(0, performance.now() - lastReading - 1000) / 10000 : 0;
+  for (const [angle, hit] of hits) {
+    const opacity = 1 - (travel - hit.travel) / 300 - idle;
+    if (opacity <= 0) { hits.delete(angle); continue; }
+    if (hit.distance > max) continue;
+    ctx.globalAlpha = opacity;
+    ctx.shadowColor = "#8aff52";
+    ctx.shadowBlur = font * .65;
+    ctx.fillStyle = "#e4ff73";
+    ctx.beginPath();
+    ctx.arc(...point(angle, radius * hit.distance / max), font * .32, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#8effbd";
+  ctx.beginPath();
+  ctx.arc(0, 0, font * .28, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+const samples = byId("sample").textContent.split(/\r?\n/).map(parseRadarLine).filter(Boolean);
+let demoIndex = -1, sampleStart;
+function stopDemo() {
+  demoIndex = -1;
+  demo.textContent = "Demo (no board)";
+}
+demo.onclick = () => {
+  if (demoIndex !== -1) {
+    stopDemo();
+    reset("", "STANDBY", standby);
+    return;
+  }
+  reset("demo", "DEMO", "Replaying sample readings. Try 150 cm to see the more distant echoes.");
+  demo.textContent = "Stop demo";
+  demoIndex = 0;
+  sampleStart = performance.now();
+  showReading(samples[0]);
+};
+
+function frame(now) {
+  if (demoIndex !== -1) {
+    const current = samples[demoIndex];
+    const nextIndex = (demoIndex + 1) % samples.length;
+    const next = samples[nextIndex];
+    const gap = next.angle - current.angle;
+    // Only the beam bridges gaps in the sparse sample. Never invent a return.
+    const duration = 125 + Math.abs(gap) * 21;
+    const elapsed = now - sampleStart;
+    if (elapsed >= duration) {
+      demoIndex = nextIndex;
+      sampleStart = now;
+      showReading(next);
+    } else {
+      aim(current.angle + gap * Math.max(0, elapsed - 125) / (duration - 125));
+    }
+  }
+  if (beam !== null) draw();
+  requestAnimationFrame(frame);
+}
+
+let reader = null;
+connect.onclick = async () => {
+  connect.disabled = true;
+  if (reader) {
+    // End the pending read. The loop below releases the lock before closing.
+    await reader.cancel().catch(() => {});
+    return;
+  }
+  stopDemo();
+  demo.disabled = true;
+  reset("", "CONNECTING", "Choose the same port you used to upload Radar.ino.");
+  let port, opened = false;
+  let hint = "Disconnected. You can now upload a sketch or reconnect.";
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate: 9600});
+    opened = true;
+    reader = port.readable.getReader();
+    connect.textContent = "Disconnect";
+    connect.disabled = false;
+    reset("live", "LIVE", "Waiting for readings. Check that Radar.ino is running at 9600 baud.");
+    const decoder = new TextDecoder();
+    let pending = "";
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      const lines = (pending + decoder.decode(value, {stream: true})).split("\n");
+      pending = lines.pop();
+      if (pending.length > 128) pending = "!"; // Drop an overlong line through the next newline.
+      for (const line of lines) {
+        const reading = parseRadarLine(line);
+        if (reading) {
+          if (beam === null) message.textContent = "Receiving at 9600 baud. Disconnect before uploading another sketch.";
+          showReading(reading);
+        }
+      }
+    }
+  } catch (error) {
+    hint = opened ? "Connection lost. Check the cable and reconnect."
+      : error.name === "NotFoundError" ? "No port selected. Choose Connect Arduino to try again."
+      : "Couldn’t open the port. Close Serial Monitor, Serial Plotter and other readers, then try again.";
+  } finally {
+    connect.disabled = true;
+    if (reader) reader.releaseLock();
+    reader = null;
+    if (opened) await port.close().catch(() => {});
+    reset("", "STANDBY", hint);
+    connect.textContent = "Connect Arduino";
+    connect.disabled = demo.disabled = false;
+  }
+};
+
+connect.disabled = !serialAvailable;
+reset("", "STANDBY", standby);
+range.onchange = draw;
+window.addEventListener("resize", draw);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

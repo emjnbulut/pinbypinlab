@@ -1,0 +1,253 @@
+{
+ "episode": "uno04",
+ "series": "Arduino Made Simple",
+ "mc_prefix": "uno04",
+ "title": "Arduino Uno Radar: Find a Toy Car with Two Numbers | Arduino Made Simple #4",
+ "version": 2,
+ "draft": true,
+ "lead_in": 0.4,
+ "sting_after": null,
+ "bumpers": false,
+ "scene_gap": 0.6,
+ "dub_stretch": false,
+ "think_ticks": true,
+ "segments": [
+  {
+   "id": "s01",
+   "vis": "real:uno04_blip",
+   "text": "See that green arc? One toy car can do that.",
+   "tr": "Şu yeşil yayı gördünüz mü? Tek bir oyuncak araba böyle bir iz bırakabilir.",
+   "dub": "Şu yeşil yayı gördünüz mü? Tek bir oyuncak araba böyle bir iz bırakabilir.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s02",
+   "vis": "real:uno04_sweep",
+   "text": "This radar runs in your browser. Let's connect an Arduino and see how two numbers put that car on the screen.",
+   "tr": "Bu radar tarayıcınızda çalışıyor. Gelin, Arduino'yu bağlayalım ve iki sayıyla arabanın ekranda nasıl belirdiğini görelim.",
+   "dub": "Bu radar tarayıcınızda çalışıyor. Gelin, Arduino'yu bağlayalım ve iki sayıyla arabanın ekranda nasıl belirdiğini görelim.",
+   "music": "results",
+   "scene": "cold"
+  },
+  {
+   "id": "s03",
+   "vis": "b3d:parts",
+   "text": "You'll need an Arduino Uno, a small motor called a servo, and an ultrasonic distance sensor. It measures distance using sound.",
+   "tr": "Bir Arduino Uno, servo denen küçük bir motor ve ultrasonik mesafe sensörü gerekiyor. Bu sensör mesafeyi sesle ölçüyor.",
+   "dub": "Bir Arduino Uno, servo denen küçük bir motor ve ultrasonik mesafe sensörü gerekiyor. Bu sensör mesafeyi sesle ölçüyor.",
+   "chapter": "Mount the sensor"
+  },
+  {
+   "id": "s04",
+   "vis": "b3d:mount",
+   "text": "With the power off, mount the sensor on the rotating arm of the servo. Leave enough slack for the wires to swing freely.",
+   "tr": "Güç kapalıyken sensörü servonun dönen koluna sabitleyin. Kabloları biraz gevşek bırakın ki sensör rahatça dönebilsin.",
+   "dub": "Güç kapalıyken sensörü servonun dönen koluna sabitleyin. Kabloları biraz gevşek bırakın ki sensör rahatça dönebilsin."
+  },
+  {
+   "id": "s05",
+   "vis": "b3d:wire_servo",
+   "text": "Use a separate five volt supply for the servo. Connect red to positive and brown to negative, also called ground.",
+   "tr": "Servo için ayrı bir beş voltluk güç kaynağı kullanın. Kırmızıyı artı uca, kahverengiyi de toprak dediğimiz eksi uca bağlayın.",
+   "dub": "Servo için ayrı bir beş voltluk güç kaynağı kullanın. Kırmızıyı artı uca, kahverengiyi de toprak dediğimiz eksi uca bağlayın.",
+   "chapter": "Wiring"
+  },
+  {
+   "id": "s06",
+   "vis": "b3d:wire_signal",
+   "text": "Connect that ground to ground on the Uno too. The orange wire carries the signal from pin six.",
+   "tr": "Güç kaynağının eksi ucunu Uno'nun toprak pinine de bağlayın. Turuncu kablo sinyali altı numaralı pinden alıyor.",
+   "dub": "Güç kaynağının eksi ucunu Uno'nun toprak pinine de bağlayın. Turuncu kablo sinyali altı numaralı pinden alıyor."
+  },
+  {
+   "id": "s07",
+   "vis": "b3d:wire_hc",
+   "text": "Connect the sensor to five volts and ground on the Uno. Pin nine triggers the sound. Pin ten reads the echo.",
+   "tr": "Sensörün güç uçlarını Uno'nun beş volt ve toprak pinlerine bağlayın. Dokuzuncu pin ses gönderimini başlatır. Onuncu pin yankıyı okur.",
+   "dub": "Sensörün güç uçlarını Uno'nun beş volt ve toprak pinlerine bağlayın. Dokuzuncu pin ses gönderimini başlatır. Onuncu pin yankıyı okur."
+  },
+  {
+   "id": "s08",
+   "vis": "mc:wiring",
+   "text": "Check your connections here, then power the servo and connect the Uno to your computer with a data cable.",
+   "tr": "Bağlantılarınızı bu şemadan kontrol edin. Ardından servoya güç verin ve Uno'yu bir veri kablosuyla bilgisayarınıza bağlayın.",
+   "dub": "Bağlantılarınızı bu şemadan kontrol edin. Ardından servoya güç verin ve Uno'yu bir veri kablosuyla bilgisayarınıza bağlayın."
+  },
+  {
+   "id": "s09",
+   "vis": "ide:sweep",
+   "text": "Open the Radar sketch from the lesson link. The code steps from fifteen to a hundred and sixty-five degrees, one degree at a time.",
+   "tr": "Ders bağlantısından Radar kodunu açın. Kod, on beş dereceden yüz altmış beş dereceye kadar birer derece ilerliyor.",
+   "dub": "Ders bağlantısından Radar kodunu açın. Kod, on beş dereceden yüz altmış beş dereceye kadar birer derece ilerliyor.",
+   "chapter": "Step 1: Sweep and measure"
+  },
+  {
+   "id": "s10",
+   "vis": "b3d:turn",
+   "text": "Which angle comes next? A hundred and sixty-four. The code skips the angle it just measured at each end of the sweep.",
+   "tr": "Peki sıradaki açı kaç? Yüz altmış dört derece. Kod her iki uçta da az önce ölçüm yaptığı açıyı atlayıp geri dönüyor.",
+   "dub": "Peki sıradaki açı kaç? Yüz altmış dört derece. Kod her iki uçta da az önce ölçüm yaptığı açıyı atlayıp geri dönüyor."
+  },
+  {
+   "id": "s11",
+   "vis": "ide:scan",
+   "text": "At each step, the Uno tells the servo where to point. It waits thirty milliseconds for the motor to settle, then measures distance.",
+   "tr": "Her adımda Uno servoya hedef açıyı bildiriyor. Motorun durması için otuz milisaniye bekliyor, sonra mesafeyi ölçüyor.",
+   "dub": "Her adımda Uno servoya hedef açıyı bildiriyor. Motorun durması için otuz milisaniye bekliyor, sonra mesafeyi ölçüyor."
+  },
+  {
+   "id": "s12",
+   "vis": "mc:timing",
+   "text": "That's just the wait before measuring. This fast scan can mix up echoes. The sensor guide recommends more than sixty milliseconds between sound bursts.",
+   "tr": "Bu sadece ölçümden önceki bekleme süresi. Böyle hızlı tarayınca yankılar karışabilir. Sensörün kılavuzuna göre iki ses gönderimi arasında altmış milisaniyeden fazla süre olmalı.",
+   "dub": "Bu sadece ölçümden önceki bekleme süresi. Böyle hızlı tarayınca yankılar karışabilir. Sensörün kılavuzuna göre iki ses gönderimi arasında altmış milisaniyeden fazla süre olmalı."
+  },
+  {
+   "id": "s13",
+   "vis": "ide:timeout",
+   "text": "There's a separate time limit for the echo. If the measurement times out after thirty milliseconds, the code sends zero for distance.",
+   "tr": "Bir de yankı için süre sınırı var. Ölçüm otuz milisaniye içinde tamamlanmazsa kod mesafe olarak sıfır gönderiyor.",
+   "dub": "Bir de yankı için süre sınırı var. Ölçüm otuz milisaniye içinde tamamlanmazsa kod mesafe olarak sıfır gönderiyor."
+  },
+  {
+   "id": "s14",
+   "vis": "mc:notebook",
+   "text": "Imagine calling out measurements while a friend writes them down. You say which way you're pointing, then how far away the car is.",
+   "tr": "Siz ölçümleri söylerken bir arkadaşınızın da yazdığını düşünün. Önce hangi yöne baktığınızı, ardından arabanın ne kadar uzakta olduğunu söylüyorsunuz.",
+   "dub": "Siz ölçümleri söylerken bir arkadaşınızın da yazdığını düşünün. Önce hangi yöne baktığınızı, ardından arabanın ne kadar uzakta olduğunu söylüyorsunuz.",
+   "chapter": "Step 2: Send one line per reading"
+  },
+  {
+   "id": "s15",
+   "vis": "mc:serial",
+   "text": "Your computer gets those numbers through a serial port. That's a connection that carries the text one character at a time.",
+   "tr": "Bilgisayarınız bu sayıları seri porttan alıyor. Bu bağlantı, metindeki karakterleri sırayla iletiyor.",
+   "dub": "Bilgisayarınız bu sayıları seri porttan alıyor. Bu bağlantı, metindeki karakterleri sırayla iletiyor."
+  },
+  {
+   "id": "s16",
+   "vis": "ide:baud",
+   "text": "Your friend can ask you to slow down. Here, both ends need the same speed. The sketch sets it to ninety-six hundred baud.",
+   "tr": "Arkadaşınız daha yavaş konuşmanızı isteyebilir. Burada iki tarafın hız ayarı aynı olmalı. Kodda bu hız dokuz bin altı yüz baud.",
+   "dub": "Arkadaşınız daha yavaş konuşmanızı isteyebilir. Burada iki tarafın hız ayarı aynı olmalı. Kodda bu hız dokuz bin altı yüz bod."
+  },
+  {
+   "id": "s17",
+   "vis": "ide:print",
+   "text": "Watch the line grow. The first print writes the angle label. The next adds the angle we asked for, here ninety degrees.",
+   "tr": "Satırın nasıl oluştuğuna bakın. İlk print, açı etiketini yazıyor. İkincisi servodan istediğimiz açıyı ekliyor. Bu örnekte doksan derece.",
+   "dub": "Satırın nasıl oluştuğuna bakın. İlk print, açı etiketini yazıyor. İkincisi servodan istediğimiz açıyı ekliyor. Bu örnekte doksan derece."
+  },
+  {
+   "id": "s18",
+   "vis": "ide:println",
+   "text": "Then we add the distance in centimeters. The Uno sends angle colon ninety, comma, distance colon twenty-nine. The last command also ends the line, like pressing Enter.",
+   "sub": "Then we add the distance in centimeters. The Uno sends “angle:90,distance:29”. The last command also ends the line, like pressing Enter.",
+   "tr": "Sonra mesafeyi santimetre cinsinden ekliyoruz. Uno “angle:90,distance:29” satırını gönderiyor. Son komut bir de Enter tuşuna basmışız gibi alt satıra geçiyor.",
+   "dub": "Sonra mesafeyi santimetre cinsinden ekliyoruz. Uno engıl iki nokta doksan, virgül, distıns iki nokta yirmi dokuz satırını gönderiyor. Son komut bir de Enter tuşuna basmışız gibi alt satıra geçiyor."
+  },
+  {
+   "id": "s19",
+   "vis": "mc:predict",
+   "text": "Quick question. The angle stays the same, but the car moves closer. Which number gets smaller?",
+   "tr": "Kısa bir soru. Açı aynı kalıyor, araba yaklaşıyor. Hangi sayı küçülür?",
+   "dub": "Kısa bir soru. Açı aynı kalıyor, araba yaklaşıyor. Hangi sayı küçülür?",
+   "pad": 3.0
+  },
+  {
+   "id": "s20",
+   "vis": "mc:answer",
+   "text": "The second one, the distance. Here's how we draw the blip. At ninety degrees, point straight up. Count out twenty-nine centimeters from the center. A closer car puts the mark on that same line, nearer the center.",
+   "tr": "İkinci sayı, yani mesafe. Şimdi noktayı yerleştirelim. Doksan derecede çizgi tam yukarı bakıyor. Merkezden yirmi dokuz santimetre ilerleyelim. Araba yaklaşınca nokta aynı çizgi üzerinde merkeze doğru kayıyor.",
+   "dub": "İkinci sayı, yani mesafe. Şimdi noktayı yerleştirelim. Doksan derecede çizgi tam yukarı bakıyor. Merkezden yirmi dokuz santimetre ilerleyelim. Araba yaklaşınca nokta aynı çizgi üzerinde merkeze doğru kayıyor."
+  },
+  {
+   "id": "s21",
+   "vis": "ide:monitor",
+   "text": "In the Arduino editor, select your Uno and its port, then upload the sketch. Open Serial Monitor to see the incoming lines.",
+   "tr": "Arduino editöründe Uno'yu ve bağlı olduğu portu seçip kodu yükleyin. Gelen satırları görmek için Seri Monitör'ü açın.",
+   "dub": "Arduino editöründe Uno'yu ve bağlı olduğu portu seçip kodu yükleyin. Gelen satırları görmek için Seri Monitör'ü açın.",
+   "chapter": "Step 3: Read the scan on your computer"
+  },
+  {
+   "id": "s22",
+   "vis": "mc:mistake_baud",
+   "text": "Seeing scrambled characters? Check the speed in the monitor. Set it to ninety-six hundred baud to match the sketch.",
+   "tr": "Ekranda anlamsız karakterler mi var? Monitördeki hızı kontrol edin. Koddaki gibi dokuz bin altı yüz baud seçin.",
+   "dub": "Ekranda anlamsız karakterler mi var? Monitördeki hızı kontrol edin. Koddaki gibi dokuz bin altı yüz bod seçin.",
+   "scene": "mistake",
+   "pad": 0.4
+  },
+  {
+   "id": "s23",
+   "vis": "ide:plotter",
+   "text": "Want a graph? Close the monitor and open Serial Plotter at the same speed. You get two traces, one for each label.",
+   "tr": "Grafiği görmek ister misiniz? Monitörü kapatıp Seri Çizici'yi aynı hızda açın. Her etiket için bir çizgi görürsünüz.",
+   "dub": "Grafiği görmek ister misiniz? Monitörü kapatıp Seri Çizici'yi aynı hızda açın. Her etiket için bir çizgi görürsünüz.",
+   "pad": 0.4
+  },
+  {
+   "id": "s24",
+   "vis": "real:uno04_open",
+   "text": "Now for the green sweep. Save radar dot H T M L from the lesson link and open it on your computer in Chrome or Edge.",
+   "sub": "Now for the green sweep. Save radar.html from the lesson link and open it on your computer in Chrome or Edge.",
+   "tr": "Şimdi yeşil radar ekranına geçelim. Ders bağlantısından radar.html dosyasını indirin ve bilgisayarınızda Chrome ya da Edge ile açın.",
+   "dub": "Şimdi yeşil radar ekranına geçelim. Ders bağlantısından radar nokta he te me le dosyasını indirin ve bilgisayarınızda Krom ya da Ec ile açın.",
+   "chapter": "Open the radar screen"
+  },
+  {
+   "id": "s25",
+   "vis": "real:uno04_port",
+   "text": "Close Serial Monitor and Serial Plotter first. Only one program can use the port at a time.",
+   "tr": "Önce Seri Monitör'ü ve Seri Çizici'yi kapatın. Aynı anda yalnızca bir program portu kullanabilir.",
+   "dub": "Önce Seri Monitör'ü ve Seri Çizici'yi kapatın. Aynı anda yalnızca bir program portu kullanabilir."
+  },
+  {
+   "id": "s26",
+   "vis": "real:uno04_connect",
+   "text": "Click Connect Arduino. Pick the same port you used to upload the sketch and confirm. The green line follows the angle your Uno sends.",
+   "tr": "Connect Arduino düğmesine tıklayın. Kodu yüklediğiniz portu seçip onaylayın. Yeşil çizgi Uno'nun gönderdiği açıyı takip ediyor.",
+   "dub": "Konekt Arduino düğmesine tıklayın. Kodu yüklediğiniz portu seçip onaylayın. Yeşil çizgi Uno'nun gönderdiği açıyı takip ediyor."
+  },
+  {
+   "id": "s27",
+   "vis": "real:uno04_demo",
+   "text": "No board handy? Click Demo to replay the sample readings. Watch the third ring. At twenty-nine centimeters, the blip appears just inside it.",
+   "tr": "Kartınız yok mu? Örnek ölçümleri izlemek için Demo'ya tıklayın. Üçüncü halkaya bakın. Yirmi dokuz santimetrede nokta halkanın hemen içinde beliriyor.",
+   "dub": "Kartınız yok mu? Örnek ölçümleri izlemek için Demo'ya tıklayın. Üçüncü halkaya bakın. Yirmi dokuz santimetrede nokta halkanın hemen içinde beliriyor."
+  },
+  {
+   "id": "s28",
+   "vis": "real:uno04_echoes",
+   "text": "Look at those marks. Several angles show the same short distance. Can you explain in your own words how one car can leave so many marks?",
+   "tr": "Şu izlere bakın. Birkaç açıda aynı kısa mesafeyi görüyoruz. Tek bir arabanın nasıl bu kadar çok iz bıraktığını kendi cümlelerinizle açıklayabilir misiniz?",
+   "dub": "Şu izlere bakın. Birkaç açıda aynı kısa mesafeyi görüyoruz. Tek bir arabanın nasıl bu kadar çok iz bıraktığını kendi cümlelerinizle açıklayabilir misiniz?",
+   "chapter": "One car, many echoes",
+   "pad": 3.0
+  },
+  {
+   "id": "s29",
+   "vis": "b3d:cone",
+   "text": "The sensor listens across a cone about fifteen degrees wide. Several neighboring angles can catch the same car, so the blip spreads into an arc.",
+   "tr": "Sensör yaklaşık on beş derecelik bir koni içindeki yankıları algılıyor. Birbirine yakın açılarda aynı arabayı görebildiği için nokta bir yaya dönüşüyor.",
+   "dub": "Sensör yaklaşık on beş derecelik bir koni içindeki yankıları algılıyor. Birbirine yakın açılarda aynı arabayı görebildiği için nokta bir yaya dönüşüyor."
+  },
+  {
+   "id": "s30",
+   "vis": "ide:challenge",
+   "text": "Your turn. Click Disconnect, change the step delay to seventy milliseconds, upload again and reconnect. How does the slower sweep affect your readings? Tell me in the comments.",
+   "tr": "Sıra sizde. Bağlantıyı kesin, bekleme süresini yetmiş milisaniyeye çıkarın, kodu yeniden yükleyip tekrar bağlanın. Tarama yavaşlayınca ölçümleriniz nasıl değişti? Yorumlarda yazın.",
+   "dub": "Sıra sizde. Bağlantıyı kesin, bekleme süresini yetmiş milisaniyeye çıkarın, kodu yeniden yükleyip tekrar bağlanın. Tarama yavaşlayınca ölçümleriniz nasıl değişti? Yorumlarda yazın.",
+   "chapter": "Try a slower sweep"
+  },
+  {
+   "id": "s31",
+   "vis": "b3d:outro",
+   "text": "Now you can turn an angle and a distance into a blip on your own radar screen. Next time, we'll use a keypad to unlock a miniature safe.",
+   "tr": "Artık açı ve mesafe bilgisiyle kendi radar ekranınızda bir nokta çizebilirsiniz. Bir sonraki bölümde tuş takımıyla küçük bir kasanın kilidini açacağız.",
+   "dub": "Artık açı ve mesafe bilgisiyle kendi radar ekranınızda bir nokta çizebilirsiniz. Bir sonraki bölümde tuş takımıyla küçük bir kasanın kilidini açacağız.",
+   "music": "results"
+  }
+ ]
+}

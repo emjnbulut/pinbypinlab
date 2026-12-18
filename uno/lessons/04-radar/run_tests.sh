@@ -22,6 +22,14 @@ else
   fail=1
 fi
 
+echo "=== radar_display ==="
+if node "$LESSON_DIR/pc/test_radar.mjs"; then
+  echo "RESULT radar_display: PASS"
+else
+  echo "RESULT radar_display: FAIL"
+  fail=1
+fi
+
 if [ "$fail" -ne 0 ]; then
   echo "EP04 TESTS: FAIL"
   exit 1
