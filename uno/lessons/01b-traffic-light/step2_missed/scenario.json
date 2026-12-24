@@ -1,0 +1,12 @@
+{ "ms": 22000,
+  "inputs": [
+    { "t": 0, "pin": "D7", "value": 1 },
+    { "t": 1500, "pin": "D7", "value": 0 }, { "t": 1700, "pin": "D7", "value": 1 },
+    { "t": 5000, "pin": "D7", "value": 0 }, { "t": 5200, "pin": "D7", "value": 1 },
+    { "t": 13000, "pin": "D7", "value": 0 }, { "t": 14200, "pin": "D7", "value": 1 }
+  ],
+  "checks": [
+    { "from": 100, "to": 13900, "pin": "D8", "pulseCount": 0, "tol": 0 },
+    { "from": 13900, "to": 14400, "pin": "D8", "pulseCount": 200, "tol": 3 },
+    { "at": 1600, "pin": "D4", "is": 1 }, { "at": 5100, "pin": "D2", "is": 1 }
+  ] }
